@@ -1,0 +1,2063 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生字卡 · A2 · Day 1-2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#241811;
+    --bg2:#33231a;
+    --card:#fdf8ec;
+    --card-margin:#d9695f;
+    --card-rule:#cfe0ea;
+    --ink:#2c2116;
+    --ink-soft:#786450;
+    --again:#e0503f;
+    --hard:#e2973c;
+    --good:#4fae7a;
+    --easy:#4f8fe0;
+    --gold:#f4c15c;
+
+    --tag-pink:#d9628f;
+    --tag-weather:#4fa3e0;
+    --tag-study:#a97ad6;
+    --tag-feelings:#e0708f;
+    --tag-life:#6fbf73;
+    --tag-food:#e0a23d;
+    --tag-grammar:#8a8f99;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    background:
+      repeating-linear-gradient(90deg, var(--bg) 0px, var(--bg) 38px, var(--bg2) 38px, var(--bg2) 40px);
+    font-family:'Nunito', sans-serif;
+    color:#f1e7db;
+    display:flex;
+    justify-content:center;
+    padding:16px 16px 30px;
+  }
+  .wrap{ width:100%; max-width:820px; }
+
+  .header{ text-align:center; margin-bottom:16px; }
+  .header .icon{ font-size:24px; }
+  .title{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size:clamp(24px, 3.4vw, 32px);
+    color:#fff;
+    margin:4px 0 2px;
+  }
+  .subtitle{
+    font-family:'Nunito', sans-serif;
+    font-weight:700;
+    font-size:11px;
+    letter-spacing:2px;
+    color:#cbb59e;
+    text-transform:uppercase;
+  }
+  .made-by{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    margin-top:10px;
+    padding:6px 16px;
+    background:rgba(244,193,92,.12);
+    border:1px solid rgba(244,193,92,.35);
+    border-radius:999px;
+  }
+  .made-by .lbl{
+    font-family:'Nunito', sans-serif;
+    font-weight:700;
+    font-size:10px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:#cbb59e;
+  }
+  .made-by .name{
+    font-family:'Caveat', cursive;
+    font-weight:700;
+    font-size:20px;
+    color:var(--gold);
+    line-height:1;
+  }
+  .made-by .name .zh{
+    font-family:'Noto Sans TC', sans-serif;
+    font-weight:700;
+    font-size:15px;
+    color:#fff;
+    margin-right:5px;
+  }
+
+  /* ---- Tabs ---- */
+  .tab-nav{
+    display:flex;
+    gap:8px;
+    margin-bottom:16px;
+  }
+  .tab-btn{
+    flex:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    padding:13px 10px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,.12);
+    background:rgba(255,255,255,.06);
+    color:#cbb59e;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:14.5px;
+    cursor:pointer;
+    transition:transform .1s;
+  }
+  .tab-btn:hover{ transform:translateY(-1px); }
+  .tab-btn.active{
+    background:var(--gold);
+    color:#241811;
+    border-color:var(--gold);
+  }
+  .tab-count{
+    background:rgba(0,0,0,.18);
+    color:inherit;
+    padding:1px 9px;
+    border-radius:999px;
+    font-size:11.5px;
+    font-weight:800;
+  }
+  .tab-panel{ display:none; }
+  .tab-panel.active{ display:block; }
+
+  .filter-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    justify-content:center;
+    margin-bottom:18px;
+  }
+  .filter-chip{
+    font-family:'Baloo 2', sans-serif;
+    font-size:13px;
+    font-weight:700;
+    padding:7px 15px;
+    border-radius:999px;
+    cursor:pointer;
+    border:1.5px solid rgba(255,255,255,.25);
+    color:#e8d8c4;
+    background:rgba(255,255,255,.05);
+  }
+  .filter-chip.active{
+    background:var(--gold);
+    color:#241811;
+    border-color:var(--gold);
+  }
+  .section-filter-row{
+    margin-top:-10px;
+  }
+  .section-filter-row .filter-chip{
+    font-size:11.5px;
+    padding:5px 12px;
+  }
+
+  .stats-row{
+    display:flex;
+    justify-content:space-between;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:14px;
+    padding:14px 18px;
+    margin-bottom:14px;
+    font-family:'Baloo 2', sans-serif;
+  }
+  .stat{ text-align:center; flex:1; }
+  .stat .num{ font-size:26px; font-weight:700; }
+  .stat .lbl{ font-size:11px; letter-spacing:1px; text-transform:uppercase; color:#cbb59e; }
+  .stat.learned .num{ color:var(--gold); }
+  .stat.queue .num{ color:var(--easy); }
+  .stat.total .num{ color:#f1e7db; }
+
+  .progress-track{
+    height:8px;
+    border-radius:6px;
+    background:rgba(255,255,255,.12);
+    overflow:hidden;
+    margin-bottom:20px;
+  }
+  .progress-fill{
+    height:100%;
+    background:linear-gradient(90deg, var(--gold), #ffe1a1);
+    border-radius:6px;
+    width:0%;
+    transition:width .35s ease;
+  }
+
+  .card-slot{ margin-bottom:18px; }
+  .index-card{
+    position:relative;
+    background:var(--card);
+    border-radius:10px;
+    min-height:min(62vh, 620px);
+    padding:28px 30px 28px 50px;
+    box-shadow:0 12px 0 #1a110c, 0 18px 26px rgba(0,0,0,.4);
+    background-image:
+      linear-gradient(var(--card-margin), var(--card-margin)),
+      repeating-linear-gradient(0deg, transparent 0 33px, var(--card-rule) 33px 34px);
+    background-size: 2px 100%, 100% 100%;
+    background-position: 30px 0, 0 0;
+    background-repeat:no-repeat, repeat-y;
+    display:flex;
+    flex-direction:column;
+  }
+
+  .tag-corner{
+    position:absolute;
+    top:0; right:0;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:10.5px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    color:#fff;
+    padding:5px 12px;
+    border-radius:0 8px 0 10px;
+  }
+
+  .card-body{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding-top:10px;
+  }
+  .zh-big{
+    font-family:'Noto Sans TC', sans-serif;
+    font-weight:900;
+    font-size:clamp(56px, 11vw, 96px);
+    color:var(--ink);
+    line-height:1.2;
+    word-break:break-word;
+  }
+  .zh-row{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+  }
+  .speak-btn{
+    flex:none;
+    border:none;
+    background:var(--card-margin);
+    color:#fff;
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    font-size:21px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 3px 0 #a8443c;
+    transition:transform .1s;
+  }
+  .speak-btn:hover{ transform:translateY(-2px); }
+  .speak-btn:active{ transform:translateY(1px); }
+  .speak-btn.small{
+    width:32px;
+    height:32px;
+    font-size:14px;
+    box-shadow:0 2px 0 #a8443c;
+    vertical-align:middle;
+    margin-left:8px;
+  }
+  .speak-btn.disabled{ opacity:.35; cursor:not-allowed; box-shadow:none; }
+  .peek-btn{
+    margin-top:16px;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    background:none;
+    border:1.5px dashed var(--ink-soft);
+    color:var(--ink-soft);
+    font-family:'Nunito', sans-serif;
+    font-weight:700;
+    font-size:14.5px;
+    padding:7px 14px;
+    border-radius:999px;
+    cursor:pointer;
+  }
+  .peek-btn:hover{ background:var(--ink); color:var(--card); border-color:var(--ink); }
+  .peek-reveal{
+    font-family:'Caveat', cursive;
+    font-size:24px;
+    color:var(--card-margin);
+    margin-top:8px;
+    min-height:30px;
+  }
+
+  .answer-block{
+    margin-top:16px;
+    display:none;
+    width:100%;
+  }
+  .answer-block.show{ display:block; }
+
+  .meaning-row{
+    display:flex;
+    align-items:baseline;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .py-line{
+    font-family:'Caveat', cursive;
+    font-size:30px;
+    color:var(--ink-soft);
+  }
+  .pos-badge{
+    display:inline-block;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:12px;
+    letter-spacing:.5px;
+    color:#fff;
+    background:var(--ink-soft);
+    padding:3px 11px;
+    border-radius:999px;
+    text-transform:uppercase;
+  }
+  .en-line{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:23px;
+    color:var(--ink);
+    margin-top:6px;
+  }
+
+  .example-box{
+    margin-top:18px;
+    padding:16px 18px;
+    background:#f4ecda;
+    border-left:3px solid var(--card-margin);
+    border-radius:4px;
+    text-align:left;
+  }
+  .example-zh{
+    font-family:'Noto Serif TC', serif;
+    font-weight:600;
+    font-size:20px;
+    color:var(--ink);
+    line-height:1.5;
+  }
+  .example-py{
+    font-family:'Caveat', cursive;
+    font-size:16px;
+    color:var(--ink-soft);
+    margin-top:4px;
+  }
+  .example-en{
+    font-family:'Nunito', sans-serif;
+    font-style:italic;
+    font-size:15px;
+    color:var(--ink-soft);
+    margin-top:6px;
+    line-height:1.4;
+  }
+
+  .flip-btn{
+    display:block;
+    margin:18px auto 0;
+    background:var(--ink);
+    color:var(--card);
+    border:none;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:17px;
+    padding:13px 32px;
+    border-radius:999px;
+    cursor:pointer;
+    box-shadow:0 4px 0 #14100b;
+  }
+  .flip-btn:hover{ transform:translateY(-2px); }
+  .flip-btn:active{ transform:translateY(1px); }
+
+  .rate-row{
+    display:none;
+    grid-template-columns:repeat(4, 1fr);
+    gap:10px;
+    margin-top:16px;
+  }
+  .rate-row.show{ display:grid; }
+  .rate-btn{
+    border:none;
+    border-radius:12px;
+    padding:15px 4px 13px;
+    color:#fff;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:15.5px;
+    cursor:pointer;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:3px;
+    transition:transform .1s;
+  }
+  .rate-btn .sub{ font-size:11px; opacity:.85; font-weight:600; }
+  .rate-btn:hover{ transform:translateY(-2px); }
+  .rate-btn:active{ transform:translateY(1px); }
+  .rate-btn.again{ background:var(--again); box-shadow:0 3px 0 #a83426; }
+  .rate-btn.hard{ background:var(--hard); box-shadow:0 3px 0 #a86c1f; }
+  .rate-btn.good{ background:var(--good); box-shadow:0 3px 0 #2f7a53; }
+  .rate-btn.easy{ background:var(--easy); box-shadow:0 3px 0 #2f5fa8; }
+
+  .toast{
+    text-align:center;
+    font-family:'Caveat', cursive;
+    font-size:20px;
+    color:#e8d8c4;
+    min-height:26px;
+    margin-top:12px;
+  }
+
+  .section-label{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:.3px;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+    text-align:center;
+  }
+
+  .complete-screen{
+    text-align:center;
+    padding:30px 10px;
+  }
+  .complete-screen .big{ font-size:48px; }
+  .complete-screen h2{
+    font-family:'Baloo 2', sans-serif;
+    color:var(--ink);
+    margin:8px 0 4px;
+  }
+  .complete-screen p{ color:var(--ink-soft); font-size:14px; }
+  .restart-btn{
+    margin-top:14px;
+    background:var(--good);
+    color:#fff;
+    border:none;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:15px;
+    padding:11px 26px;
+    border-radius:999px;
+    cursor:pointer;
+    box-shadow:0 4px 0 #2f7a53;
+  }
+
+  .footer-note{
+    text-align:center;
+    font-size:11.5px;
+    color:#a68a6f;
+    margin-top:18px;
+    line-height:1.6;
+  }
+
+  @media (max-width:400px){
+    .zh-big{ font-size:clamp(44px, 15vw, 60px); }
+    .index-card{ padding-left:40px; padding-right:22px; min-height:min(58vh, 480px); }
+    .example-zh{ font-size:17px; }
+  }
+
+  /* ---- Vocabulary tab ---- */
+  .vocab-lesson-block{ margin-bottom:22px; }
+  .vocab-lesson-heading{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size:15px;
+    color:#fff;
+    margin:0 0 4px 2px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .vocab-lesson-heading .dot{
+    width:10px; height:10px; border-radius:50%;
+  }
+  .vocab-section-heading{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:12.5px;
+    letter-spacing:.3px;
+    color:var(--gold);
+    margin:14px 0 6px 2px;
+  }
+  .vocab-list{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .vocab-row{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:14px;
+    padding:12px 16px;
+  }
+  .vocab-zh{
+    flex:none;
+    width:64px;
+    text-align:center;
+    font-family:'Noto Sans TC', sans-serif;
+    font-weight:900;
+    font-size:28px;
+    color:#fff;
+  }
+  .vocab-info{ flex:1; min-width:0; }
+  .vocab-meta{ display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
+  .vocab-py{
+    font-family:'Caveat', cursive;
+    font-size:19px;
+    color:var(--gold);
+  }
+  .vocab-pos{
+    font-family:'Nunito', sans-serif;
+    font-weight:700;
+    font-size:10px;
+    letter-spacing:.4px;
+    text-transform:uppercase;
+    color:#cbb59e;
+  }
+  .vocab-en{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:15px;
+    color:#f1e7db;
+    margin-top:2px;
+  }
+  .vocab-actions{ flex:none; display:flex; gap:8px; }
+  .icon-btn{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    border:none;
+    background:var(--card-margin);
+    color:#fff;
+    font-size:16px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 2px 0 #a8443c;
+    transition:transform .1s;
+  }
+  .icon-btn.trace{ background:var(--easy); box-shadow:0 2px 0 #2f5fa8; }
+  .icon-btn:hover{ transform:translateY(-2px); }
+  .icon-btn:active{ transform:translateY(1px); }
+  .vocab-empty{
+    text-align:center;
+    color:#a68a6f;
+    font-size:14px;
+    padding:30px 10px;
+  }
+
+  /* ---- Practice Writing modal ---- */
+  .modal-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(20,13,9,.72);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+    z-index:100;
+  }
+  .modal-overlay.show{ display:flex; }
+  .modal-box{
+    width:100%;
+    max-width:440px;
+    max-height:88vh;
+    overflow-y:auto;
+    background:var(--card);
+    border-radius:16px;
+    padding:22px;
+    box-shadow:0 14px 40px rgba(0,0,0,.45);
+  }
+  .modal-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:14px;
+  }
+  .modal-header h3{
+    margin:0;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size:19px;
+    color:var(--ink);
+  }
+  .modal-close{
+    border:none;
+    background:none;
+    font-size:20px;
+    line-height:1;
+    color:var(--ink-soft);
+    cursor:pointer;
+    padding:4px;
+  }
+  .modal-word-row{
+    text-align:center;
+    margin-bottom:12px;
+  }
+  .modal-word-zh{
+    font-family:'Noto Sans TC', sans-serif;
+    font-weight:900;
+    font-size:22px;
+    color:var(--ink);
+  }
+  .modal-word-py{
+    font-family:'Caveat', cursive;
+    font-size:18px;
+    color:var(--ink-soft);
+    margin-left:8px;
+  }
+  .trace-chars{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    justify-content:center;
+  }
+  .trace-char-box{
+    width:150px;
+    height:150px;
+    border:2px solid #d8cbb0;
+    border-radius:10px;
+    background:#fbf5e6;
+    position:relative;
+    overflow:hidden;
+  }
+  .trace-char-box::before, .trace-char-box::after{
+    content:'';
+    position:absolute;
+    background:#e7dcc4;
+  }
+  .trace-char-box::before{ left:50%; top:0; bottom:0; width:1px; transform:translateX(-.5px); }
+  .trace-char-box::after{ top:50%; left:0; right:0; height:1px; transform:translateY(-.5px); }
+  .modal-controls{
+    display:flex;
+    gap:12px;
+    justify-content:center;
+    margin-top:18px;
+  }
+  .modal-controls button{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:4px;
+    background:var(--ink);
+    color:var(--card);
+    border:none;
+    border-radius:12px;
+    padding:10px 20px;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:13px;
+    cursor:pointer;
+    box-shadow:0 3px 0 #14100b;
+  }
+  .modal-controls button:hover{ transform:translateY(-2px); }
+  .modal-controls button:active{ transform:translateY(1px); }
+  .modal-controls button.watch{ background:var(--easy); box-shadow:0 3px 0 #2f5fa8; }
+
+  /* ---- Touch / iOS drawing fixes ---- */
+  .trace-char-box{
+    touch-action:none;
+    -webkit-user-select:none;
+    user-select:none;
+    -webkit-touch-callout:none;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .trace-char-box svg{
+    touch-action:none;
+    display:block;
+    pointer-events:auto;
+  }
+  .trace-char-box::before, .trace-char-box::after{
+    pointer-events:none;
+  }
+  .modal-box{
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+    touch-action:pan-y;
+  }
+  body.modal-open{
+    position:fixed;
+    width:100%;
+    overflow:hidden;
+  }
+  .trace-error{
+    text-align:center;
+    color:#b3402f;
+    font-size:13px;
+    padding:14px 8px;
+  }
+
+  .modal-hint{
+    text-align:center;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    margin-top:14px;
+  }
+
+  /* ---- Game tab ---- */
+  .round-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:10px;
+    margin-top:6px;
+  }
+  @media (max-width:480px){ .round-grid{ grid-template-columns:1fr; } }
+  .round-card{
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:14px;
+    padding:16px 14px;
+    cursor:pointer;
+    transition:transform .12s, border-color .12s;
+    text-align:left;
+  }
+  .round-card:hover{ transform:translateY(-2px); border-color:var(--tag-pink); }
+  .round-card .r-icon{ font-size:26px; }
+  .round-card .r-label{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:15px;
+    color:#fff;
+    margin-top:6px;
+  }
+  .round-card .r-count{
+    font-family:'Nunito', sans-serif;
+    font-weight:700;
+    font-size:12px;
+    color:#cbb59e;
+    margin-top:2px;
+  }
+  .round-card.all{
+    grid-column:1 / -1;
+    background:rgba(244,193,92,.12);
+    border-color:rgba(244,193,92,.4);
+  }
+  .game-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:14px;
+    gap:10px;
+  }
+  .game-back{
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.14);
+    color:#f1e7db;
+    border-radius:10px;
+    padding:8px 12px;
+    font-family:'Nunito',sans-serif;
+    font-weight:700;
+    font-size:13px;
+    cursor:pointer;
+  }
+  .game-score-pill{
+    display:flex;
+    gap:14px;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:14px;
+    color:#fff;
+  }
+  .game-score-pill .streak{ color:var(--gold); }
+  .game-progress-track{
+    height:8px;
+    border-radius:99px;
+    background:rgba(255,255,255,.1);
+    overflow:hidden;
+    margin-bottom:18px;
+  }
+  .game-progress-fill{
+    height:100%;
+    background:linear-gradient(90deg, var(--tag-pink), var(--gold));
+    width:0%;
+    transition:width .25s;
+  }
+  .game-question-card{
+    background:var(--card);
+    border-radius:18px;
+    padding:30px 20px;
+    text-align:center;
+    box-shadow:0 10px 24px rgba(0,0,0,.25);
+    margin-bottom:18px;
+  }
+  .game-q-label{
+    font-family:'Nunito',sans-serif;
+    font-weight:700;
+    font-size:11px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .game-zh{
+    font-family:'Noto Serif TC', serif;
+    font-weight:600;
+    font-size:clamp(42px,10vw,60px);
+    color:var(--ink);
+    margin:8px 0 2px;
+  }
+  .game-py{
+    font-family:'Nunito',sans-serif;
+    font-weight:700;
+    font-size:16px;
+    color:var(--ink-soft);
+  }
+  .game-choices{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+  @media (max-width:480px){ .game-choices{ grid-template-columns:1fr; } }
+  .game-choice{
+    background:rgba(255,255,255,.07);
+    border:2px solid rgba(255,255,255,.14);
+    border-radius:12px;
+    padding:14px 12px;
+    color:#f1e7db;
+    font-family:'Nunito',sans-serif;
+    font-weight:700;
+    font-size:14.5px;
+    cursor:pointer;
+    text-align:center;
+    transition:transform .08s, border-color .1s, background .1s;
+  }
+  .game-choice:hover{ transform:translateY(-1px); }
+  .game-choice.correct{
+    background:rgba(79,174,122,.25);
+    border-color:var(--good);
+    color:#bdf0d2;
+  }
+  .game-choice.wrong{
+    background:rgba(224,80,63,.25);
+    border-color:var(--again);
+    color:#ffcfc8;
+  }
+  .game-choice.disabled{ cursor:default; }
+  .game-feedback{
+    text-align:center;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:15px;
+    min-height:22px;
+    margin-top:14px;
+    color:var(--gold);
+  }
+  .mode-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:4px 0 10px;}
+  .mode-btn{background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.14);border-radius:999px;padding:8px 14px;color:#f1e7db;font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;cursor:pointer;}
+  .mode-btn.active{background:var(--tag-pink);border-color:var(--tag-pink);color:#fff;}
+  .mode-hint{text-align:center;font-size:12px;color:var(--ink-soft);margin:0 0 14px;font-family:'Nunito',sans-serif;}
+  .tone-wrap{display:flex;flex-direction:column;gap:12px;align-items:center;}
+  .tone-q{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:15px;color:var(--gold);text-align:center;}
+  .tone-cols{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+  .tone-col{display:flex;flex-direction:column;align-items:center;gap:6px;background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 8px;min-width:66px;}
+  .tone-col.ok{border-color:var(--good);background:rgba(79,174,122,.18);}
+  .tone-col.bad{border-color:var(--again);background:rgba(224,80,63,.18);}
+  .tone-ch{font-size:30px;line-height:1.1;}
+  .tone-opt{width:56px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.14);border-radius:10px;padding:5px 0;color:#f1e7db;font-family:'Nunito',sans-serif;font-weight:800;font-size:18px;cursor:pointer;line-height:1.1;}
+  .tone-opt small{display:block;font-size:10px;font-weight:700;opacity:.7;}
+  .tone-opt.sel{border-color:var(--gold);background:rgba(255,200,87,.2);}
+  .tone-opt.right{border-color:var(--good);background:rgba(79,174,122,.3);}
+  .tone-opt.wrong{border-color:var(--again);background:rgba(224,80,63,.3);}
+  .tone-opt:disabled{cursor:default;}
+  .tone-fixed{font-size:12px;color:var(--ink-soft);font-family:'Nunito',sans-serif;max-width:56px;text-align:center;}
+  .tone-pad{width:76px;height:76px;border:2px dashed rgba(255,255,255,.35);border-radius:12px;background:rgba(255,255,255,.06);touch-action:none;cursor:crosshair;display:block;}
+  .tone-col.ok .tone-pad{border-color:var(--good);} .tone-col.bad .tone-pad{border-color:var(--again);}
+  .tone-read{min-height:34px;border:none;background:none;color:var(--gold);font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;cursor:pointer;line-height:1.1;text-align:center;padding:2px 4px;}
+  .tone-read small{display:block;font-size:10px;opacity:.75;font-weight:700;}
+  .tone-audio{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);font-size:20px;cursor:pointer;}
+  .tone-top{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;}
+  .tone-clear{background:none;border:none;color:var(--ink-soft);font-size:11px;cursor:pointer;font-family:'Nunito',sans-serif;}
+  .tone-go{background:var(--tag-pink);border:none;border-radius:12px;padding:10px 22px;color:#fff;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:15px;cursor:pointer;}
+  .tone-go:disabled{opacity:.4;cursor:default;}
+  .tone-missed{margin-top:14px;text-align:left;font-family:'Nunito',sans-serif;font-size:14px;color:#f1e7db;}
+  .tone-missed b{color:var(--gold);}
+  .tone-top{width:100%;display:flex;align-items:center;gap:12px;}
+  .tone-audio{background:rgba(255,255,255,.09);border:2px solid rgba(255,255,255,.18);border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer;flex:none;}
+  .tone-ch{font-size:44px !important;}
+  .tone-canvas{width:84px;height:84px;border:2px dashed rgba(255,255,255,.3);border-radius:10px;background:rgba(255,255,255,.04);touch-action:none;cursor:crosshair;}
+  .tone-lab{font-size:11px;font-weight:700;color:var(--ink-soft);font-family:'Nunito',sans-serif;max-width:96px;text-align:center;min-height:28px;}
+  .tone-actions{display:flex;gap:10px;}
+  .tone-clear{background:rgba(255,255,255,.09);border:2px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 16px;color:#f1e7db;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:15px;cursor:pointer;}
+  .game-results{
+    text-align:center;
+    padding:30px 18px;
+  }
+  .game-results .r-emoji{ font-size:48px; }
+  .game-results .r-score{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size:30px;
+    color:#fff;
+    margin:10px 0 4px;
+  }
+  .game-results .r-sub{
+    font-family:'Nunito',sans-serif;
+    font-weight:700;
+    font-size:14px;
+    color:#cbb59e;
+    margin-bottom:20px;
+  }
+  .game-results-btns{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+  .game-results-btns button{
+    background:var(--tag-pink);
+    border:none;
+    color:#fff;
+    border-radius:10px;
+    padding:11px 18px;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:14px;
+    cursor:pointer;
+  }
+  .game-results-btns button.secondary{
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.14);
+  }
+
+/* ===== unified theme (v2) ===== */
+:root{--accent:#8b5cf6;--accent2:#c9b6ff;--gold:#c9b6ff;--card-margin:#8b5cf6;--tag-pink:#8b5cf6;--tag-compiled:#8b5cf6;--ink-soft:#6b6b6b;}
+body{background:radial-gradient(120% 55% at 50% 0,#14505a 0,#0b2a2f 62%) fixed,#0b2a2f !important;color:#eafaf6;font-family:'Nunito',system-ui,sans-serif;}
+.wrap{max-width:560px;}
+.topbar{display:flex;align-items:center;gap:12px;margin:2px 0 14px;}
+.topbar .back{flex:none;width:40px;height:40px;border-radius:13px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;display:grid;place-items:center;font-size:19px;font-weight:800;}
+.topbar .ttl{flex:1;min-width:0;}
+.topbar .ttl b{display:block;font-family:'Baloo 2',sans-serif;font-size:19px;line-height:1.15;color:#fff;}
+.topbar .ttl small{display:block;font-size:12px;color:#b9d8d3;margin-top:2px;}
+.topbar .pill{flex:none;background:var(--accent);color:#fff;font-weight:800;font-size:12.5px;padding:6px 12px;border-radius:99px;}
+.sel-row{display:flex;gap:10px;margin-bottom:12px;}
+.sel-row .dd{flex:1;min-width:0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:7px 12px 6px;}
+.sel-row .dd small{display:block;font-size:10px;letter-spacing:.1em;color:#9fc7c1;font-weight:800;}
+.sel-row .dd select{width:100%;background:transparent;border:0;outline:0;color:#fff;font-family:'Nunito',sans-serif;font-weight:800;font-size:14.5px;padding:2px 0;appearance:auto;}
+.sel-row .dd select option{color:#111;}
+#lessonFilterRow,#sectionFilterRow{display:none !important;}
+.tab-nav{background:rgba(0,0,0,.28);border-radius:16px;padding:4px;gap:4px;margin-bottom:14px;}
+.tab-btn{border:0;background:transparent;color:#b9d8d3;border-radius:12px;padding:10px 6px;font-size:14px;}
+.tab-btn.active{background:rgba(255,255,255,.17);color:#fff;border:0;}
+.tab-count{background:var(--accent);color:#fff;}
+.stats-row{background:transparent;border:0;padding:0 2px;margin-bottom:6px;gap:8px;}
+.stat{display:flex;align-items:baseline;justify-content:center;gap:6px;background:rgba(255,255,255,.07);border-radius:12px;padding:7px 4px;}
+.stat .num{font-size:17px;}.stat .lbl{font-size:11px;color:#b9d8d3;}
+.progress-track{height:7px;margin-bottom:14px;background:rgba(255,255,255,.14);}
+.progress-fill{background:var(--accent);}
+.index-card{background:#fffaf0;background-image:none;border-radius:26px;border-top:8px solid var(--accent);padding:26px 22px;box-shadow:0 18px 40px rgba(0,0,0,.35);min-height:min(58vh,560px);}
+.tag-corner{background:var(--accent) !important;border-radius:0 18px 0 12px;top:-8px;}
+.zh-big{color:#222;}
+.speak-btn{background:var(--accent);box-shadow:none;}
+.py-line{font-family:'Nunito',sans-serif;font-weight:800;font-size:26px;color:var(--accent);}
+.example-box{background:#f3efe4;border-left:0;border-radius:16px;}
+.flip-btn{background:var(--accent);color:#fff;box-shadow:none;}
+.peek-btn{border-color:#bbb;}
+.rate-btn{border-radius:14px;}
+.rate-btn.good{background:var(--accent);}
+.filter-chip.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+.vocab-row,.round-card{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);border-radius:16px;}
+.vocab-py{font-family:'Nunito',sans-serif;font-weight:800;font-size:16px;color:var(--accent2);}
+.round-card.all{background:color-mix(in srgb,var(--accent) 28%,transparent);border-color:var(--accent);}
+.round-heading{color:var(--accent2);}
+.game-question-card{border-radius:24px;}
+.mode-btn.active{background:var(--accent);border-color:var(--accent);}
+.footer-note{color:#8fb5af;}
+.tab-btn{white-space:nowrap;font-size:13.5px;gap:5px;padding:10px 4px;}
+.stat .lbl{white-space:nowrap;font-size:10px;letter-spacing:0;}
+.stat .num{font-size:16px;}
+.stat{gap:4px;padding:7px 2px;}
+</style>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="生字卡">
+<style>.st-badge{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:middle;white-space:nowrap;}
+.st-badge.m{background:#ffe27a;color:#5b4300;}
+.st-badge.l{background:#ffd0d0;color:#8a1f1f;}
+</style>
+<script>const DECK_ID='a2';
+const LZC=(function(){
+  const KEY='lzc_progress_v1', TK='lzc_today_v1';
+  let S={},T={};
+  try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
+  try{T=JSON.parse(localStorage.getItem(TK)||'{}')||{}}catch(e){T={}}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+  const saveT=()=>{try{localStorage.setItem(TK,JSON.stringify(T))}catch(e){}};
+  const pad=n=>String(n).padStart(2,'0');
+  const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  const today=()=>ds(new Date());
+  const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return ds(d)};
+  const id=(deck,it)=>deck+'|'+it.zh+'|'+it.en+'|'+String(it.section||'').split(':').pop();
+  const rec=(deck,it)=>S[id(deck,it)]||null;
+  const ensure=(deck,it)=>{const k=id(deck,it);return S[k]||(S[k]={st:0,w:0})};
+  const INTERVAL={again:1,hard:2,good:7,easy:14};
+  function rate(deck,it,kind){
+    const r=ensure(deck,it);r.last=today();r.due=addDays(INTERVAL[kind]);
+    if(kind==='again'){r.sl=1;r.m=0;r.st=0;r.w=(r.w||0)+1}
+    else if(kind==='hard'){r.m=0;r.st=0}
+    else if(kind==='good'){r.st=(r.st||0)+1;r.sl=0;if(r.st>=2)r.m=1}
+    else{r.st=2;r.m=1;r.sl=0}
+    save();
+  }
+  function game(deck,it,ok,opt){
+    const r=ensure(deck,it);r.last=today();
+    if(ok){r.st=(r.st||0)+1;if(r.st>=2)r.m=1;if(opt&&opt.clearSL)r.sl=0;if(!r.due)r.due=addDays(7)}
+    else{r.sl=1;r.m=0;r.st=0;r.w=(r.w||0)+1;const t=addDays(1);if(!r.due||r.due>t)r.due=t}
+    save();
+  }
+  function status(deck,it){const r=rec(deck,it);if(!r)return 'new';if(r.sl)return 'learning';if(r.m)return 'mastered';return 'seen'}
+  function badge(deck,it){
+    const s=status(deck,it);
+    return s==='mastered'?'<span class="st-badge m">⭐ MASTERED</span>':s==='learning'?'<span class="st-badge l">📘 STILL LEARNING</span>':'';
+  }
+  function dueLabel(deck,it){
+    const r=rec(deck,it);if(!r||!r.due)return '';
+    const a=new Date(today()),b=new Date(r.due),n=Math.round((b-a)/86400000);
+    return n<0?'overdue '+(-n)+'d':n===0?'due today':n===1?'due tomorrow':'due in '+n+'d';
+  }
+  // ---- Today's Review (used by review.html) ----
+  function pick(all,n,exclude){
+    const t=today(),ex=new Set(exclude||[]),out=[];
+    const due=all.filter(x=>!ex.has(x.k)&&S[x.k]&&!S[x.k].sl&&S[x.k].due&&S[x.k].due<=t).sort((a,b)=>S[a.k].due<S[b.k].due?-1:1);
+    due.forEach(x=>{if(out.length<n)out.push(x.k)});
+    if(out.length<n){
+      const byDeck={};
+      all.filter(x=>!ex.has(x.k)&&!S[x.k]).forEach(x=>{(byDeck[x.deck]=byDeck[x.deck]||[]).push(x.k)});
+      const ks=Object.keys(byDeck);let i=0,guard=0;
+      while(out.length<n&&ks.some(k=>byDeck[k].length)&&guard++<5000){
+        const q=byDeck[ks[i%ks.length]];i++;if(q.length)out.push(q.shift());
+      }
+    }
+    if(out.length<n){
+      const rest=all.filter(x=>!ex.has(x.k)&&!out.includes(x.k)&&S[x.k]&&S[x.k].due).sort((a,b)=>S[a.k].due<S[b.k].due?-1:1);
+      rest.forEach(x=>{if(out.length<n)out.push(x.k)});
+    }
+    return out;
+  }
+  function ensureToday(all,size){
+    const t=today();
+    if(T.date===t&&T.ids)return T.ids;
+    if(T.date&&T.ids){
+      T.ids.forEach(k=>{
+        const r=S[k]||(S[k]={st:0,w:0});
+        if(r.last!==T.date){r.sl=1;r.m=0;if(!r.due||r.due>t)r.due=t}
+      });
+      save();
+    }
+    T={date:t,ids:pick(all,size||20,[])};saveT();return T.ids;
+  }
+  function moreToday(all,n){T.ids=T.ids.concat(pick(all,n,T.ids));saveT();return T.ids}
+  function isDone(k){const r=S[k];return !!(r&&r.last===today())}
+  return {id,rec,rate,game,status,badge,dueLabel,ensureToday,moreToday,isDone,today,addDays,
+          raw:()=>S,key:k=>k};
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="back" href="index.html" title="Home">←</a>
+    <div class="ttl"><b>A2</b><small>Green paper · Day 1–2 · 羅世成 Russel Acosta</small></div>
+    <div class="pill">20</div>
+  </div>
+  <div class="sel-row" id="selRow"></div>
+
+  <div class="filter-row section-filter-row" id="sectionFilterRow"></div>
+
+  <div class="tab-nav">
+    <button class="tab-btn active" id="tabBtnQuiz" data-tab="quiz">🎯 Quiz</button>
+    <button class="tab-btn" id="tabBtnVocab" data-tab="vocab">📖 Vocabulary <span class="tab-count" id="vocabCount">0</span></button>
+    <button class="tab-btn" id="tabBtnGame" data-tab="game">🎮 Game</button>
+  </div>
+
+  <div class="tab-panel active" id="quizTab">
+
+    <div class="stats-row">
+      <div class="stat learned">
+        <div class="num" id="learnedNum">0</div>
+        <div class="lbl">Graduated</div>
+      </div>
+      <div class="stat queue">
+        <div class="num" id="queueNum">0</div>
+        <div class="lbl">Still Learning</div>
+      </div>
+      <div class="stat total">
+        <div class="num" id="totalNum">0</div>
+        <div class="lbl">Total</div>
+      </div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div id="gameArea">
+      <div class="card-slot">
+        <div class="index-card" id="indexCard">
+          <span class="tag-corner" id="tagCorner" style="background:var(--tag-pink)">A2</span>
+          <div class="card-body">
+            <div class="section-label" id="sectionLabel">📅 Day 1</div>
+            <div class="zh-row">
+              <div class="zh-big" id="zhBig">零</div>
+              <button class="speak-btn" id="speakWordBtn" title="Listen">🔊</button>
+            </div>
+            <button class="peek-btn" id="peekBtn">👀 Peek pinyin</button>
+            <div class="peek-reveal" id="peekReveal"></div>
+
+            <div class="answer-block" id="answerBlock">
+              <div class="meaning-row">
+                <span class="py-line" id="pyLine">líng</span>
+                <span class="pos-badge" id="posBadge">Number</span>
+              </div>
+              <div class="en-line" id="enLine">zero</div>
+              <div class="example-box">
+                <div class="example-zh" id="exampleZh"><span id="exampleZhText">這是零到九的數字。</span><button class="speak-btn small" id="speakExampleBtn" title="Listen">🔊</button></div>
+                <div class="example-py" id="examplePy">Zhè shì líng dào jiǔ de shùzì.</div>
+                <div class="example-en" id="exampleEn">These are the numbers zero to nine.</div>
+              </div>
+            </div>
+
+            <button class="flip-btn" id="flipBtn">Show Answer 顯示答案</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rate-row" id="rateRow">
+        <button class="rate-btn again" id="rateAgain">😵 Again<span class="sub">back in 1 day</span></button>
+        <button class="rate-btn hard" id="rateHard">😬 Hard<span class="sub">back in 2 days</span></button>
+        <button class="rate-btn good" id="rateGood">🙂 Good<span class="sub">back in 1 week</span></button>
+        <button class="rate-btn easy" id="rateEasy">😎 Easy<span class="sub">back in 2 weeks</span></button>
+      </div>
+
+      <div class="toast" id="toast"></div>
+    </div>
+
+    <div id="completeArea" style="display:none;">
+      <div class="index-card complete-screen">
+        <div class="big">🎓</div>
+        <h2>All caught up!</h2>
+        <p>Every word in this set has graduated for this session.</p>
+        <button class="restart-btn" id="restartBtn">🔁 Restart Deck</button>
+      </div>
+    </div>
+
+    <div class="footer-note">Again = review very soon · Hard = review soon · Good x2 in a row or Easy = graduated<br>20 words from Day 1–2 — pick a day to study a focused set, or use All to drill the whole deck.<br><span style="font-family:'Caveat',cursive; font-size:15px; color:#cbb59e;">crafted with ❤️ by 羅世成 Russel Acosta</span></div>
+
+  </div><!-- /quizTab -->
+
+  <div class="tab-panel" id="vocabTab">
+    <div id="vocabList"></div>
+  </div>
+
+  <div class="tab-panel" id="gameTab">
+    <div id="roundSelect">
+      <div class="mode-row" id="modeRow">
+        <button class="mode-btn active" data-mode="both">🎯 Meaning + Tones</button>
+        <button class="mode-btn" data-mode="meaning">📖 Meaning only</button>
+        <button class="mode-btn" data-mode="tones">🎵 Tones only</button>
+      </div>
+      <div class="mode-hint">Tone practice: draw the tone mark under each character (— ／ ∨ ＼ and a dot for light)</div>
+      <div class="round-grid" id="roundGrid"></div>
+    </div>
+
+    <div id="gamePlay" style="display:none;">
+      <div class="game-header">
+        <button class="game-back" id="gameBackBtn">← Rounds</button>
+        <div class="game-score-pill">
+          <span id="gameScoreText">Score 0</span>
+          <span class="streak" id="gameStreakText">🔥 0</span>
+        </div>
+      </div>
+      <div class="game-progress-track"><div class="game-progress-fill" id="gameProgressFill"></div></div>
+      <div class="game-question-card">
+        <div class="game-q-label" id="gameRoundLabel">Round</div>
+        <div class="game-zh" id="gameZh">字</div>
+        <button class="speak-btn" id="gameSpeakBtn" title="Listen">🔊</button>
+      </div>
+      <div class="game-choices" id="gameChoices"></div>
+      <div class="game-feedback" id="gameFeedback"></div>
+    </div>
+
+    <div id="gameResults" style="display:none;">
+      <div class="game-results">
+        <div class="r-emoji" id="gameResultEmoji">🎉</div>
+        <div class="r-score" id="gameResultScore">0 / 0</div>
+        <div class="r-sub" id="gameResultSub">Great job!</div>
+        <div class="game-results-btns">
+          <button id="gameRetryBtn">↺ Play Again</button>
+          <button class="secondary" id="gameRoundsBtn">🗂️ Other Rounds</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="traceModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Practice Writing</h3>
+        <button class="modal-close" id="modalClose">✕</button>
+      </div>
+      <div class="modal-word-row">
+        <span class="modal-word-zh" id="modalWordZh"></span>
+        <span class="modal-word-py" id="modalWordPy"></span>
+      </div>
+      <div class="trace-chars" id="traceChars"></div>
+      <div class="modal-controls">
+        <button id="modalRetry">↺<span>Retry</span></button>
+        <button class="watch" id="modalWatch">▶<span>Watch</span></button>
+      </div>
+      <div class="modal-hint">Trace the character to practice its strokes.</div>
+    </div>
+  </div>
+
+</div>
+
+<script>/* hanzi-writer 3.7.3 (bundled for offline use) */
+/**
+ * Hanzi Writer v3.7.3 | https://chanind.github.io/hanzi-writer
+ */
+
+var HanziWriter=function(){"use strict";var t,e,r;const i="undefined"==typeof window?global:window,s=i.performance&&(()=>i.performance.now())||(()=>Date.now()),o=(null===(t=i.requestAnimationFrame)||void 0===t?void 0:t.bind(i))||(t=>setTimeout(()=>t(s()),1e3/60)),n=(null===(e=i.cancelAnimationFrame)||void 0===e?void 0:e.bind(i))||clearTimeout;function a(t){return t[t.length-1]}const h=(t,e)=>t<0?e+t:t;function l(t,e){const r={...t};for(const i in e){const s=t[i],o=e[i];s!==o&&(s&&o&&"object"==typeof s&&"object"==typeof o&&!Array.isArray(o)?r[i]=l(s,o):r[i]=o)}return r}let c=0;function d(){return c++,c}function u(t){return t.reduce((t,e)=>e+t,0)/t.length}function _(t){const e=t.toUpperCase().trim();if(/^#([A-F0-9]{3}){1,2}$/.test(e)){let t=e.substring(1).split("");3===t.length&&(t=[t[0],t[0],t[1],t[1],t[2],t[2]]);const r=""+t.join("");return{r:parseInt(r.slice(0,2),16),g:parseInt(r.slice(2,4),16),b:parseInt(r.slice(4,6),16),a:1}}const r=e.match(/^RGBA?\((\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*(\d*\.?\d+))?\)$/);if(r)return{r:parseInt(r[1],10),g:parseInt(r[2],10),b:parseInt(r[3],10),a:parseFloat(r[4]||1,10)};throw new Error("Invalid color: "+t)}function p(t,e){const r={};for(let i=0;i<e;i++)r[i]=t;return r}function g(t,e){const r={};for(let i=0;i<t;i++)r[i]=e(i);return r}const k=(null===(r=i.navigator)||void 0===r?void 0:r.userAgent)||"",m=k.indexOf("MSIE ")>0||k.indexOf("Trident/")>0||k.indexOf("Edge/")>0,f=()=>{};class v{constructor(t,e,r=f){this._mutationChains=[],this._onStateChange=r,this.state={options:{drawingFadeDuration:e.drawingFadeDuration,drawingWidth:e.drawingWidth,drawingColor:_(e.drawingColor),strokeColor:_(e.strokeColor),outlineColor:_(e.outlineColor),radicalColor:_(e.radicalColor||e.strokeColor),highlightColor:_(e.highlightColor)},character:{main:{opacity:e.showCharacter?1:0,strokes:{}},outline:{opacity:e.showOutline?1:0,strokes:{}},highlight:{opacity:1,strokes:{}}},userStrokes:null};for(let e=0;e<t.strokes.length;e++)this.state.character.main.strokes[e]={opacity:1,displayPortion:1},this.state.character.outline.strokes[e]={opacity:1,displayPortion:1},this.state.character.highlight.strokes[e]={opacity:0,displayPortion:1}}overwriteOnStateChange(t){this._onStateChange=t}updateState(t){const e=l(this.state,t);this._onStateChange(e,this.state),this.state=e}run(t,e={}){const r=t.map(t=>t.scope);return this.cancelMutations(r),new Promise(i=>{const s={_isActive:!0,_index:0,_resolve:i,_mutations:t,_loop:e.loop,_scopes:r};this._mutationChains.push(s),this._run(s)})}_run(t){if(!t._isActive)return;const e=t._mutations;if(t._index>=e.length){if(!t._loop)return t._isActive=!1,this._mutationChains=this._mutationChains.filter(e=>e!==t),void t._resolve({canceled:!1});t._index=0}t._mutations[t._index].run(this).then(()=>{t._isActive&&(t._index++,this._run(t))})}_getActiveMutations(){return this._mutationChains.map(t=>t._mutations[t._index])}pauseAll(){this._getActiveMutations().forEach(t=>t.pause())}resumeAll(){this._getActiveMutations().forEach(t=>t.resume())}cancelMutations(t){for(const e of this._mutationChains)for(const r of e._scopes)for(const i of t)(r.startsWith(i)||i.startsWith(r))&&this._cancelMutationChain(e)}cancelAll(){this.cancelMutations([""])}_cancelMutationChain(t){var e;t._isActive=!1;for(let e=t._index;e<t._mutations.length;e++)t._mutations[e].cancel(this);null===(e=t._resolve)||void 0===e||e.call(t,{canceled:!0}),this._mutationChains=this._mutationChains.filter(e=>e!==t)}}const y=(t,e)=>({x:t.x-e.x,y:t.y-e.y}),C=t=>Math.sqrt(Math.pow(t.x,2)+Math.pow(t.y,2)),S=(t,e)=>C(y(t,e)),w=(t,e=1)=>{const r=10*e;return{x:Math.round(r*t.x)/r,y:Math.round(r*t.y)/r}},P=t=>{let e=t[0];return t.slice(1).reduce((t,r)=>{const i=S(r,e);return e=r,t+i},0)},D=(t,e,r)=>{const i=y(e,t),s=r/C(i);return{x:e.x+s*i.x,y:e.y+s*i.y}},x=t=>{const e=((t,e=30)=>{const r=P(t)/(e-1),i=[t[0]],s=a(t),o=t.slice(1);for(let t=0;t<e-2;t++){let t=a(i),e=r,s=!1;for(;!s;){const r=S(t,o[0]);if(r<e)e-=r,t=o.shift();else{const n=D(t,o[0],e-r);i.push(n),s=!0}}}return i.push(s),i})(t),r={x:u(e.map(t=>t.x)),y:u(e.map(t=>t.y))},i=e.map(t=>y(t,r)),s=Math.sqrt(u([Math.pow(i[0].x,2)+Math.pow(i[0].y,2),Math.pow(a(i).x,2)+Math.pow(a(i).y,2)]));return((t,e=.05)=>{const r=t.slice(0,1);for(const i of t.slice(1)){const t=r[r.length-1],s=S(i,t);if(s>e){const o=Math.ceil(s/e),n=s/o;for(let e=0;e<o;e++)r.push(D(i,t,-1*n*(e+1)))}else r.push(i)}return r})(i.map(t=>({x:t.x/s,y:t.y/s})))};function M(t,e=!1){const r=w(t[0]),i=t.slice(1);let s=`M ${r.x} ${r.y}`;return i.forEach(t=>{const e=w(t);s+=` L ${e.x} ${e.y}`}),e&&(s+="Z"),s}const R=(t,e)=>{const r=(t=>{if(t.length<3)return t;const e=[t[0],t[1]];return t.slice(2).forEach(t=>{const r=e.length,i=y(t,e[r-1]),s=y(e[r-1],e[r-2]);i.y*s.x-i.x*s.y==0&&e.pop(),e.push(t)}),e})(t);if(r.length<2)return r;const i=r[1],s=r[0],o=D(i,s,e),n=r.slice(1);return n.unshift(o),n};class T{constructor(t,e,r,i=!1){this.path=t,this.points=e,this.strokeNum=r,this.isInRadical=i}getStartingPoint(){return this.points[0]}getEndingPoint(){return this.points[this.points.length-1]}getLength(){return P(this.points)}getVectors(){let t=this.points[0];return this.points.slice(1).map(e=>{const r=y(e,t);return t=e,r})}getDistance(t){const e=this.points.map(e=>S(e,t));return Math.min(...e)}getAverageDistance(t){return t.reduce((t,e)=>t+this.getDistance(e),0)/t.length}}class A{constructor(t,e){this.symbol=t,this.strokes=e}}function O({radStrokes:t,strokes:e,medians:r}){return e.map((e,i)=>{const s=r[i].map(t=>{const[e,r]=t;return{x:e,y:r}});return new T(e,s,i,(o=i,(null!==(n=null==t?void 0:t.indexOf(o))&&void 0!==n?n:-1)>=0));var o,n})}const[b,$]=[{x:0,y:-124},{x:1024,y:900}],z=$.x-b.x,L=$.y-b.y;class E{constructor(t){const{padding:e,width:r,height:i}=t;this.padding=e,this.width=r,this.height=i;const s=r-2*e,o=i-2*e,n=s/z,a=o/L;this.scale=Math.min(n,a);const h=e+(s-this.scale*z)/2,l=e+(o-this.scale*L)/2;this.xOffset=-1*b.x*this.scale+h,this.yOffset=-1*b.y*this.scale+l}convertExternalPoint(t){return{x:(t.x-this.xOffset)/this.scale,y:(this.height-this.yOffset-t.y)/this.scale}}}const W=(t,e)=>{const r=(t=>{const e=[];let r=t[0];return t.slice(1).forEach(t=>{e.push(y(t,r)),r=t}),e})(t),i=e.getVectors();return u(r.map(t=>{const e=i.map(e=>{return i=t,((r=e).x*i.x+r.y*i.y)/C(r)/C(i);var r,i});return Math.max(...e)}))>0},H=t=>{if(t.length<2)return t;const[e,...r]=t,i=[e];for(const t of r)s=t,o=i[i.length-1],(s.x!==o.x||s.y!==o.y)&&i.push(t);var s,o;return i},F=[Math.PI/16,Math.PI/32,0,-1*Math.PI/32,-1*Math.PI/16],I=(t,e,r)=>{const i=x(t),s=x(e);let o=1/0;return F.forEach(t=>{const e=((t,e)=>{const r=t.length>=e.length?t:e,i=t.length>=e.length?e:t,s=(t,e,s,o)=>{if(0===t&&0===e)return S(r[0],i[0]);if(t>0&&0===e)return Math.max(s[0],S(r[t],i[0]));const n=o[o.length-1];return 0===t&&e>0?Math.max(n,S(r[0],i[e])):Math.max(Math.min(s[e],s[e-1],n),S(r[t],i[e]))};let o=[];for(let t=0;t<r.length;t++){const e=[];for(let r=0;r<i.length;r++)e.push(s(t,r,o,e));o=e}return o[i.length-1]})(i,((t,e)=>t.map(t=>({x:Math.cos(e)*t.x-Math.sin(e)*t.y,y:Math.sin(e)*t.x+Math.cos(e)*t.y})))(s,t));e<o&&(o=e)}),o<=.4*r},B=(t,e,r)=>{const{leniency:i=1,isOutlineVisible:s=!1,checkBackwards:o=!0,averageDistanceThreshold:n=350}=r,a=e.getAverageDistance(t),h=a<=n*(s||e.strokeNum>0?.5:1)*i;if(!h)return{isMatch:!1,avgDist:a,meta:{isStrokeBackwards:!1}};const l=((t,e,r)=>{const i=S(e.getStartingPoint(),t[0]),s=S(e.getEndingPoint(),t[t.length-1]);return i<=250*r&&s<=250*r})(t,e,i),c=W(t,e),d=I(t,e.points,i),u=((t,e,r)=>r*(P(t)+25)/(e.getLength()+25)>=.35)(t,e,i),_=h&&l&&c&&d&&u;if(o&&!_){if(B([...t].reverse(),e,{...r,checkBackwards:!1}).isMatch)return{isMatch:_,avgDist:a,meta:{isStrokeBackwards:!0}}}return{isMatch:_,avgDist:a,meta:{isStrokeBackwards:!1}}};class q{constructor(t,e,r){this.id=t,this.points=[e],this.externalPoints=[r]}appendPoint(t,e){this.points.push(t),this.externalPoints.push(e)}}class N{constructor(t,e,r={}){this._tick=t=>{if(null!==this._startPauseTime)return;const e=Math.min(1,(t-this._startTime-this._pausedDuration)/this._duration);if(1===e)this._renderState.updateState(this._values),this._frameHandle=void 0,this.cancel(this._renderState);else{const t=V(e),r=j(this._startState,this._values,t);this._renderState.updateState(r),this._frameHandle=o(this._tick)}},this.scope=t,this._valuesOrCallable=e,this._duration=r.duration||0,this._force=r.force,this._pausedDuration=0,this._startPauseTime=null}run(t){return this._values||this._inflateValues(t),0===this._duration&&t.updateState(this._values),0===this._duration||U(t.state,this._values)?Promise.resolve():(this._renderState=t,this._startState=t.state,this._startTime=performance.now(),this._frameHandle=o(this._tick),new Promise(t=>{this._resolve=t}))}_inflateValues(t){let e=this._valuesOrCallable;"function"==typeof this._valuesOrCallable&&(e=this._valuesOrCallable(t.state)),this._values=function(t,e){const r=t.split("."),i={};let s=i;for(let t=0;t<r.length;t++){const i=t===r.length-1?e:{};s[r[t]]=i,s=i}return i}(this.scope,e)}pause(){null===this._startPauseTime&&(this._frameHandle&&n(this._frameHandle),this._startPauseTime=performance.now())}resume(){null!==this._startPauseTime&&(this._frameHandle=o(this._tick),this._pausedDuration+=performance.now()-this._startPauseTime,this._startPauseTime=null)}cancel(t){var e;null===(e=this._resolve)||void 0===e||e.call(this),this._resolve=void 0,n(this._frameHandle||-1),this._frameHandle=void 0,this._force&&(this._values||this._inflateValues(t),t.updateState(this._values))}}function j(t,e,r){const i={};for(const s in e){const o=e[s],n=null==t?void 0:t[s];i[s]="number"==typeof n&&"number"==typeof o&&o>=0?r*(o-n)+n:j(n,o,r)}return i}function U(t,e){for(const r in e){const i=e[r],s=null==t?void 0:t[r];if(i>=0){if(i!==s)return!1}else if(!U(s,i))return!1}return!0}N.Delay=class{constructor(t){this._duration=t,this._startTime=null,this._paused=!1,this.scope="delay."+t}run(){return this._startTime=s(),this._runningPromise=new Promise(t=>{this._resolve=t,this._timeout=setTimeout(()=>this.cancel(),this._duration)}),this._runningPromise}pause(){if(this._paused)return;const t=performance.now()-(this._startTime||0);this._duration=Math.max(0,this._duration-t),clearTimeout(this._timeout),this._paused=!0}resume(){this._paused&&(this._startTime=performance.now(),this._timeout=setTimeout(()=>this.cancel(),this._duration),this._paused=!1)}cancel(){clearTimeout(this._timeout),this._resolve&&this._resolve(),this._resolve=void 0}};const V=t=>-Math.cos(t*Math.PI)/2+.5,Q=(t,e,r)=>[new N(`character.${t}.strokes`,p({opacity:1,displayPortion:1},e.strokes.length),{duration:r,force:!0})],G=(t,e,r)=>[new N("character."+t,{opacity:1,strokes:p({opacity:1,displayPortion:1},e.strokes.length)},{duration:r,force:!0})],X=(t,e,r)=>[new N(`character.${t}.opacity`,0,{duration:r,force:!0}),...Q(t,e,0)],K=(t,e,r)=>[new N("options."+t,e,{duration:r})],Y=(t,e,r)=>{const i=t.strokeNum,s=(t.getLength()+600)/(3*r);return[new N("options.highlightColor",e),new N("character.highlight",{opacity:1,strokes:{[i]:{displayPortion:0,opacity:0}}}),new N("character.highlight.strokes."+i,{displayPortion:1,opacity:1},{duration:s}),new N(`character.highlight.strokes.${i}.opacity`,0,{duration:s,force:!0})]},J=(t,e,r)=>{const i=e.strokeNum,s=(e.getLength()+600)/(3*r);return[new N("character."+t,{opacity:1,strokes:{[i]:{displayPortion:0,opacity:1}}}),new N(`character.${t}.strokes.${i}.displayPortion`,1,{duration:s})]},Z=(t,e,r,i,s)=>{let o=X(t,e,r);return o=o.concat(Q(t,e,0)),o.push(new N("character."+t,{opacity:1,strokes:p({opacity:0},e.strokes.length)},{force:!0})),e.strokes.forEach((e,r)=>{r>0&&o.push(new N.Delay(s)),o=o.concat(J(t,e,i))}),o},tt=t=>(null==t?void 0:t.map(t=>new N("userStrokes."+t,null,{force:!0})))||[];class et{constructor(t,e,r){this._currentStrokeIndex=0,this._mistakesOnStroke=0,this._totalMistakes=0,this._character=t,this._renderState=e,this._isActive=!1,this._positioner=r}startQuiz(t){this._userStrokesIds&&this._renderState.run(tt(this._userStrokesIds)),this._userStrokesIds=[],this._isActive=!0,this._options=t;const e=h(t.quizStartStrokeNum,this._character.strokes.length);return this._currentStrokeIndex=Math.min(e,this._character.strokes.length-1),this._mistakesOnStroke=0,this._totalMistakes=0,this._renderState.run((r=this._character,i=t.strokeFadeDuration,s=this._currentStrokeIndex,[...X("main",r,i),new N("character.highlight",{opacity:1,strokes:p({opacity:0},r.strokes.length)},{force:!0}),new N("character.main",{opacity:1,strokes:g(r.strokes.length,t=>({opacity:t<s?1:0}))},{force:!0})]));var r,i,s}startUserStroke(t){var e;if(!this._isActive)return null;if(this._userStroke)return this.endUserStroke();const r=this._positioner.convertExternalPoint(t),i=d();return this._userStroke=new q(i,r,t),null===(e=this._userStrokesIds)||void 0===e||e.push(i),this._renderState.run(((t,e)=>[new N("quiz.activeUserStrokeId",t,{force:!0}),new N("userStrokes."+t,{points:[e],opacity:1},{force:!0})])(i,r))}continueUserStroke(t){if(!this._userStroke)return Promise.resolve();const e=this._positioner.convertExternalPoint(t);this._userStroke.appendPoint(e,t);const r=this._userStroke.points.slice(0);return this._renderState.run((i=this._userStroke.id,[new N(`userStrokes.${i}.points`,r,{force:!0})]));var i}setPositioner(t){this._positioner=t}endUserStroke(){var t,e,r;if(!this._userStroke)return;if(this._renderState.run((e=this._userStroke.id,r=null!==(t=this._options.drawingFadeDuration)&&void 0!==t?t:300,[new N(`userStrokes.${e}.opacity`,0,{duration:r})])),1===this._userStroke.points.length)return void(this._userStroke=void 0);const{acceptBackwardsStrokes:i,markStrokeCorrectAfterMisses:s}=this._options,o=this._getCurrentStroke(),{isMatch:n,meta:a}=function(t,e,r,i={}){const s=e.strokes,o=H(t.points);if(o.length<2)return{isMatch:!1,meta:{isStrokeBackwards:!1}};const{isMatch:n,meta:a,avgDist:h}=B(o,s[r],i);if(!n)return{isMatch:n,meta:a};const l=s.slice(r+1);let c=h;for(let t=0;t<l.length;t++){const{isMatch:e,avgDist:r}=B(o,l[t],{...i,checkBackwards:!1});e&&r<c&&(c=r)}if(c<h){const t=.6*(c+h)/(2*h),{isMatch:e,meta:n}=B(o,s[r],{...i,leniency:(i.leniency||1)*t});return{isMatch:e,meta:n}}return{isMatch:n,meta:a}}(this._userStroke,this._character,this._currentStrokeIndex,{isOutlineVisible:this._renderState.state.character.outline.opacity>0,leniency:this._options.leniency,averageDistanceThreshold:this._options.averageDistanceThreshold}),h=s&&this._mistakesOnStroke+1>=s;if(n||h||a.isStrokeBackwards&&i)this._handleSuccess(a);else{this._handleFailure(a);const{showHintAfterMisses:t,highlightColor:e,strokeHighlightSpeed:r}=this._options;!1!==t&&this._mistakesOnStroke>=t&&this._renderState.run(Y(o,_(e),r))}this._userStroke=void 0}cancel(){this._isActive=!1,this._userStrokesIds&&this._renderState.run(tt(this._userStrokesIds))}_getStrokeData({isCorrect:t,meta:e}){return{character:this._character.symbol,strokeNum:this._currentStrokeIndex,mistakesOnStroke:this._mistakesOnStroke,totalMistakes:this._totalMistakes,strokesRemaining:this._character.strokes.length-this._currentStrokeIndex-(t?1:0),drawnPath:(r=this._userStroke,{pathString:M(r.externalPoints),points:r.points.map(t=>w(t))}),isBackwards:e.isStrokeBackwards};var r}nextStroke(){if(!this._options)return;const{strokes:t,symbol:e}=this._character,{onComplete:r,highlightOnComplete:i,strokeFadeDuration:s,highlightCompleteColor:o,highlightColor:n,strokeHighlightDuration:a}=this._options;let h=(l="main",c=this._currentStrokeIndex,[new N(`character.${l}.strokes.${c}`,{displayPortion:1,opacity:1},{duration:s,force:!0})]);var l,c;this._mistakesOnStroke=0,this._currentStrokeIndex+=1;this._currentStrokeIndex===t.length&&(this._isActive=!1,null==r||r({character:e,totalMistakes:this._totalMistakes}),i&&(h=h.concat(((t,e,r)=>[new N("options.highlightColor",e),...X("highlight",t),...G("highlight",t,r/2),...X("highlight",t,r/2)])(this._character,_(o||n),2*(a||0))))),this._renderState.run(h)}_handleSuccess(t){if(!this._options)return;const{onCorrectStroke:e}=this._options;null==e||e({...this._getStrokeData({isCorrect:!0,meta:t})}),this.nextStroke()}_handleFailure(t){var e,r;this._mistakesOnStroke+=1,this._totalMistakes+=1,null===(e=(r=this._options).onMistake)||void 0===e||e.call(r,this._getStrokeData({isCorrect:!1,meta:t}))}_getCurrentStroke(){return this._character.strokes[this._currentStrokeIndex]}}function rt(t){return document.createElementNS("http://www.w3.org/2000/svg",t)}function it(t,e,r){t.setAttributeNS(null,e,r)}function st(t,e){Object.keys(e).forEach(r=>it(t,r,e[r]))}function ot(t){var e;null==t||null===(e=t.parentNode)||void 0===e||e.removeChild(t)}class nt{constructor(t){this.stroke=t,this._pathLength=t.getLength()+nt.STROKE_WIDTH/2}_getStrokeDashoffset(t){return.999*this._pathLength*(1-t)}_getColor({strokeColor:t,radicalColor:e}){return e&&this.stroke.isInRadical?e:t}}nt.STROKE_WIDTH=200;class at extends nt{constructor(t){super(t),this._oldProps=void 0}mount(t){this._animationPath=rt("path"),this._clip=rt("clipPath"),this._strokePath=rt("path");const e="mask-"+d();it(this._clip,"id",e),it(this._strokePath,"d",this.stroke.path),this._animationPath.style.opacity="0",it(this._animationPath,"clip-path",function(t){let e="";return window.location&&window.location.href&&(e=window.location.href.replace(/#[^#]*$/,"").replace(/"/gi,"%22")),`url("${e}#${t}")`}(e));const r=R(this.stroke.points,100);return it(this._animationPath,"d",M(r)),st(this._animationPath,{stroke:"#FFFFFF","stroke-width":200..toString(),fill:"none","stroke-linecap":"round","stroke-linejoin":"miter","stroke-dasharray":`${this._pathLength},${this._pathLength}`}),this._clip.appendChild(this._strokePath),t.defs.appendChild(this._clip),t.svg.appendChild(this._animationPath),this}render(t){var e,r;if(t===this._oldProps||!this._animationPath)return;t.displayPortion!==(null===(e=this._oldProps)||void 0===e?void 0:e.displayPortion)&&(this._animationPath.style.strokeDashoffset=this._getStrokeDashoffset(t.displayPortion).toString());const i=this._getColor(t);if(!this._oldProps||i!==this._getColor(this._oldProps)){const{r:t,g:e,b:r,a:s}=i;st(this._animationPath,{stroke:`rgba(${t},${e},${r},${s})`})}t.opacity!==(null===(r=this._oldProps)||void 0===r?void 0:r.opacity)&&(this._animationPath.style.opacity=t.opacity.toString()),this._oldProps=t}}class ht{constructor(t){this._oldProps=void 0,this._strokeRenderers=t.strokes.map(t=>new at(t))}mount(t){const e=t.createSubRenderTarget();this._group=e.svg,this._strokeRenderers.forEach(t=>{t.mount(e)})}render(t){var e,r;if(t===this._oldProps||!this._group)return;const{opacity:i,strokes:s,strokeColor:o,radicalColor:n=null}=t;var a;i!==(null===(e=this._oldProps)||void 0===e?void 0:e.opacity)&&(this._group.style.opacity=i.toString(),m||(0===i?this._group.style.display="none":0===(null===(a=this._oldProps)||void 0===a?void 0:a.opacity)&&this._group.style.removeProperty("display")));const h=!this._oldProps||o!==this._oldProps.strokeColor||n!==this._oldProps.radicalColor;if(h||s!==(null===(r=this._oldProps)||void 0===r?void 0:r.strokes))for(let t=0;t<this._strokeRenderers.length;t++){var l;!h&&null!==(l=this._oldProps)&&void 0!==l&&l.strokes&&s[t]===this._oldProps.strokes[t]||this._strokeRenderers[t].render({strokeColor:o,radicalColor:n,opacity:s[t].opacity,displayPortion:s[t].displayPortion})}this._oldProps=t}}class lt{constructor(){this._oldProps=void 0}mount(t){this._path=rt("path"),t.svg.appendChild(this._path)}render(t){var e,r,i,s;if(this._path&&t!==this._oldProps){if(t.strokeColor!==(null===(e=this._oldProps)||void 0===e?void 0:e.strokeColor)||t.strokeWidth!==(null===(r=this._oldProps)||void 0===r?void 0:r.strokeWidth)){const{r:e,g:r,b:i,a:s}=t.strokeColor;st(this._path,{fill:"none",stroke:`rgba(${e},${r},${i},${s})`,"stroke-width":t.strokeWidth.toString(),"stroke-linecap":"round","stroke-linejoin":"round"})}t.opacity!==(null===(i=this._oldProps)||void 0===i?void 0:i.opacity)&&it(this._path,"opacity",t.opacity.toString()),t.points!==(null===(s=this._oldProps)||void 0===s?void 0:s.points)&&it(this._path,"d",M(t.points)),this._oldProps=t}}destroy(){ot(this._path)}}class ct{constructor(t){this.node=t}addPointerStartListener(t){this.node.addEventListener("mousedown",e=>{t(this._eventify(e,this._getMousePoint))}),this.node.addEventListener("touchstart",e=>{t(this._eventify(e,this._getTouchPoint))})}addPointerMoveListener(t){this.node.addEventListener("mousemove",e=>{t(this._eventify(e,this._getMousePoint))}),this.node.addEventListener("touchmove",e=>{t(this._eventify(e,this._getTouchPoint))})}addPointerEndListener(t){document.addEventListener("mouseup",t),document.addEventListener("touchend",t)}getBoundingClientRect(){return this.node.getBoundingClientRect()}updateDimensions(t,e){this.node.setAttribute("width",""+t),this.node.setAttribute("height",""+e)}_eventify(t,e){return{getPoint:()=>e.call(this,t),preventDefault:()=>t.preventDefault()}}_getMousePoint(t){const{left:e,top:r}=this.getBoundingClientRect();return{x:t.clientX-e,y:t.clientY-r}}_getTouchPoint(t){const{left:e,top:r}=this.getBoundingClientRect();return{x:t.touches[0].clientX-e,y:t.touches[0].clientY-r}}}class dt extends ct{constructor(t,e){super(t),this.svg=t,this.defs=e,"createSVGPoint"in t&&(this._pt=t.createSVGPoint())}static init(t,e="100%",r="100%"){const i="string"==typeof t?document.getElementById(t):t;if(!i)throw new Error("HanziWriter target element not found: "+t);const s=i.nodeName.toUpperCase(),o=(()=>{if("SVG"===s||"G"===s)return i;{const t=rt("svg");return i.appendChild(t),t}})();st(o,{width:e,height:r});const n=rt("defs");return o.appendChild(n),new dt(o,n)}createSubRenderTarget(){const t=rt("g");return this.svg.appendChild(t),new dt(t,this.defs)}_getMousePoint(t){if(this._pt&&(this._pt.x=t.clientX,this._pt.y=t.clientY,"getScreenCTM"in this.node)){var e;const t=this._pt.matrixTransform(null===(e=this.node.getScreenCTM())||void 0===e?void 0:e.inverse());return{x:t.x,y:t.y}}return super._getMousePoint.call(this,t)}_getTouchPoint(t){if(this._pt&&(this._pt.x=t.touches[0].clientX,this._pt.y=t.touches[0].clientY,"getScreenCTM"in this.node)){var e;const t=this._pt.matrixTransform(null===(e=this.node.getScreenCTM())||void 0===e?void 0:e.inverse());return{x:t.x,y:t.y}}return super._getTouchPoint(t)}}var ut={HanziWriterRenderer:class{constructor(t,e){this._character=t,this._positioner=e,this._mainCharRenderer=new ht(t),this._outlineCharRenderer=new ht(t),this._highlightCharRenderer=new ht(t),this._userStrokeRenderers={}}mount(t){const e=t.createSubRenderTarget(),r=e.svg,{xOffset:i,yOffset:s,height:o,scale:n}=this._positioner;it(r,"transform",`translate(${i}, ${o-s}) scale(${n}, ${-1*n})`),this._outlineCharRenderer.mount(e),this._mainCharRenderer.mount(e),this._highlightCharRenderer.mount(e),this._positionedTarget=e}render(t){const{main:e,outline:r,highlight:i}=t.character,{outlineColor:s,radicalColor:o,highlightColor:n,strokeColor:a,drawingWidth:h,drawingColor:l}=t.options;this._outlineCharRenderer.render({opacity:r.opacity,strokes:r.strokes,strokeColor:s}),this._mainCharRenderer.render({opacity:e.opacity,strokes:e.strokes,strokeColor:a,radicalColor:o}),this._highlightCharRenderer.render({opacity:i.opacity,strokes:i.strokes,strokeColor:n});const c=t.userStrokes||{};for(const t in this._userStrokeRenderers){var d;if(!c[t])null===(d=this._userStrokeRenderers[t])||void 0===d||d.destroy(),delete this._userStrokeRenderers[t]}for(const t in c){const e=c[t];if(!e)continue;const r={strokeWidth:h,strokeColor:l,...e};(()=>{if(this._userStrokeRenderers[t])return this._userStrokeRenderers[t];const e=new lt;return e.mount(this._positionedTarget),this._userStrokeRenderers[t]=e,e})().render(r)}}destroy(){ot(this._positionedTarget.svg),this._positionedTarget.defs.innerHTML=""}},createRenderTarget:dt.init};const _t=(t,e)=>{t.beginPath();const r=e[0],i=e.slice(1);t.moveTo(r.x,r.y);for(const e of i)t.lineTo(e.x,e.y);t.stroke()};class pt extends nt{constructor(t,e=!0){super(t),e&&Path2D?this._path2D=new Path2D(this.stroke.path):this._pathCmd=(t=>{const e=t.split(/(^|\s+)(?=[A-Z])/).filter(t=>" "!==t),r=[t=>t.beginPath()];for(const t of e){const[e,...i]=t.split(/\s+/),s=i.map(t=>parseFloat(t));"M"===e?r.push(t=>t.moveTo(...s)):"L"===e?r.push(t=>t.lineTo(...s)):"C"===e?r.push(t=>t.bezierCurveTo(...s)):"Q"===e&&r.push(t=>t.quadraticCurveTo(...s))}return t=>r.forEach(e=>e(t))})(this.stroke.path),this._extendedMaskPoints=R(this.stroke.points,nt.STROKE_WIDTH/2)}render(t,e){if(e.opacity<.05)return;var r;(t.save(),this._path2D)?t.clip(this._path2D):(null===(r=this._pathCmd)||void 0===r||r.call(this,t),t.globalAlpha=0,t.stroke(),t.clip());const{r:i,g:s,b:o,a:n}=this._getColor(e),a=1===n?`rgb(${i},${s},${o})`:`rgb(${i},${s},${o},${n})`,h=this._getStrokeDashoffset(e.displayPortion);t.globalAlpha=e.opacity,t.strokeStyle=a,t.fillStyle=a,t.lineWidth=nt.STROKE_WIDTH,t.lineCap="round",t.lineJoin="round",t.setLineDash([this._pathLength,this._pathLength],h),t.lineDashOffset=h,_t(t,this._extendedMaskPoints),t.restore()}}class gt{constructor(t){this._strokeRenderers=t.strokes.map(t=>new pt(t))}render(t,e){if(e.opacity<.05)return;const{opacity:r,strokeColor:i,radicalColor:s,strokes:o}=e;for(let e=0;e<this._strokeRenderers.length;e++)this._strokeRenderers[e].render(t,{strokeColor:i,radicalColor:s,opacity:o[e].opacity*r,displayPortion:o[e].displayPortion||0})}}function kt(t,e){if(e.opacity<.05)return;const{opacity:r,strokeWidth:i,strokeColor:s,points:o}=e,{r:n,g:a,b:h,a:l}=s;t.save(),t.globalAlpha=r,t.lineWidth=i,t.strokeStyle=`rgba(${n},${a},${h},${l})`,t.lineCap="round",t.lineJoin="round",_t(t,o),t.restore()}class mt extends ct{constructor(t){super(t)}static init(t,e="100%",r="100%"){const i="string"==typeof t?document.getElementById(t):t;if(!i)throw new Error("HanziWriter target element not found: "+t);const s=i.nodeName.toUpperCase(),o=(()=>{if("CANVAS"===s)return i;const t=document.createElement("canvas");return i.appendChild(t),t})();return o.setAttribute("width",e),o.setAttribute("height",r),new mt(o)}getContext(){return this.node.getContext("2d")}}var ft={HanziWriterRenderer:class{constructor(t,e){this.destroy=f,this._character=t,this._positioner=e,this._mainCharRenderer=new gt(t),this._outlineCharRenderer=new gt(t),this._highlightCharRenderer=new gt(t)}mount(t){this._target=t}_animationFrame(t){const{width:e,height:r,scale:i,xOffset:s,yOffset:o}=this._positioner,n=this._target.getContext();n.clearRect(0,0,e,r),n.save(),n.translate(s,r-o),n.transform(1,0,0,-1,0,0),n.scale(i,i),t(n),n.restore(),n.draw&&n.draw()}render(t){const{outline:e,main:r,highlight:i}=t.character,{outlineColor:s,strokeColor:o,radicalColor:n,highlightColor:a,drawingColor:h,drawingWidth:l}=t.options;this._animationFrame(c=>{this._outlineCharRenderer.render(c,{opacity:e.opacity,strokes:e.strokes,strokeColor:s}),this._mainCharRenderer.render(c,{opacity:r.opacity,strokes:r.strokes,strokeColor:o,radicalColor:n}),this._highlightCharRenderer.render(c,{opacity:i.opacity,strokes:i.strokes,strokeColor:a});const d=t.userStrokes||{};for(const t in d){const e=d[t];if(e){kt(c,{strokeWidth:l,strokeColor:h,...e})}}})}},createRenderTarget:mt.init};const vt={charDataLoader:(t,e,r)=>{const i=new XMLHttpRequest;i.overrideMimeType&&i.overrideMimeType("application/json"),i.open("GET",(t=>`https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/${t}.json`)(t),!0),i.onerror=t=>{r(i,t)},i.onreadystatechange=()=>{4===i.readyState&&(200===i.status?e(JSON.parse(i.responseText)):0!==i.status&&r&&r(i))},i.send(null)},onLoadCharDataError:null,onLoadCharDataSuccess:null,showOutline:!0,showCharacter:!0,renderer:"svg",width:0,height:0,padding:20,strokeAnimationSpeed:1,strokeFadeDuration:400,strokeHighlightDuration:200,strokeHighlightSpeed:2,delayBetweenStrokes:1e3,delayBetweenLoops:2e3,strokeColor:"#555",radicalColor:null,highlightColor:"#AAF",outlineColor:"#DDD",drawingColor:"#333",leniency:1,showHintAfterMisses:3,highlightOnComplete:!0,highlightCompleteColor:null,markStrokeCorrectAfterMisses:!1,acceptBackwardsStrokes:!1,quizStartStrokeNum:0,averageDistanceThreshold:350,drawingFadeDuration:300,drawingWidth:4,strokeWidth:2,outlineWidth:2,rendererOverride:{}};class yt{constructor(t){this._loadCounter=0,this._isLoading=!1,this.loadingFailed=!1,this._options=t}_debouncedLoad(t,e){const r=t=>{var r;e===this._loadCounter&&(null===(r=this._resolve)||void 0===r||r.call(this,t))},i=t=>{var r;e===this._loadCounter&&(null===(r=this._reject)||void 0===r||r.call(this,t))},s=this._options.charDataLoader(t,r,i);s&&("then"in s?s.then(r).catch(i):r(s))}_setupLoadingPromise(){return new Promise((t,e)=>{this._resolve=t,this._reject=e}).then(t=>{var e,r;return this._isLoading=!1,null===(e=(r=this._options).onLoadCharDataSuccess)||void 0===e||e.call(r,t),t}).catch(t=>{if(this._isLoading=!1,this.loadingFailed=!0,this._options.onLoadCharDataError)return void this._options.onLoadCharDataError(t);if(t instanceof Error)throw t;const e=new Error("Failed to load char data for "+this._loadingChar);throw e.reason=t,e})}loadCharData(t){this._loadingChar=t;const e=this._setupLoadingPromise();return this.loadingFailed=!1,this._isLoading=!0,this._loadCounter++,this._debouncedLoad(t,this._loadCounter),e}}class Ct{constructor(t,e={}){const{HanziWriterRenderer:r,createRenderTarget:i}="canvas"===e.renderer?ft:ut,s=e.rendererOverride||{};this._renderer={HanziWriterRenderer:s.HanziWriterRenderer||r,createRenderTarget:s.createRenderTarget||i},this.target=this._renderer.createRenderTarget(t,e.width,e.height),this._options=this._assignOptions(e),this._loadingManager=new yt(this._options),this._setupListeners()}static create(t,e,r){const i=new Ct(t,r);return i.setCharacter(e),i}static loadCharacterData(t,e={}){const r=(()=>{const{_loadingManager:r,_loadingOptions:i}=Ct;return(null==r?void 0:r._loadingChar)===t&&i===e?r:new yt({...vt,...e})})();return Ct._loadingManager=r,Ct._loadingOptions=e,r.loadCharData(t)}static getScalingTransform(t,e,r=0){const i=new E({width:t,height:e,padding:r});return{x:i.xOffset,y:i.yOffset,scale:i.scale,transform:(s=`\n        translate(${i.xOffset}, ${i.height-i.yOffset})\n        scale(${i.scale}, ${-1*i.scale})\n      `,s.replace(/^\s+/,"").replace(/\s+$/,"")).replace(/\s+/g," ")};var s}showCharacter(t={}){return this._options.showCharacter=!0,this._withData(()=>{var e;return null===(e=this._renderState)||void 0===e?void 0:e.run(G("main",this._character,"number"==typeof t.duration?t.duration:this._options.strokeFadeDuration)).then(e=>{var r;return null===(r=t.onComplete)||void 0===r||r.call(t,e),e})})}hideCharacter(t={}){return this._options.showCharacter=!1,this._withData(()=>{var e;return null===(e=this._renderState)||void 0===e?void 0:e.run(X("main",this._character,"number"==typeof t.duration?t.duration:this._options.strokeFadeDuration)).then(e=>{var r;return null===(r=t.onComplete)||void 0===r||r.call(t,e),e})})}animateCharacter(t={}){return this.cancelQuiz(),this._withData(()=>{var e;return null===(e=this._renderState)||void 0===e?void 0:e.run(Z("main",this._character,this._options.strokeFadeDuration,this._options.strokeAnimationSpeed,this._options.delayBetweenStrokes)).then(e=>{var r;return null===(r=t.onComplete)||void 0===r||r.call(t,e),e})})}animateStroke(t,e={}){return this.cancelQuiz(),this._withData(()=>{var r;return null===(r=this._renderState)||void 0===r?void 0:r.run(((t,e,r,i)=>{const s=e.strokes[r];return[new N("character."+t,r=>{const i=r.character[t],s={opacity:1,strokes:{}};for(let t=0;t<e.strokes.length;t++)s.strokes[t]={opacity:i.opacity*i.strokes[t].opacity};return s}),...J(t,s,i)]})("main",this._character,h(t,this._character.strokes.length),this._options.strokeAnimationSpeed)).then(t=>{var r;return null===(r=e.onComplete)||void 0===r||r.call(e,t),t})})}highlightStroke(t,e={}){return this._withData(()=>{var r,i;if(this._character&&this._renderState)return this._renderState.run(Y((r=this._character.strokes,i=t,r[h(i,r.length)]),_(this._options.highlightColor),this._options.strokeHighlightSpeed)).then(t=>{var r;return null===(r=e.onComplete)||void 0===r||r.call(e,t),t})})}async loopCharacterAnimation(){return this.cancelQuiz(),this._withData(()=>this._renderState.run(((t,e,r,i,s,o)=>{const n=Z(t,e,r,i,s);return n.push(new N.Delay(o)),n})("main",this._character,this._options.strokeFadeDuration,this._options.strokeAnimationSpeed,this._options.delayBetweenStrokes,this._options.delayBetweenLoops),{loop:!0}))}pauseAnimation(){return this._withData(()=>{var t;return null===(t=this._renderState)||void 0===t?void 0:t.pauseAll()})}resumeAnimation(){return this._withData(()=>{var t;return null===(t=this._renderState)||void 0===t?void 0:t.resumeAll()})}showOutline(t={}){return this._options.showOutline=!0,this._withData(()=>{var e;return null===(e=this._renderState)||void 0===e?void 0:e.run(G("outline",this._character,"number"==typeof t.duration?t.duration:this._options.strokeFadeDuration)).then(e=>{var r;return null===(r=t.onComplete)||void 0===r||r.call(t,e),e})})}hideOutline(t={}){return this._options.showOutline=!1,this._withData(()=>{var e;return null===(e=this._renderState)||void 0===e?void 0:e.run(X("outline",this._character,"number"==typeof t.duration?t.duration:this._options.strokeFadeDuration)).then(e=>{var r;return null===(r=t.onComplete)||void 0===r||r.call(t,e),e})})}updateDimensions({width:t,height:e,padding:r}){if(void 0!==t&&(this._options.width=t),void 0!==e&&(this._options.height=e),void 0!==r&&(this._options.padding=r),this.target.updateDimensions(this._options.width,this._options.height),this._character&&this._renderState&&this._hanziWriterRenderer&&this._positioner){this._hanziWriterRenderer.destroy();const t=this._initAndMountHanziWriterRenderer(this._character);this._renderState.overwriteOnStateChange(e=>t.render(e)),t.render(this._renderState.state),this._quiz&&this._quiz.setPositioner(this._positioner)}}updateColor(t,e,r={}){var i;let s=[];const o=_((()=>"radicalColor"!==t||e?e:this._options.strokeColor)());this._options[t]=e;const n=null!==(i=r.duration)&&void 0!==i?i:this._options.strokeFadeDuration;return s=s.concat(K(t,o,n)),"radicalColor"!==t||e||(s=s.concat(K(t,null,0))),this._withData(()=>{var t;return null===(t=this._renderState)||void 0===t?void 0:t.run(s).then(t=>{var e;return null===(e=r.onComplete)||void 0===e||e.call(r,t),t})})}quiz(t={}){return this._withData(async()=>{this._character&&this._renderState&&this._positioner&&(this.cancelQuiz(),this._quiz=new et(this._character,this._renderState,this._positioner),this._options={...this._options,...t},this._quiz.startQuiz(this._options))})}skipQuizStroke(){this._quiz&&this._quiz.nextStroke()}cancelQuiz(){this._quiz&&(this._quiz.cancel(),this._quiz=void 0)}setCharacter(t){return this.cancelQuiz(),this._char=t,this._hanziWriterRenderer&&this._hanziWriterRenderer.destroy(),this._renderState&&this._renderState.cancelAll(),this._hanziWriterRenderer=null,this._withDataPromise=this._loadingManager.loadCharData(t).then(e=>{if(!e||this._loadingManager.loadingFailed)return;this._character=function(t,e){const r=O(e);return new A(t,r)}(t,e),this._renderState=new v(this._character,this._options,t=>r.render(t));const r=this._initAndMountHanziWriterRenderer(this._character);r.render(this._renderState.state)}),this._withDataPromise}_initAndMountHanziWriterRenderer(t){const{width:e,height:r,padding:i}=this._options;this._positioner=new E({width:e,height:r,padding:i});const s=new this._renderer.HanziWriterRenderer(t,this._positioner);return s.mount(this.target),this._hanziWriterRenderer=s,s}async getCharacterData(){if(!this._char)throw new Error("setCharacter() must be called before calling getCharacterData()");return await this._withData(()=>this._character)}_assignOptions(t){const e={...vt,...t};return t.strokeAnimationDuration&&!t.strokeAnimationSpeed&&(e.strokeAnimationSpeed=500/t.strokeAnimationDuration),t.strokeHighlightDuration&&!t.strokeHighlightSpeed&&(e.strokeHighlightSpeed=500/e.strokeHighlightDuration),t.highlightCompleteColor||(e.highlightCompleteColor=e.highlightColor),this._fillWidthAndHeight(e)}_fillWidthAndHeight(t){const e={...t};if(e.width&&!e.height)e.height=e.width;else if(e.height&&!e.width)e.width=e.height;else if(!e.width&&!e.height){const{width:t,height:r}=this.target.getBoundingClientRect(),i=Math.min(t,r);e.width=i,e.height=i}return e}_withData(t){if(this._loadingManager.loadingFailed)throw Error("Failed to load character data. Call setCharacter and try again.");return this._withDataPromise?this._withDataPromise.then(()=>{if(!this._loadingManager.loadingFailed)return t()}):Promise.resolve().then(t)}_setupListeners(){this.target.addPointerStartListener(t=>{this._quiz&&(t.preventDefault(),this._quiz.startUserStroke(t.getPoint()))}),this.target.addPointerMoveListener(t=>{this._quiz&&(t.preventDefault(),this._quiz.continueUserStroke(t.getPoint()))}),this.target.addPointerEndListener(()=>{var t;null===(t=this._quiz)||void 0===t||t.endUserStroke()})}}return Ct._loadingManager=null,Ct._loadingOptions=null,Ct}();
+//# sourceMappingURL=hanzi-writer.min.js.map
+
+</script>
+<script>const CHAR_DATA = {"出":{"strokes":["M 562 435 Q 655 460 729 458 C 759 458 769 501 739 498 Q 646 489 563 474 L 505 464 Q 411 449 330 425 Q 306 421 312 448 Q 327 554 317 572 Q 281 615 250 611 Q 237 607 246 585 Q 268 533 260 479 Q 254 430 233 407 Q 212 388 220 372 Q 233 356 251 343 Q 267 333 278 343 Q 308 376 505 422 L 562 435 Z","M 729 458 Q 728 458 729 457 Q 732 421 741 397 Q 750 376 766 389 Q 799 416 812 514 Q 836 572 843 581 Q 853 597 843 616 Q 822 637 786 662 Q 773 672 757 667 Q 747 663 749 647 Q 777 599 741 501 Q 740 501 739 498 L 729 458 Z","M 551 133 Q 557 289 562 435 L 563 474 Q 564 639 592 778 Q 596 793 570 812 Q 522 837 490 842 Q 468 846 458 835 Q 448 825 459 805 Q 499 747 499 707 Q 503 590 505 464 L 505 422 Q 504 280 495 123 C 493 93 550 103 551 133 Z","M 255 9 Q 274 -7 284 -7 Q 291 -7 299 0 Q 335 45 588 96 Q 595 99 755 123 Q 765 124 775 127 C 804 133 801 162 771 161 Q 677 158 551 133 L 495 123 Q 380 105 341 88 Q 332 85 329 89 Q 326 92 339 215 Q 340 257 288 280 Q 281 283 274 283 Q 259 284 254 281 Q 250 274 263 252 Q 302 179 257 86 Q 250 76 241 66 Q 225 53 228 41 Q 232 29 255 9 Z","M 775 127 Q 779 28 796 3 Q 815 -31 827 -10 Q 840 12 840 66 Q 841 208 844 237 Q 845 258 839 265 Q 824 278 774 294 Q 758 301 751 295 Q 741 288 750 263 Q 763 220 771 161 L 775 127 Z"],"medians":[[[256,598],[288,559],[291,540],[281,399],[335,400],[412,423],[573,458],[714,477],[732,493]],[[765,652],[788,624],[802,593],[763,452],[755,398]],[[473,822],[537,770],[540,733],[525,156],[501,131]],[[259,276],[286,257],[308,219],[309,176],[294,57],[346,60],[429,86],[581,118],[751,142],[768,132]],[[759,285],[801,238],[817,-7]]],"radStrokes":[3,4]},"生":{"strokes":["M 324 495 Q 328 502 332 509 Q 357 558 382 599 Q 392 615 375 630 Q 318 663 296 657 Q 283 654 287 638 Q 308 536 204 397 Q 200 396 160 342 Q 153 324 169 330 Q 188 334 213 357 Q 273 409 311 471 L 324 495 Z","M 556 479 Q 748 518 754 521 Q 764 530 759 539 Q 752 552 721 561 Q 688 568 656 557 Q 607 544 558 529 L 500 516 Q 418 501 324 495 C 294 493 284 484 311 471 L 312 471 Q 351 447 432 459 Q 463 465 499 469 L 556 479 Z","M 549 276 Q 702 307 710 313 Q 720 322 715 331 Q 708 344 676 353 Q 649 359 551 329 L 495 315 Q 428 303 347 295 Q 308 291 336 271 Q 378 244 484 265 Q 488 266 495 267 L 549 276 Z","M 543 92 Q 546 186 549 276 L 551 329 Q 552 405 556 479 L 558 529 Q 567 718 580 760 Q 593 782 578 797 Q 538 828 506 838 Q 490 842 473 829 Q 467 820 474 808 Q 507 751 504 688 Q 503 604 500 516 L 499 469 Q 498 394 495 315 L 495 267 Q 492 179 492 86 C 492 56 542 62 543 92 Z","M 492 86 Q 330 70 144 51 Q 119 48 137 27 Q 173 -9 220 1 Q 520 73 900 54 Q 901 54 904 54 Q 929 53 935 63 Q 942 78 922 95 Q 856 144 785 129 Q 688 113 543 92 L 492 86 Z"],"medians":[[[299,644],[334,603],[309,529],[279,467],[247,420],[219,385],[171,341]],[[320,474],[402,478],[502,492],[690,536],[750,531]],[[338,285],[366,278],[417,279],[558,302],[664,328],[703,325]],[[486,820],[518,796],[535,776],[538,759],[518,115],[498,94]],[[141,39],[198,27],[411,58],[811,95],[886,85],[923,70]]]},"叔":{"strokes":["M 374 458 Q 378 539 383 615 L 384 644 Q 387 710 401 765 Q 405 777 383 792 Q 346 811 321 814 Q 305 818 296 809 Q 289 800 297 785 Q 319 757 320 735 Q 332 602 330 447 C 330 417 373 428 374 458 Z","M 383 615 Q 428 609 491 628 Q 555 649 559 651 Q 566 661 561 669 Q 552 679 521 683 Q 497 684 428 655 Q 407 651 384 644 C 355 635 353 618 383 615 Z","M 355 409 Q 421 425 504 436 Q 522 439 522 447 Q 523 460 504 471 Q 474 483 450 477 Q 408 467 374 458 L 330 447 Q 144 408 61 398 Q 48 397 44 388 Q 41 376 58 364 Q 101 334 145 350 Q 242 383 307 399 Q 308 400 314 400 L 355 409 Z","M 314 400 Q 326 364 325 253 Q 326 138 315 110 Q 311 97 285 100 Q 261 104 236 107 Q 224 107 223 101 Q 222 94 233 85 Q 294 36 315 5 Q 330 -8 340 -6 Q 352 -2 363 33 Q 379 67 377 130 Q 377 278 381 332 Q 390 374 371 395 Q 362 404 355 409 C 332 428 307 429 314 400 Z","M 178 279 Q 156 230 124 187 Q 103 154 120 118 Q 127 99 150 111 Q 202 147 203 219 Q 210 253 203 279 Q 197 288 191 289 Q 182 288 178 279 Z","M 431 291 Q 482 218 507 214 Q 522 213 530 231 Q 533 244 524 266 Q 506 300 437 319 Q 427 322 426 309 Q 425 302 431 291 Z","M 724 232 Q 772 314 815 457 Q 825 488 844 508 Q 863 524 848 538 Q 835 550 801 559 Q 776 565 749 548 Q 716 535 673 521 Q 628 508 555 499 Q 540 498 536 490 Q 532 483 551 475 Q 588 462 640 478 Q 716 505 731 504 Q 759 504 755 474 Q 731 342 687 271 L 660 229 Q 588 144 471 100 Q 458 94 470 88 Q 477 81 520 85 Q 613 94 691 187 L 724 232 Z","M 691 187 Q 727 139 780 82 Q 808 55 852 59 Q 910 63 954 65 Q 967 66 981 71 Q 988 77 978 87 Q 963 97 845 147 Q 788 168 724 232 L 687 271 Q 644 320 598 384 Q 580 409 548 418 Q 536 422 526 416 Q 520 409 529 401 Q 536 394 543 389 Q 567 374 649 245 Q 653 238 660 229 L 691 187 Z"],"medians":[[[308,800],[339,778],[358,752],[353,483],[336,455]],[[390,622],[401,631],[430,634],[503,657],[541,663],[554,659]],[[56,384],[76,377],[120,375],[444,451],[490,455],[510,450]],[[322,398],[348,378],[354,346],[352,183],[343,92],[326,61],[283,74],[232,99]],[[191,277],[175,212],[137,124]],[[439,306],[493,260],[509,233]],[[544,488],[612,489],[739,523],[771,523],[793,514],[779,440],[745,332],[717,271],[683,218],[653,183],[597,136],[537,107],[476,94]],[[534,410],[572,387],[660,266],[717,199],[805,117],[833,104],[974,78]]],"radStrokes":[6,7]},"不":{"strokes":["M 606 682 Q 630 694 746 694 Q 878 694 880 695 Q 880 696 882 697 Q 889 710 877 722 Q 804 782 746 759 Q 467 702 200 680 Q 193 681 188 680 Q 175 679 174 668 Q 173 655 192 642 Q 210 630 241 619 Q 251 615 270 624 Q 337 646 474 667 Q 504 673 560 677 L 606 682 Z","M 560 677 Q 559 677 560 676 Q 561 649 550 612 Q 528 567 504 528 L 470 480 Q 463 473 457 464 Q 399 388 333 332 Q 269 274 111 165 Q 101 161 112 156 Q 157 156 322 262 Q 409 329 484 417 L 539 483 Q 635 609 644 615 Q 654 621 652 632 Q 651 644 639 658 Q 624 674 606 682 C 580 697 561 707 560 677 Z","M 504 528 Q 489 550 466 559 Q 454 560 450 553 Q 444 544 470 480 L 484 417 Q 490 222 461 87 Q 448 38 485 -17 Q 486 -20 490 -23 Q 511 -41 523 -11 Q 539 35 539 86 Q 529 386 536 454 Q 540 472 539 483 C 539 486 523 505 504 528 Z","M 632 397 Q 731 321 850 208 Q 868 189 884 184 Q 894 184 901 195 Q 913 210 897 255 Q 873 327 631 429 Q 621 435 620 421 Q 620 406 632 397 Z"],"medians":[[[187,667],[251,651],[473,690],[771,730],[840,720],[868,709],[879,698]],[[568,677],[601,633],[527,510],[451,416],[369,331],[300,273],[168,187],[115,161]],[[459,548],[477,527],[506,472],[509,231],[498,73],[503,-13]],[[632,417],[751,340],[825,284],[863,245],[884,200]]],"radStrokes":[0]},"同":{"strokes":["M 282 732 Q 258 751 232 761 Q 222 762 214 754 Q 210 747 218 735 Q 276 576 226 266 Q 216 215 198 162 Q 188 134 193 111 Q 202 72 215 58 Q 227 42 239 57 Q 267 90 279 237 Q 273 249 289 563 Q 293 650 299 687 C 303 717 303 717 282 732 Z","M 299 687 Q 306 687 314 689 Q 477 729 676 757 Q 703 763 716 747 Q 732 740 739 667 Q 761 424 753 148 Q 753 108 738 96 Q 720 83 631 99 Q 612 102 615 91 Q 616 82 631 77 Q 712 28 754 -11 Q 779 -33 794 -29 Q 807 -25 819 8 Q 835 60 831 135 Q 804 514 803 654 Q 802 699 815 726 Q 828 751 816 764 Q 804 780 749 807 Q 727 817 705 812 Q 543 758 282 732 C 252 729 270 681 299 687 Z","M 384 586 Q 351 580 375 565 Q 414 544 464 555 Q 530 568 599 583 Q 630 590 635 594 Q 642 601 639 609 Q 632 619 606 627 Q 578 631 551 621 Q 515 609 477 600 Q 434 590 384 586 Z","M 406 441 Q 396 447 366 453 Q 354 456 351 451 Q 344 445 352 430 Q 377 376 391 288 Q 394 261 409 243 Q 425 222 431 237 Q 435 250 434 271 L 430 302 Q 418 384 417 412 C 416 436 416 436 406 441 Z","M 600 324 Q 618 393 649 419 Q 664 435 651 451 Q 579 503 542 479 Q 478 458 406 441 C 377 434 388 403 417 412 Q 423 416 542 439 Q 557 443 563 437 Q 572 428 570 410 Q 563 367 554 328 C 547 299 592 295 600 324 Z","M 434 271 Q 440 271 448 272 Q 500 284 612 292 Q 622 293 624 301 Q 624 308 600 324 C 586 333 584 333 554 328 Q 553 328 552 328 Q 485 312 430 302 C 400 297 404 270 434 271 Z"],"medians":[[[224,749],[257,713],[266,684],[271,521],[249,228],[228,128],[227,63]],[[292,729],[315,713],[708,784],[744,771],[772,742],[770,682],[791,210],[788,92],[771,50],[763,50],[713,59],[625,92]],[[377,577],[387,572],[439,571],[575,603],[628,604]],[[360,443],[385,421],[391,406],[421,243]],[[416,420],[433,433],[541,459],[562,463],[586,455],[608,433],[583,349],[562,333]],[[440,280],[454,291],[553,308],[591,308],[615,300]]],"radStrokes":[3,4,5]},"姑":{"strokes":["M 342 149 Q 366 127 395 95 Q 411 79 420 78 Q 429 78 435 89 Q 442 99 438 130 Q 432 163 373 197 L 330 221 Q 305 236 273 252 Q 254 262 255 284 Q 274 342 292 401 L 304 439 Q 328 527 348 616 Q 358 664 376 688 Q 389 710 382 723 Q 367 742 321 769 Q 300 781 284 772 Q 271 765 281 749 Q 315 698 258 430 L 249 389 Q 240 331 211 283 Q 201 262 233 236 Q 272 212 306 181 L 342 149 Z","M 306 181 Q 248 112 160 56 Q 147 47 159 44 Q 237 38 339 146 Q 340 147 342 149 L 373 197 Q 410 273 420 311 Q 420 347 445 409 Q 449 422 457 434 Q 467 452 451 462 Q 405 499 379 491 Q 364 487 370 472 Q 374 463 377 453 L 380 426 L 380 424 Q 380 322 330 221 L 306 181 Z","M 377 453 Q 340 447 304 439 L 258 430 Q 185 420 107 406 Q 85 402 52 407 Q 39 407 36 398 Q 33 386 41 377 Q 60 359 89 337 Q 99 333 111 340 Q 171 373 249 389 L 292 401 Q 325 411 361 420 Q 370 423 380 426 C 409 435 407 458 377 453 Z","M 695 457 Q 731 464 912 489 Q 922 488 932 500 Q 933 513 910 524 Q 871 546 791 521 Q 704 502 699 500 L 647 490 Q 614 486 584 481 Q 536 477 485 470 Q 454 466 478 448 Q 508 423 555 431 Q 595 440 646 448 L 695 457 Z","M 681 294 Q 688 378 695 457 L 699 500 Q 706 639 733 740 Q 737 752 715 769 Q 678 791 651 796 Q 633 800 624 791 Q 615 784 624 766 Q 651 723 650 694 Q 651 597 647 490 L 646 448 Q 642 370 634 284 C 631 254 679 264 681 294 Z","M 547 271 Q 535 278 500 285 Q 487 289 483 284 Q 476 277 485 260 Q 515 191 530 81 Q 533 47 551 25 Q 570 1 575 17 Q 579 30 580 52 L 576 91 Q 560 202 556 238 C 553 268 552 268 547 271 Z","M 817 113 Q 847 215 883 240 Q 901 259 885 279 Q 867 294 812 322 Q 793 329 769 321 Q 723 305 681 294 L 634 284 Q 591 277 547 271 C 517 267 526 234 556 238 Q 568 239 582 242 Q 667 257 749 271 Q 771 275 779 267 Q 797 248 764 125 C 756 96 808 84 817 113 Z","M 580 52 Q 589 51 601 53 Q 673 68 825 78 Q 838 79 839 89 Q 839 96 817 113 L 764 125 Q 757 125 753 123 Q 653 101 576 91 C 546 87 550 53 580 52 Z"],"medians":[[[290,759],[315,741],[336,706],[286,452],[233,272],[249,247],[381,156],[405,131],[420,92]],[[380,479],[401,464],[417,441],[393,313],[356,217],[324,164],[273,113],[222,75],[165,50]],[[50,393],[99,371],[165,392],[350,432],[371,445]],[[479,460],[505,453],[544,453],[855,508],[921,502]],[[637,779],[687,736],[662,334],[659,311],[639,291]],[[490,277],[523,247],[564,24]],[[555,267],[572,257],[769,296],[798,293],[832,257],[798,146],[774,136]],[[585,59],[598,74],[750,98],[806,96],[830,89]]],"radStrokes":[0,1,2]},"住":{"strokes":["M 255 480 Q 304 543 359 630 Q 387 681 412 705 Q 422 717 417 732 Q 413 747 381 771 Q 351 792 331 791 Q 310 790 319 765 Q 334 731 321 703 Q 282 607 223 518 Q 166 433 87 338 Q 77 326 74 320 Q 70 307 86 310 Q 128 320 228 447 L 255 480 Z","M 228 447 Q 229 441 234 435 Q 249 402 251 325 Q 251 196 226 91 Q 216 46 250 -5 Q 251 -5 253 -8 Q 271 -24 283 3 Q 298 43 297 90 Q 294 340 301 396 Q 308 423 299 434 Q 260 476 255 480 C 234 501 215 474 228 447 Z","M 569 717 Q 602 692 637 660 Q 653 647 671 648 Q 684 649 688 664 Q 692 682 681 715 Q 674 737 637 753 Q 552 778 536 772 Q 530 766 533 752 Q 537 739 569 717 Z","M 640 524 Q 701 537 767 548 Q 825 560 834 567 Q 843 574 839 584 Q 832 596 802 605 Q 775 611 659 577 Q 524 550 431 541 Q 394 537 420 518 Q 459 491 519 504 Q 552 510 586 515 L 640 524 Z","M 648 300 Q 678 306 785 318 Q 795 317 805 330 Q 806 342 783 352 Q 752 374 654 345 Q 651 345 649 344 L 600 333 Q 564 327 440 313 Q 412 309 434 292 Q 461 267 508 275 Q 548 284 600 292 L 648 300 Z","M 643 128 Q 644 219 648 300 L 649 344 Q 652 510 653 511 Q 646 520 640 524 C 618 544 576 543 586 515 Q 599 494 600 333 L 600 292 Q 599 223 599 122 C 599 92 643 98 643 128 Z","M 599 122 Q 487 112 354 99 Q 332 98 347 79 Q 362 64 380 58 Q 402 51 419 56 Q 638 107 900 86 Q 903 87 908 86 Q 929 86 934 95 Q 940 107 923 122 Q 869 164 831 156 Q 759 143 643 128 L 599 122 Z"],"medians":[[[330,775],[349,760],[370,724],[336,654],[280,558],[204,450],[131,362],[84,319]],[[253,473],[258,443],[273,417],[272,213],[260,69],[266,4]],[[540,765],[639,710],[670,667]],[[423,531],[444,524],[492,524],[629,546],[764,576],[827,578]],[[435,303],[483,295],[723,336],[794,332]],[[593,515],[622,491],[625,433],[622,153],[605,131]],[[351,89],[409,79],[655,111],[830,123],[873,119],[922,102]]],"radStrokes":[0,1]},"址":{"strokes":["M 307 438 Q 334 447 364 454 Q 397 464 401 469 Q 408 476 404 485 Q 397 495 367 501 Q 339 504 310 490 Q 309 490 309 489 L 261 471 Q 182 449 138 441 Q 104 432 130 418 Q 170 400 242 420 Q 249 423 262 425 L 307 438 Z","M 301 241 Q 305 343 307 438 L 309 489 Q 309 576 329 685 Q 333 697 311 712 Q 274 731 249 734 Q 233 738 224 728 Q 217 721 225 705 Q 255 663 255 635 Q 259 556 261 471 L 262 425 Q 262 328 258 223 C 257 193 300 211 301 241 Z","M 258 223 Q 198 199 135 172 Q 116 165 84 161 Q 71 158 70 147 Q 70 134 80 126 Q 105 113 142 97 Q 152 96 164 105 Q 206 147 357 231 Q 381 249 406 266 Q 418 276 417 285 Q 411 289 399 286 Q 351 264 301 241 L 258 223 Z","M 667 147 Q 671 295 673 433 L 674 462 Q 677 625 697 716 Q 701 729 678 745 Q 638 766 610 770 Q 591 774 582 764 Q 573 754 584 738 Q 618 686 619 651 Q 632 416 620 140 C 619 110 666 117 667 147 Z","M 673 433 Q 713 418 800 439 Q 830 446 863 455 Q 882 461 885 464 Q 895 474 889 483 Q 879 496 846 501 Q 824 504 742 477 Q 718 470 676 463 Q 675 463 674 462 C 645 454 644 442 673 433 Z","M 537 130 Q 522 344 529 390 Q 532 414 516 426 Q 492 445 464 453 Q 449 459 440 452 Q 433 445 439 430 Q 461 388 472 344 Q 479 301 495 125 C 498 95 539 100 537 130 Z","M 495 125 Q 431 119 365 111 Q 343 110 359 91 Q 374 76 392 71 Q 414 64 431 69 Q 608 114 869 107 Q 888 107 909 106 Q 930 106 935 115 Q 941 127 924 141 Q 866 186 822 172 Q 759 162 667 147 L 620 140 Q 578 136 537 130 L 495 125 Z"],"medians":[[[131,430],[198,432],[327,471],[393,479]],[[237,718],[286,679],[289,649],[280,255],[263,231]],[[86,146],[135,136],[151,140],[412,281]],[[596,753],[650,710],[652,692],[646,188],[644,167],[627,148]],[[679,455],[693,447],[717,448],[841,476],[877,476]],[[449,443],[493,397],[514,147],[501,138]],[[362,101],[414,92],[646,124],[835,141],[872,138],[923,121]]],"radStrokes":[0,1,2]},"孫":{"strokes":["M 323 547 Q 426 670 463 689 Q 482 696 474 712 Q 470 728 404 757 Q 385 764 364 755 Q 315 733 240 707 Q 221 700 173 698 Q 151 697 159 678 Q 168 666 186 656 Q 217 641 248 662 Q 263 669 342 709 Q 355 715 369 707 Q 382 700 376 685 Q 345 627 308 556 C 294 529 304 524 323 547 Z","M 374 449 Q 356 527 323 547 L 308 556 Q 307 557 306 557 Q 287 566 276 560 Q 263 554 276 541 Q 309 513 326 415 L 332 372 Q 347 228 309 142 Q 294 118 262 127 Q 231 134 204 142 Q 194 145 197 134 Q 201 127 219 114 Q 256 80 269 54 Q 278 36 293 38 Q 306 39 333 62 Q 411 137 381 413 L 374 449 Z","M 381 413 Q 453 476 452 494 Q 445 498 433 491 Q 405 472 374 449 L 326 415 Q 244 360 151 297 Q 132 284 95 272 Q 82 268 84 256 Q 85 243 97 237 Q 125 228 163 220 Q 173 220 183 232 Q 234 295 332 372 L 381 413 Z","M 646 718 Q 758 757 795 763 Q 811 763 816 770 Q 820 780 809 793 Q 749 839 717 836 Q 710 832 709 821 Q 703 779 505 700 Q 501 691 506 688 Q 518 685 609 709 Q 610 710 612 709 L 646 718 Z","M 682 534 Q 621 531 570 526 Q 551 526 560 538 Q 615 605 665 654 Q 680 667 678 675 Q 677 688 646 718 C 625 739 614 739 612 709 Q 615 673 547 577 Q 531 555 502 534 Q 486 521 486 511 Q 489 495 501 477 Q 510 467 521 473 Q 552 489 659 510 Q 660 511 662 510 C 692 514 712 536 682 534 Z","M 652 347 Q 670 359 790 385 C 819 391 802 407 772 403 Q 688 393 590 369 Q 571 365 584 379 Q 740 524 791 555 Q 806 562 801 575 Q 794 597 762 623 Q 746 636 736 634 Q 724 633 724 616 Q 723 592 682 534 L 662 510 Q 518 369 499 362 Q 483 355 485 339 Q 485 326 509 301 Q 519 288 536 298 Q 573 319 611 333 L 652 347 Z","M 790 385 Q 814 352 834 349 Q 844 349 849 361 Q 855 374 849 402 Q 842 429 768 452 Q 755 456 748 455 Q 744 452 743 440 Q 746 430 768 408 Q 769 407 772 403 L 790 385 Z","M 611 333 Q 645 299 641 85 Q 640 82 640 77 Q 639 61 630 54 Q 623 48 612 52 Q 579 62 547 74 Q 534 78 535 70 Q 535 63 545 55 Q 612 -15 632 -55 Q 645 -73 662 -59 Q 704 -20 698 73 Q 686 250 698 288 Q 698 291 699 292 Q 708 310 691 323 Q 673 339 652 347 C 625 359 594 358 611 333 Z","M 490 232 Q 471 186 444 145 Q 426 118 442 87 Q 449 71 467 83 Q 507 113 513 181 Q 517 209 511 232 Q 507 239 501 240 Q 494 239 490 232 Z","M 767 239 Q 813 190 866 119 Q 881 97 896 91 Q 905 90 913 99 Q 926 111 918 157 Q 912 199 842 236 Q 796 260 771 271 Q 762 277 759 265 Q 758 252 767 239 Z"],"medians":[[[169,686],[192,677],[219,676],[354,731],[386,731],[401,723],[417,706],[408,686],[325,561],[316,561]],[[279,551],[293,547],[325,512],[349,438],[359,376],[363,291],[353,177],[335,122],[298,86],[205,134]],[[97,259],[158,258],[236,325],[399,447],[447,492]],[[807,776],[740,791],[650,741],[552,706],[545,708],[536,700],[519,703],[509,694]],[[619,705],[638,688],[638,671],[545,549],[534,515],[567,507],[646,518],[675,530]],[[738,620],[754,578],[674,489],[569,394],[559,380],[553,352],[583,346],[680,374],[769,391]],[[752,445],[814,401],[833,365]],[[618,335],[651,317],[664,299],[670,108],[666,44],[653,16],[644,10],[611,23],[542,68]],[[501,229],[484,159],[456,92]],[[769,260],[870,173],[889,143],[898,106]]],"radStrokes":[0,1,2]},"女":{"strokes":["M 445 467 Q 485 576 514 665 Q 526 705 540 732 Q 562 757 524 789 Q 478 825 449 826 Q 433 827 429 815 Q 425 806 434 798 Q 455 774 453 731 Q 441 625 390 461 L 375 416 Q 348 338 337 327 Q 313 309 331 280 Q 340 270 356 274 Q 393 283 491 221 L 535 192 Q 637 132 757 11 Q 776 -8 789 -7 Q 805 -6 805 17 Q 804 54 773 100 Q 755 127 701 153 Q 599 213 569 230 L 519 256 Q 395 320 393 327 Q 393 333 427 423 L 445 467 Z","M 695 496 Q 656 544 628 541 Q 612 540 614 522 Q 618 504 617 486 L 606 440 Q 566 319 519 256 L 491 221 Q 406 128 277 81 Q 256 74 237 65 Q 221 59 233 53 Q 248 49 289 53 Q 356 63 413 95 Q 473 122 535 192 L 569 230 Q 600 275 659 395 Q 669 423 688 447 C 705 472 710 479 695 496 Z","M 688 447 Q 757 456 931 443 Q 956 440 962 449 Q 969 462 957 475 Q 926 503 881 524 Q 866 531 839 522 Q 767 507 695 496 L 617 486 Q 461 471 445 467 L 390 461 Q 314 454 268 447 Q 189 435 73 434 Q 60 434 57 422 Q 57 409 76 394 Q 94 381 126 369 Q 138 365 156 373 Q 205 392 375 416 L 427 423 Q 448 426 606 440 L 688 447 Z"],"medians":[[[442,810],[475,787],[498,746],[453,573],[373,346],[365,309],[498,244],[675,132],[740,81],[787,11]],[[628,527],[652,492],[651,462],[587,314],[549,249],[520,214],[452,148],[384,105],[321,78],[238,58]],[[70,420],[138,402],[383,440],[857,487],[913,474],[950,458]]]},"母":{"strokes":["M 383 734 Q 331 780 318 769 Q 311 759 310 746 Q 346 674 296 470 Q 295 466 293 461 L 284 426 Q 242 282 195 236 Q 174 215 217 167 Q 226 157 242 165 Q 315 201 494 201 Q 602 204 630 195 L 690 185 Q 763 172 831 147 Q 855 137 866 141 Q 879 145 871 166 Q 862 188 808 229 Q 789 245 699 237 L 639 237 Q 455 243 291 233 Q 269 230 276 249 Q 307 352 332 433 L 341 465 Q 369 568 381 627 Q 387 669 396 696 C 402 719 402 719 383 734 Z","M 723 506 Q 727 671 740 705 Q 755 729 743 737 Q 736 750 676 788 Q 660 801 611 783 Q 529 762 383 734 C 354 728 367 689 396 696 Q 408 697 423 702 Q 618 756 646 731 Q 662 724 663 692 Q 664 586 664 498 L 662 456 Q 659 333 639 237 L 630 195 Q 596 78 572 59 Q 565 55 531 67 Q 506 77 490 83 Q 477 86 480 73 Q 483 64 502 50 Q 544 7 563 -26 Q 594 -56 614 -36 Q 657 19 690 185 L 699 237 Q 708 276 721 457 L 723 506 Z","M 463 611 Q 485 589 510 562 Q 522 549 537 548 Q 547 548 553 561 Q 557 574 551 604 Q 547 622 519 636 Q 458 663 440 659 Q 436 655 436 643 Q 439 633 463 611 Z","M 721 457 Q 785 458 857 455 Q 947 452 954 461 Q 960 474 943 489 Q 885 537 810 519 Q 770 513 723 506 L 664 498 Q 589 491 500 480 Q 424 473 341 465 L 293 461 Q 187 454 74 443 Q 52 442 68 423 Q 83 407 101 401 Q 123 394 141 399 Q 210 415 284 426 L 332 433 Q 378 440 428 444 Q 525 456 662 456 L 721 457 Z","M 429 361 Q 477 301 507 288 Q 522 284 531 297 Q 538 309 536 325 Q 524 374 444 397 L 443 398 Q 427 402 418 400 Q 411 399 413 387 Q 414 375 429 361 Z"],"medians":[[[325,759],[357,704],[347,591],[306,420],[236,214],[285,207],[406,219],[532,221],[735,209],[796,196],[860,155]],[[394,731],[411,719],[546,750],[643,764],[668,756],[701,720],[686,358],[669,235],[637,104],[611,43],[592,16],[561,28],[490,73]],[[444,653],[512,606],[536,566]],[[71,433],[123,422],[383,456],[838,490],[897,484],[947,468]],[[424,390],[491,339],[513,307]]]},"語":{"strokes":["M 306 779 Q 328 757 353 732 Q 368 716 386 717 Q 399 718 404 733 Q 410 749 400 784 Q 394 803 364 816 Q 289 843 276 835 Q 270 831 272 816 Q 276 803 306 779 Z","M 70 594 Q 57 593 53 584 Q 49 572 66 560 Q 111 530 153 544 Q 288 587 431 605 Q 449 606 450 615 Q 451 628 432 639 Q 402 652 378 646 Q 146 598 70 594 Z","M 205 483 Q 172 474 197 461 Q 236 445 296 463 Q 324 472 355 479 Q 371 483 374 486 Q 381 495 376 502 Q 369 512 341 516 Q 328 517 254 493 Q 230 487 205 483 Z","M 214 395 Q 181 388 206 373 Q 248 352 295 370 Q 325 377 357 384 Q 370 388 373 390 Q 380 397 376 405 Q 369 415 341 420 Q 313 424 256 402 Q 237 398 214 395 Z","M 181 268 Q 169 272 144 276 Q 132 280 129 274 Q 122 268 131 252 Q 161 191 179 93 Q 183 63 200 43 Q 218 21 223 37 Q 230 59 223 102 Q 222 105 222 106 L 216 139 Q 200 218 199 241 C 197 263 197 263 181 268 Z","M 361 161 Q 379 228 400 247 Q 422 272 399 287 Q 380 299 352 316 Q 333 326 314 315 Q 277 291 181 268 C 152 261 170 233 199 241 Q 199 242 202 242 Q 248 254 289 263 Q 316 270 322 259 Q 329 255 323 225 Q 317 200 311 168 C 305 139 353 132 361 161 Z","M 222 106 Q 228 106 236 108 Q 278 120 370 133 Q 380 134 381 144 Q 381 151 361 161 L 311 168 Q 307 168 302 166 Q 253 150 216 139 C 187 130 192 104 222 106 Z","M 646 691 Q 836 734 847 741 Q 857 750 852 759 Q 843 772 812 779 Q 782 785 689 752 Q 574 727 526 720 Q 486 713 515 695 Q 551 676 599 681 L 646 691 Z","M 650 568 Q 651 578 671 619 Q 687 650 679 664 Q 676 667 675 669 Q 659 682 646 691 C 622 708 590 710 599 681 Q 609 653 606 636 Q 599 596 590 552 L 582 516 Q 567 453 550 385 C 543 356 584 361 593 390 Q 615 462 638 528 L 650 568 Z","M 763 413 Q 790 494 826 520 Q 842 539 828 556 Q 812 569 759 595 Q 741 602 720 594 Q 683 579 650 568 L 590 552 Q 544 543 499 536 Q 483 535 485 525 Q 488 518 506 511 Q 531 501 566 513 Q 573 514 582 516 L 638 528 Q 723 547 732 540 Q 741 531 738 512 Q 725 452 708 405 C 698 377 753 385 763 413 Z","M 550 385 Q 480 379 404 369 Q 385 368 399 351 Q 412 338 429 332 Q 450 326 465 331 Q 627 373 970 374 Q 989 373 994 382 Q 1000 392 984 406 Q 927 449 867 431 Q 821 424 763 413 L 708 405 Q 692 404 676 401 Q 636 397 593 390 L 550 385 Z","M 539 257 Q 526 264 496 269 Q 483 273 479 267 Q 472 261 481 244 Q 511 180 527 73 Q 530 42 547 20 Q 566 -2 571 13 Q 577 28 576 51 L 571 92 Q 556 188 553 221 C 550 251 550 252 539 257 Z","M 800 112 Q 830 193 867 217 Q 886 236 871 257 Q 853 272 793 304 Q 775 313 751 305 Q 675 277 539 257 C 509 253 523 217 553 221 Q 566 222 579 226 Q 658 238 735 249 Q 754 253 762 245 Q 771 235 768 216 Q 756 164 742 121 C 733 92 789 84 800 112 Z","M 576 51 Q 586 51 597 52 Q 664 65 812 72 Q 825 73 827 83 Q 827 92 800 112 L 742 121 Q 739 122 736 121 Q 645 102 571 92 C 541 88 546 50 576 51 Z"],"medians":[[[281,827],[361,776],[384,737]],[[65,579],[120,569],[349,618],[396,624],[438,618]],[[199,473],[252,473],[339,496],[366,495]],[[207,385],[244,380],[326,399],[365,399]],[[138,266],[171,232],[212,42]],[[192,269],[207,258],[323,290],[342,285],[363,264],[361,253],[342,190],[318,175]],[[228,113],[240,128],[300,144],[371,143]],[[517,709],[539,703],[590,705],[790,753],[840,753]],[[607,674],[640,654],[642,641],[577,409],[557,391]],[[494,527],[540,525],[723,568],[755,563],[780,536],[745,436],[714,411]],[[402,360],[449,351],[658,381],[893,405],[926,404],[983,388]],[[487,259],[516,235],[524,217],[560,20]],[[549,254],[565,242],[754,278],[787,270],[816,236],[784,152],[750,125]],[[581,59],[594,74],[733,94],[790,93],[818,83]]],"radStrokes":[0,1,2,3,4,5,6]},"子":{"strokes":["M 544 561 Q 575 580 648 638 Q 679 666 700 671 Q 737 683 739 698 Q 740 708 705 746 Q 672 782 661 780 Q 657 783 644 778 Q 575 748 344 719 Q 323 720 309 722 Q 290 726 283 715 Q 280 708 288 697 Q 298 684 322 666 Q 343 650 354 650 Q 364 649 384 662 Q 420 690 607 732 Q 632 738 637 735 Q 643 731 642 723 Q 642 714 543 589 Q 534 580 529 573 C 509 550 519 545 544 561 Z","M 529 573 Q 505 588 486 592 Q 474 596 466 591 Q 462 587 474 574 Q 495 544 508 451 L 513 407 Q 541 169 492 90 Q 489 83 482 81 Q 467 77 356 100 Q 349 100 346 97 Q 345 93 354 85 Q 429 30 470 -13 Q 483 -26 492 -24 Q 505 -23 527 -1 Q 575 44 576 136 Q 583 239 562 411 L 557 457 Q 551 505 549 542 Q 549 554 544 561 L 529 573 Z","M 508 451 Q 499 452 299 429 Q 227 419 121 418 Q 108 418 106 406 Q 105 393 124 378 Q 142 365 174 353 Q 186 349 204 357 Q 222 363 297 375 Q 393 397 513 407 L 562 411 Q 769 430 888 417 Q 937 417 940 418 Q 940 421 942 421 Q 949 434 937 447 Q 864 513 800 491 Q 739 479 675 469 Q 605 463 557 457 L 508 451 Z"],"medians":[[[294,711],[355,686],[462,717],[620,752],[658,752],[675,732],[681,708],[549,578],[536,574]],[[472,588],[516,549],[530,478],[550,263],[549,179],[537,99],[523,64],[505,42],[490,34],[383,79],[368,91],[353,93]],[[119,405],[142,394],[186,386],[410,420],[826,459],[855,457],[916,439],[937,422]]]},"表":{"strokes":["M 531 680 Q 673 714 679 718 Q 686 725 683 733 Q 676 743 650 751 Q 622 755 534 725 L 471 708 Q 402 695 328 686 Q 295 680 319 665 Q 356 646 433 661 Q 451 665 472 668 L 531 680 Z","M 523 561 Q 541 565 563 570 Q 611 577 649 585 Q 659 584 666 596 Q 667 606 646 615 Q 612 633 543 607 Q 534 606 526 602 L 474 588 Q 440 581 408 574 Q 375 570 339 562 Q 314 558 334 543 Q 361 524 400 532 Q 433 541 475 550 L 523 561 Z","M 519 484 Q 520 524 523 561 L 526 602 Q 527 642 531 680 L 534 725 Q 535 740 549 793 Q 552 803 531 819 Q 494 838 469 843 Q 453 846 444 837 Q 437 830 445 814 Q 467 784 467 764 Q 468 737 471 708 L 472 668 Q 473 629 474 588 L 475 550 Q 474 513 474 474 C 474 444 518 454 519 484 Z","M 449 434 Q 509 446 758 464 Q 777 465 781 474 Q 785 486 769 498 Q 712 535 654 516 Q 597 503 519 484 L 474 474 Q 470 475 468 474 Q 348 452 207 426 Q 188 423 203 407 Q 216 394 235 390 Q 254 386 270 391 Q 330 412 400 425 L 449 434 Z","M 450 377 Q 475 408 475 414 Q 474 426 449 434 C 421 446 409 451 400 425 Q 370 329 204 193 Q 156 156 85 103 Q 66 90 90 92 Q 190 107 353 269 L 377 294 Q 386 306 397 317 Q 415 338 429 354 L 450 377 Z","M 353 269 Q 368 235 367 204 Q 367 110 359 80 Q 353 49 339 32 Q 326 10 333 -13 Q 343 -47 361 -60 Q 371 -69 386 -49 Q 428 -3 566 111 Q 585 126 586 133 Q 587 148 566 136 Q 425 60 415 64 Q 406 70 407 90 Q 414 205 422 234 Q 428 255 413 267 Q 394 288 377 294 C 351 308 342 297 353 269 Z","M 584 272 Q 624 293 651 308 Q 723 351 739 356 Q 761 365 752 383 Q 739 402 714 418 Q 692 434 678 432 Q 665 431 668 417 Q 668 390 570 285 C 550 263 557 258 584 272 Z","M 570 285 Q 531 319 489 360 Q 473 378 454 378 Q 451 378 450 377 C 420 381 402 367 429 354 Q 469 338 498 302 Q 739 43 782 32 Q 851 32 949 57 Q 968 61 973 70 Q 977 77 965 81 Q 788 114 680 194 Q 635 227 584 272 L 570 285 Z"],"medians":[[[321,677],[349,672],[403,675],[540,702],[618,726],[673,728]],[[335,553],[402,553],[605,600],[656,597]],[[456,827],[505,787],[498,509],[480,482]],[[206,416],[260,412],[421,448],[680,490],[713,491],[769,479]],[[465,414],[447,411],[424,397],[349,297],[255,207],[177,147],[94,100]],[[379,284],[393,242],[382,67],[390,23],[439,40],[576,133]],[[677,422],[698,381],[613,306],[588,289],[582,291]],[[438,356],[457,360],[471,352],[658,174],[787,82],[884,70],[964,72]]],"radStrokes":[3,4,5,6,7]},"關":{"strokes":["M 230 746 Q 209 765 183 773 Q 173 774 167 766 Q 164 760 171 750 Q 219 635 193 331 Q 192 325 192 317 Q 185 220 152 126 Q 145 99 149 80 Q 156 46 169 33 Q 179 18 190 32 Q 223 69 227 228 Q 230 495 232 522 L 233 547 Q 233 583 236 611 L 238 643 Q 241 695 246 718 Q 246 722 246 724 C 247 733 247 733 230 746 Z","M 323 533 Q 324 530 329 525 Q 348 500 365 522 Q 374 534 380 583 Q 380 688 404 727 Q 414 743 402 755 Q 386 768 359 781 Q 346 785 333 779 Q 284 758 230 746 C 201 739 218 712 246 724 Q 249 728 297 739 Q 324 746 334 741 Q 343 737 341 710 Q 335 557 328 550 C 323 533 323 533 323 533 Z","M 236 611 Q 273 621 304 627 Q 322 633 314 642 Q 304 652 282 654 Q 266 654 238 643 C 210 632 207 603 236 611 Z","M 232 522 Q 238 522 246 523 Q 270 529 323 533 C 345 535 345 535 328 550 Q 324 554 314 561 Q 301 567 279 560 Q 252 553 233 547 C 204 538 202 521 232 522 Z","M 619 797 Q 601 812 581 819 Q 575 820 570 817 Q 563 813 571 803 Q 595 758 592 650 Q 589 593 619 571 L 620 570 Q 633 564 637 590 Q 637 591 637 594 L 638 621 Q 637 634 634 650 Q 634 662 633 674 L 633 701 Q 633 738 635 768 C 636 784 636 784 619 797 Z","M 781 615 Q 791 297 779 93 Q 779 68 772 58 Q 768 52 750 56 Q 725 63 699 70 Q 680 77 680 67 Q 734 15 762 -21 Q 775 -40 790 -45 Q 800 -49 808 -39 Q 850 9 848 64 Q 832 302 828 689 Q 827 747 840 774 Q 852 793 839 804 Q 817 823 781 837 Q 762 844 747 837 Q 704 812 619 797 C 590 791 606 762 635 768 Q 644 768 736 790 Q 754 794 762 784 Q 777 769 777 720 Q 778 678 780 637 L 781 615 Z","M 633 674 Q 685 686 726 691 Q 745 695 737 706 Q 727 718 706 720 Q 676 723 633 701 C 606 688 604 667 633 674 Z","M 637 594 Q 644 593 654 595 Q 694 605 781 615 C 803 618 803 618 780 637 Q 776 641 768 645 Q 755 652 730 644 Q 679 629 638 621 C 609 615 607 596 637 594 Z","M 405 389 Q 374 389 346 387 Q 331 387 339 396 Q 373 439 404 470 Q 414 480 413 484 Q 412 493 390 514 Q 381 523 370 522 Q 363 521 366 511 Q 372 489 327 421 Q 317 406 299 393 Q 287 384 288 377 Q 289 365 298 353 Q 305 346 313 351 Q 331 360 392 373 C 421 379 435 389 405 389 Z","M 445 320 Q 406 314 362 301 Q 352 298 358 306 Q 443 397 475 417 Q 482 423 480 429 Q 476 441 457 454 Q 448 461 442 460 Q 436 459 436 449 Q 436 431 405 389 L 392 373 Q 328 303 312 294 Q 303 290 304 281 Q 305 274 319 261 Q 325 254 334 260 Q 383 293 449 309 C 478 316 475 325 445 320 Z","M 449 309 Q 453 284 469 275 Q 476 271 483 279 Q 487 286 487 299 Q 484 330 447 355 Q 443 358 439 352 Q 435 346 445 320 L 449 309 Z","M 607 422 Q 579 423 555 422 Q 536 422 545 434 Q 573 471 598 498 Q 607 508 606 513 Q 605 522 581 542 Q 572 549 561 548 Q 554 547 557 537 Q 566 516 528 453 Q 521 440 506 428 Q 494 419 495 412 Q 498 400 506 389 Q 512 382 520 387 Q 535 394 587 406 Q 591 407 595 406 C 625 406 637 421 607 422 Z","M 667 350 Q 627 347 581 337 Q 560 331 574 347 Q 643 422 681 450 Q 691 456 687 463 Q 681 476 659 491 Q 649 498 642 497 Q 635 496 636 485 Q 636 467 607 422 L 595 406 Q 535 340 520 332 Q 510 328 511 317 Q 512 308 528 293 Q 535 284 546 292 Q 606 326 674 336 C 704 341 697 353 667 350 Z","M 674 336 Q 680 315 699 306 Q 706 302 715 313 Q 719 322 717 337 Q 714 352 698 364 Q 676 386 665 392 Q 659 395 656 388 Q 653 384 667 350 L 674 336 Z","M 425 166 Q 421 167 417 165 Q 354 150 350 152 Q 349 153 349 161 Q 364 200 363 203 Q 357 215 339 229 Q 329 236 323 236 Q 314 235 319 223 Q 326 204 320 177 Q 316 156 308 147 Q 301 134 306 118 Q 315 102 328 107 Q 356 122 417 146 Q 418 147 422 148 C 450 159 455 168 425 166 Z","M 422 148 Q 395 70 329 27 Q 313 20 291 8 Q 275 -1 294 -1 Q 324 -4 378 26 Q 448 62 472 201 Q 475 216 478 222 Q 482 226 479 234 Q 475 238 456 247 Q 434 257 423 253 Q 416 249 422 239 Q 431 209 425 166 L 422 148 Z","M 584 187 Q 585 241 585 243 Q 569 258 555 264 Q 546 267 540 262 Q 536 259 540 252 Q 555 225 540 71 Q 539 70 539 67 Q 533 -11 566 -34 Q 575 -35 578 -25 Q 588 -3 585 19 Q 584 95 583 158 L 584 187 Z","M 680 204 Q 687 223 693 242 Q 696 249 699 254 Q 700 258 703 261 Q 706 267 697 277 Q 681 290 667 296 Q 660 300 654 296 Q 650 292 652 283 Q 658 271 650 206 C 646 176 670 176 680 204 Z","M 583 158 Q 616 167 695 175 Q 704 176 704 184 Q 704 190 680 204 C 668 211 668 211 650 206 Q 649 206 584 187 C 555 179 554 150 583 158 Z"],"medians":[[[176,762],[211,724],[218,654],[209,269],[201,194],[181,99],[180,36]],[[239,744],[252,739],[345,760],[372,737],[359,647],[354,556],[348,538],[333,535]],[[242,616],[266,636],[306,636]],[[239,528],[258,541],[321,547]],[[577,810],[603,782],[610,762],[612,660],[625,576]],[[629,796],[644,786],[759,815],[790,799],[804,782],[812,57],[791,16],[765,23],[690,64]],[[640,681],[648,693],[677,701],[710,705],[729,700]],[[641,601],[662,612],[742,629],[764,629],[771,620]],[[374,514],[386,485],[324,397],[321,380],[346,374],[390,381],[397,389]],[[444,452],[452,427],[400,363],[363,329],[360,319],[352,317],[343,290],[362,288],[399,304],[440,312]],[[445,348],[473,287]],[[566,540],[580,512],[535,442],[529,416],[557,409],[593,414],[600,421]],[[645,488],[654,458],[566,359],[557,344],[556,327],[574,322],[666,341]],[[663,385],[703,318]],[[325,228],[342,196],[331,136],[373,141],[421,162]],[[428,246],[451,222],[451,213],[444,156],[427,109],[399,65],[363,33],[334,16],[299,6]],[[548,257],[561,243],[567,220],[560,55],[568,-24]],[[661,288],[678,263],[671,228],[658,217]],[[586,165],[599,179],[637,186],[671,189],[695,184]]],"radStrokes":[0,1,2,3,4,5,6,7]},"係":{"strokes":["M 290 569 Q 327 618 366 677 Q 396 726 421 751 Q 431 761 427 777 Q 423 790 393 816 Q 365 837 345 837 Q 324 836 333 811 Q 346 777 333 749 Q 291 655 229 568 Q 169 484 88 393 Q 78 383 74 376 Q 70 363 86 366 Q 125 370 233 500 L 259 530 L 290 569 Z","M 259 530 Q 259 529 261 526 Q 294 456 269 252 Q 260 192 245 131 Q 230 82 267 34 Q 268 31 272 28 Q 291 12 303 40 Q 318 82 318 130 Q 319 422 330 489 Q 337 519 311 547 Q 305 553 290 569 C 269 591 247 558 259 530 Z","M 623 687 Q 764 730 785 733 Q 803 733 807 741 Q 811 751 800 764 Q 740 815 707 811 Q 700 807 697 796 Q 691 751 454 664 Q 447 655 454 652 Q 469 649 576 676 L 623 687 Z","M 656 513 Q 650 516 550 522 Q 543 525 543 530 Q 543 534 631 630 Q 656 646 640 667 Q 631 679 623 687 C 603 709 574 706 576 676 Q 583 639 528 566 L 522 560 Q 503 536 491 534 Q 469 528 462 514 Q 453 489 458 476 Q 462 460 477 469 Q 489 481 622 492 Q 628 493 635 492 C 665 492 686 508 656 513 Z","M 658 342 Q 730 363 803 379 C 832 386 821 402 791 398 Q 691 386 573 359 Q 551 353 566 369 Q 726 531 796 573 Q 812 582 806 594 Q 799 616 765 643 Q 749 656 738 655 Q 726 654 726 635 Q 723 593 656 513 L 635 492 Q 506 363 478 351 Q 462 344 463 327 Q 463 312 489 288 Q 499 273 517 285 Q 571 313 625 332 L 658 342 Z","M 803 379 Q 825 337 843 333 Q 853 330 861 341 Q 868 354 869 383 Q 866 416 788 460 Q 775 467 769 467 Q 763 464 761 452 Q 761 443 791 398 L 803 379 Z","M 625 332 Q 650 256 634 103 Q 631 96 630 90 Q 627 75 600 79 Q 578 80 556 83 Q 544 83 543 77 Q 542 70 553 61 Q 613 13 633 -15 Q 646 -28 657 -25 Q 669 -21 680 13 Q 696 47 693 110 Q 692 221 694 260 Q 701 302 683 323 Q 670 336 658 342 C 633 358 617 361 625 332 Z","M 490 243 Q 462 200 428 164 Q 403 134 415 98 Q 419 79 442 89 Q 493 113 507 182 Q 517 213 514 239 Q 510 249 505 250 Q 496 250 490 243 Z","M 783 242 Q 828 196 881 132 Q 894 111 909 107 Q 918 106 925 114 Q 938 127 927 168 Q 921 207 853 241 Q 810 262 786 271 Q 777 277 775 265 Q 774 252 783 242 Z"],"medians":[[[344,821],[369,796],[379,767],[337,687],[274,589],[209,503],[142,425],[83,375]],[[293,559],[291,528],[301,506],[302,410],[294,236],[278,90],[284,37]],[[796,747],[729,763],[629,711],[560,686],[542,685],[537,679],[494,671],[484,663],[468,666],[457,658]],[[583,672],[607,651],[602,638],[527,540],[517,512],[542,503],[633,504],[648,509]],[[741,640],[758,596],[672,499],[550,383],[541,370],[536,340],[569,335],[697,370],[785,387],[795,381]],[[771,460],[827,398],[847,348]],[[632,328],[655,316],[666,283],[667,161],[659,71],[643,41],[569,64],[552,75]],[[503,239],[479,180],[431,101]],[[785,260],[874,191],[902,153],[911,124]]],"radStrokes":[0,1]},"鐘":{"strokes":["M 213 465 Q 270 541 332 656 Q 333 662 336 666 L 345 683 Q 363 719 381 737 Q 390 749 384 762 Q 380 774 350 795 Q 322 811 304 810 Q 285 807 295 786 Q 311 752 300 723 Q 239 552 77 339 Q 67 329 66 322 Q 63 310 77 314 Q 110 323 205 453 L 213 465 Z","M 336 666 Q 340 659 357 648 Q 391 623 429 593 Q 439 586 451 586 Q 458 587 462 596 Q 463 608 457 629 Q 444 663 352 683 Q 348 684 345 683 C 324 682 324 682 336 666 Z","M 313 454 Q 403 482 405 485 Q 412 492 407 499 Q 400 508 377 511 Q 352 512 329 501 Q 307 491 281 482 Q 253 473 219 467 Q 215 467 213 465 C 197 460 197 460 205 453 Q 223 435 276 442 L 313 454 Z","M 335 329 Q 411 350 416 355 Q 423 361 419 367 Q 413 376 391 380 Q 376 383 336 370 L 288 353 Q 279 352 271 348 Q 228 336 177 328 Q 149 322 170 311 Q 203 296 246 307 Q 265 313 289 317 L 335 329 Z","M 330 160 Q 331 254 335 329 L 336 370 Q 336 388 339 410 Q 345 431 313 454 C 289 472 263 469 276 442 Q 288 424 288 353 L 289 317 Q 289 259 289 149 C 289 119 330 130 330 160 Z","M 171 243 Q 205 182 227 176 Q 239 173 246 188 Q 250 198 244 218 Q 232 248 179 266 Q 172 269 169 259 Q 166 252 171 243 Z","M 398 284 Q 388 262 363 229 Q 359 225 363 220 Q 367 219 373 222 Q 422 259 448 272 Q 460 276 456 283 Q 452 293 438 305 Q 425 317 410 317 Q 400 317 401 304 Q 404 294 398 284 Z","M 289 149 Q 234 136 175 120 Q 156 114 127 116 Q 114 115 113 105 Q 110 93 119 85 Q 140 69 171 50 Q 181 47 192 55 Q 234 86 329 122 L 329 121 L 328 121 Q 327 122 329 122 L 329 122 Q 360 137 395 150 Q 446 168 450 187 Q 446 193 433 191 Q 384 176 330 160 L 289 149 Z","M 618 788 Q 675 731 691 729 Q 701 729 705 741 Q 709 754 703 779 Q 699 797 672 810 Q 608 834 596 831 Q 592 827 592 816 Q 595 806 618 788 Z","M 749 673 Q 833 697 835 697 Q 842 704 838 711 Q 832 720 809 726 Q 788 729 684 698 Q 560 674 523 670 Q 493 666 514 651 Q 547 633 633 651 Q 673 660 717 667 L 749 673 Z","M 536 601 Q 561 538 581 530 Q 591 526 600 538 Q 604 548 601 565 Q 592 593 546 620 Q 539 624 536 615 Q 533 609 536 601 Z","M 718 537 Q 722 544 728 552 Q 743 571 757 597 Q 764 609 776 623 Q 789 633 781 642 Q 774 657 749 673 C 724 690 708 696 717 667 Q 717 666 718 664 Q 727 637 696 554 Q 690 542 688 531 C 681 502 702 511 718 537 Z","M 688 531 Q 678 530 669 528 Q 569 510 449 491 Q 433 488 446 475 Q 473 453 512 464 Q 683 516 910 516 L 912 516 Q 928 516 932 524 Q 936 534 922 544 Q 876 575 826 561 Q 780 551 718 537 L 688 531 Z","M 509 410 Q 500 414 483 416 Q 471 419 469 415 Q 463 409 470 395 Q 497 340 511 248 Q 514 220 530 202 Q 546 183 550 197 Q 551 203 553 210 L 554 230 Q 551 255 531 381 C 527 404 527 404 509 410 Z","M 743 233 Q 758 211 773 202 Q 783 195 797 214 Q 810 233 837 343 Q 846 371 867 394 Q 880 404 869 418 Q 856 433 817 458 Q 801 465 742 451 Q 724 450 600 426 Q 551 416 509 410 C 479 406 502 373 531 381 Q 564 391 609 400 L 645 406 Q 762 430 781 416 Q 793 407 789 391 Q 770 286 761 270 Q 757 263 748 257 C 735 244 735 244 743 233 Z","M 671 316 Q 702 323 730 327 Q 746 330 741 339 Q 734 349 715 352 Q 699 353 673 346 L 627 334 Q 596 325 565 317 Q 553 314 568 303 L 627 307 L 671 316 Z","M 668 224 Q 707 231 743 233 C 773 235 773 241 748 257 Q 736 269 688 258 Q 678 257 669 253 L 627 245 Q 588 238 554 230 C 525 223 523 207 553 210 L 627 218 L 668 224 Z","M 664 44 Q 664 80 665 113 L 665 151 Q 666 190 668 224 L 669 253 Q 670 286 671 316 L 673 346 Q 673 383 672 385 Q 659 398 645 406 C 620 422 596 427 609 400 Q 615 387 621 377 Q 625 361 627 334 L 627 307 Q 627 285 627 245 L 627 218 Q 627 187 626 143 L 626 107 Q 626 76 626 40 C 626 10 664 14 664 44 Z","M 665 113 Q 783 135 786 137 Q 793 144 790 150 Q 784 160 761 167 Q 737 173 665 151 L 626 143 Q 580 136 528 133 Q 498 130 519 115 Q 549 97 599 103 Q 611 107 626 107 L 665 113 Z","M 626 40 Q 529 31 417 21 Q 396 20 411 2 Q 424 -11 441 -17 Q 460 -23 477 -19 Q 675 27 929 6 Q 948 6 954 14 Q 958 24 944 39 Q 893 78 858 71 Q 786 59 664 44 L 626 40 Z"],"medians":[[[305,796],[343,752],[305,661],[245,550],[183,453],[101,347],[75,323]],[[349,676],[354,668],[418,635],[448,600]],[[214,456],[264,458],[371,493],[399,493]],[[171,321],[220,318],[366,359],[409,363]],[[283,441],[308,426],[312,417],[310,186],[306,169],[294,159]],[[180,254],[216,217],[230,192]],[[444,283],[424,286],[367,225]],[[126,103],[177,86],[444,185]],[[600,822],[673,776],[692,741]],[[516,662],[532,657],[583,660],[793,706],[832,705]],[[546,608],[586,545]],[[722,667],[749,636],[719,567],[695,535]],[[448,483],[489,478],[635,509],[824,538],[882,539],[922,529]],[[477,408],[496,391],[510,365],[540,201]],[[517,408],[537,399],[756,439],[806,431],[827,405],[793,279],[776,240],[779,219]],[[573,311],[684,335],[733,336]],[[560,215],[577,225],[740,252]],[[616,396],[640,385],[650,356],[646,65],[632,47]],[[521,125],[590,119],[739,148],[782,145]],[[414,11],[468,2],[621,23],[857,41],[893,38],[944,19]]],"radStrokes":[0,1,2,3,4,5,6,7]},"害":{"strokes":["M 485 819 Q 530 767 565 753 Q 581 750 591 765 Q 597 778 594 796 Q 587 821 567 835 Q 515 868 473 862 Q 470 862 469 861 Q 462 860 466 846 Q 467 833 485 819 Z","M 277 674 Q 264 699 252 708 Q 231 723 230 695 Q 234 662 200 615 Q 154 564 178 510 Q 179 506 183 499 Q 199 471 220 501 Q 238 526 250 566 Q 263 609 274 634 C 285 660 285 660 277 674 Z","M 274 634 Q 292 628 326 635 Q 446 671 692 699 Q 743 705 760 701 Q 779 689 776 681 Q 776 677 753 612 Q 746 597 753 593 Q 760 589 779 601 Q 834 637 879 648 Q 916 658 915 667 Q 914 677 836 734 Q 811 755 713 736 Q 592 721 375 687 Q 326 680 277 674 C 247 670 244 638 274 634 Z","M 547 531 Q 682 555 690 560 Q 697 566 694 574 Q 688 584 664 592 Q 639 599 612 589 Q 582 582 551 573 L 492 560 Q 432 551 365 547 Q 334 544 355 528 Q 386 509 457 517 Q 475 520 495 522 L 547 531 Z","M 540 423 Q 561 427 670 440 Q 680 439 689 451 Q 690 461 668 472 Q 638 494 552 467 Q 546 467 543 465 L 498 455 Q 468 451 348 435 Q 321 432 342 415 Q 372 390 400 397 Q 443 407 498 415 L 540 423 Z","M 533 302 Q 635 314 873 314 Q 894 314 899 323 Q 905 335 888 349 Q 833 391 768 376 Q 675 360 534 337 L 495 332 Q 351 314 189 295 Q 167 294 183 275 Q 198 260 216 255 Q 238 249 255 254 Q 414 296 493 297 L 533 302 Z","M 534 337 Q 537 382 540 423 L 543 465 Q 544 481 545 497 Q 545 516 547 531 L 551 573 Q 552 580 554 585 Q 563 603 551 613 Q 538 626 511 639 Q 492 646 470 638 Q 460 631 472 616 Q 488 586 492 560 L 495 522 Q 496 492 498 455 L 498 415 Q 498 391 495 332 L 493 297 Q 493 261 500 239 Q 506 229 514 234 Q 529 249 533 302 L 534 337 Z","M 364 198 Q 351 205 318 209 Q 305 212 301 206 Q 294 199 304 182 Q 335 121 356 19 Q 360 -12 378 -32 Q 397 -56 404 -38 Q 408 -26 407 -9 L 402 29 Q 384 128 381 161 C 378 191 378 192 364 198 Z","M 701 62 Q 731 143 767 165 Q 788 184 772 206 Q 753 222 696 252 Q 677 262 652 253 Q 535 213 364 198 C 334 195 352 155 381 161 Q 426 170 622 200 Q 650 206 662 193 Q 671 184 668 166 Q 656 109 642 64 C 633 35 690 34 701 62 Z","M 407 -9 Q 414 -9 425 -8 Q 519 8 720 18 Q 733 19 734 29 Q 735 38 702 62 L 701 62 L 642 64 Q 509 39 402 29 C 372 26 377 -10 407 -9 Z"],"medians":[[[473,852],[550,804],[570,777]],[[241,701],[253,669],[246,639],[210,565],[200,503]],[[281,640],[301,654],[444,682],[727,722],[769,723],[807,707],[825,681],[758,600]],[[358,539],[385,532],[446,534],[557,551],[644,573],[685,569]],[[343,426],[391,418],[618,458],[679,453]],[[186,285],[227,276],[259,278],[446,311],[794,347],[830,345],[887,329]],[[479,628],[507,611],[520,593],[521,460],[509,243]],[[310,198],[341,174],[350,154],[392,-32]],[[373,195],[396,183],[562,207],[640,225],[679,223],[716,186],[685,102],[650,69]],[[409,24],[423,12],[638,39],[699,40],[724,29]]],"radStrokes":[0,1,2]},"怕":{"strokes":["M 148 511 Q 133 444 106 381 Q 93 345 115 315 Q 125 299 144 314 Q 163 333 172 367 Q 187 418 183 458 Q 183 492 172 515 Q 165 522 159 523 Q 152 520 148 511 Z","M 321 592 Q 351 571 398 527 Q 410 515 424 516 Q 433 517 437 529 Q 441 542 433 567 Q 427 586 396 602 Q 332 626 321 623 C 291 622 297 609 321 592 Z","M 321 623 Q 322 701 339 756 Q 348 772 345 785 Q 338 795 282 829 Q 258 845 237 830 Q 233 826 239 809 Q 273 760 274 709 Q 275 634 278 550 Q 275 403 272 242 Q 268 163 248 88 Q 236 49 263 -14 Q 270 -32 278 -35 Q 285 -42 292 -33 Q 299 -29 310 -8 Q 320 17 318 49 Q 317 101 321 588 Q 321 591 321 592 L 321 623 Z","M 587 530 Q 632 588 657 629 Q 712 722 739 745 Q 758 764 740 779 Q 719 792 685 799 Q 654 805 641 797 Q 628 790 637 777 Q 655 743 608 638 Q 584 586 560 526 C 549 498 569 506 587 530 Z","M 529 521 Q 520 530 501 536 Q 491 540 480 537 Q 473 533 479 520 Q 480 511 485 502 Q 509 451 495 243 Q 477 138 491 109 Q 497 97 506 85 Q 516 72 527 85 Q 539 101 539 127 L 542 167 Q 542 248 544 321 L 544 356 Q 544 476 549 487 C 552 505 552 505 529 521 Z","M 744 144 Q 775 104 799 65 Q 809 46 820 47 Q 838 48 854 84 Q 873 124 869 173 Q 860 270 853 453 Q 852 487 869 510 Q 879 523 869 535 Q 848 556 792 580 Q 773 590 757 580 Q 715 561 587 530 L 560 526 Q 541 525 529 521 C 499 516 519 482 549 487 Q 564 488 740 524 Q 767 530 780 519 Q 810 492 793 175 Q 790 165 781 162 C 765 137 730 162 744 144 Z","M 544 321 Q 547 321 552 320 Q 570 317 683 334 Q 744 344 750 349 Q 759 356 755 364 Q 748 376 720 384 Q 696 390 618 367 Q 614 367 544 356 C 514 351 514 324 544 321 Z","M 539 127 Q 545 127 553 128 Q 614 140 744 144 C 774 145 792 146 781 162 Q 777 172 750 190 Q 732 200 697 193 Q 612 177 542 167 C 512 163 509 126 539 127 Z"],"medians":[[[162,513],[154,425],[132,351],[130,324]],[[324,615],[389,574],[421,532]],[[248,824],[293,783],[303,760],[297,289],[281,70],[283,-21]],[[645,786],[660,780],[686,752],[615,601],[583,545],[566,532]],[[486,529],[512,503],[520,479],[524,369],[512,144],[517,90]],[[537,518],[559,507],[576,509],[776,554],[806,539],[824,520],[831,163],[817,127],[753,142]],[[549,327],[564,340],[698,361],[743,360]],[[546,133],[561,150],[611,158],[721,170],[773,162]]],"radStrokes":[0,1,2]},"時":{"strokes":["M 200 670 Q 185 685 164 692 Q 154 698 142 693 Q 135 689 141 675 Q 159 609 161 578 Q 171 376 137 240 Q 122 183 157 138 Q 167 125 179 137 Q 192 153 193 175 L 196 209 Q 196 239 202 404 L 203 436 Q 209 631 213 641 C 215 658 215 658 200 670 Z","M 302 186 Q 312 168 325 150 Q 341 125 349 128 Q 362 129 377 165 Q 392 202 388 252 Q 382 351 382 565 Q 382 620 397 649 Q 409 667 400 678 Q 393 690 341 705 Q 316 715 299 704 Q 247 680 200 670 C 171 663 184 633 213 641 Q 217 642 222 644 Q 249 650 281 659 Q 309 666 319 658 Q 334 643 333 589 Q 334 363 323 237 Q 324 222 317 217 C 308 188 298 192 302 186 Z","M 202 404 Q 257 411 299 415 Q 321 419 313 432 Q 303 447 277 451 Q 225 457 203 436 C 180 416 172 400 202 404 Z","M 193 175 Q 214 182 302 186 C 332 187 341 200 317 217 Q 313 220 308 223 Q 292 232 264 225 Q 227 215 196 209 C 167 203 164 167 193 175 Z","M 677 662 Q 791 698 793 699 Q 802 708 796 716 Q 789 728 758 733 Q 734 736 682 716 L 626 695 Q 586 683 535 675 Q 498 665 526 651 Q 571 633 627 648 L 677 662 Z","M 667 552 Q 671 609 677 662 L 682 716 Q 683 765 701 823 Q 704 833 685 848 Q 651 867 628 872 Q 612 876 604 867 Q 597 860 604 845 Q 623 818 623 799 Q 626 750 626 695 L 627 648 Q 626 599 624 543 C 623 513 665 522 667 552 Z","M 716 521 Q 734 524 942 540 Q 961 541 965 550 Q 969 562 953 574 Q 902 610 865 598 Q 792 579 667 552 L 624 543 Q 530 527 423 506 Q 402 503 419 487 Q 432 475 451 471 Q 470 467 486 472 Q 610 512 666 513 L 716 521 Z","M 745 359 Q 745 360 862 378 Q 872 377 881 390 Q 882 402 859 411 Q 829 433 747 405 L 685 390 Q 658 384 472 353 Q 444 349 466 332 Q 500 307 527 314 Q 596 330 686 348 L 745 359 Z","M 686 348 Q 687 254 688 100 Q 687 64 677 51 Q 665 44 635 52 Q 616 56 593 60 Q 580 64 581 56 Q 581 47 592 38 Q 653 -13 690 -53 Q 703 -63 717 -46 Q 753 -1 753 101 Q 741 240 745 359 L 747 405 Q 747 430 750 456 Q 756 484 749 495 Q 742 507 716 521 C 690 537 657 542 666 513 Q 682 462 684 444 Q 684 408 685 390 L 686 348 Z","M 504 231 Q 522 203 539 172 Q 548 156 563 153 Q 573 150 581 161 Q 590 174 589 203 Q 589 231 512 276 Q 499 283 493 283 Q 487 280 485 268 Q 485 258 504 231 Z"],"medians":[[[150,684],[177,651],[185,585],[183,392],[164,212],[168,144]],[[208,665],[226,660],[319,685],[342,676],[361,658],[356,228],[345,188],[348,141]],[[209,409],[227,428],[265,432],[303,426]],[[195,180],[211,195],[286,206],[309,215]],[[527,664],[587,662],[744,709],[789,708]],[[616,857],[659,819],[648,578],[630,551]],[[421,497],[460,491],[490,495],[619,526],[884,568],[953,555]],[[467,343],[498,336],[528,338],[811,396],[870,392]],[[674,505],[710,485],[716,466],[720,90],[714,42],[695,8],[654,20],[589,53]],[[495,276],[555,206],[567,168]]],"radStrokes":[0,1,2,3]},"開":{"strokes":["M 251 738 Q 226 759 197 768 Q 187 771 180 761 Q 176 755 184 743 Q 226 644 209 358 Q 208 352 208 345 Q 202 257 173 169 Q 164 141 169 120 Q 179 83 191 69 Q 204 54 214 69 Q 250 111 251 329 Q 251 411 253 494 L 254 526 Q 254 569 256 601 L 258 636 Q 261 687 265 712 Q 264 713 266 713 C 268 725 268 725 251 738 Z","M 359 509 Q 360 508 362 505 Q 384 474 405 500 Q 415 513 426 581 Q 430 677 456 713 Q 468 731 454 745 Q 436 761 406 777 Q 390 783 375 776 Q 317 754 251 738 C 222 731 237 705 266 713 Q 359 741 376 732 Q 385 728 382 700 Q 373 550 365 537 C 358 511 358 511 359 509 Z","M 256 601 Q 302 613 338 620 Q 360 626 350 637 Q 338 650 314 651 Q 292 651 258 636 C 230 624 227 593 256 601 Z","M 253 494 Q 260 493 268 495 Q 298 504 359 509 C 389 512 390 521 365 537 Q 359 541 351 545 Q 335 552 308 543 Q 278 533 254 526 C 225 518 223 496 253 494 Z","M 642 787 Q 620 806 595 815 Q 588 818 583 813 Q 574 809 583 797 Q 607 748 605 620 Q 599 563 633 529 Q 634 529 636 527 Q 652 520 657 550 Q 657 551 657 554 L 658 587 Q 655 620 655 653 L 655 680 Q 656 722 659 755 C 660 772 660 772 642 787 Z","M 817 567 Q 826 113 802 72 Q 796 65 776 70 Q 751 74 724 79 Q 703 85 704 75 Q 762 26 794 -9 Q 809 -28 825 -34 Q 835 -38 843 -27 Q 885 21 883 82 Q 870 308 868 675 Q 867 736 881 764 Q 894 783 881 795 Q 859 814 819 830 Q 800 837 784 831 Q 733 801 642 787 C 612 782 630 749 659 755 Q 666 756 677 759 Q 726 769 772 781 Q 791 785 799 775 Q 814 762 813 714 Q 814 653 816 595 L 817 567 Z","M 655 653 Q 656 653 660 653 Q 718 663 760 668 Q 782 672 773 685 Q 763 698 739 701 Q 697 704 655 680 C 629 665 625 653 655 653 Z","M 657 554 Q 661 554 668 555 Q 714 564 817 567 C 847 568 839 575 816 595 Q 812 599 804 604 Q 789 613 760 606 Q 703 593 658 587 C 628 583 627 552 657 554 Z","M 565 435 Q 565 436 566 436 Q 609 443 643 449 Q 652 448 658 459 Q 659 468 640 476 Q 616 492 546 469 Q 531 466 516 461 Q 491 455 366 431 Q 344 427 362 414 Q 386 398 403 398 L 436 406 Q 476 418 527 427 L 565 435 Z","M 594 311 Q 642 318 703 319 Q 749 319 756 328 Q 760 338 746 348 Q 695 382 638 362 Q 617 358 595 351 L 545 340 Q 535 340 464 325 L 420 317 Q 368 310 313 299 Q 297 296 310 283 Q 334 262 377 272 Q 396 278 419 283 L 462 292 Q 492 299 545 306 L 594 311 Z","M 403 398 Q 419 382 420 317 L 419 283 Q 416 199 357 140 Q 347 130 344 125 Q 343 121 352 120 Q 403 126 440 197 Q 440 198 441 200 Q 456 239 462 292 L 464 325 Q 467 364 470 374 Q 474 390 458 397 Q 446 403 436 406 C 408 416 386 423 403 398 Z","M 545 306 Q 546 254 546 185 Q 547 74 560 58 Q 564 54 570 55 Q 576 58 581 70 Q 594 107 592 189 Q 591 217 594 311 L 595 351 Q 595 352 596 353 Q 596 362 602 397 Q 605 410 593 419 Q 577 429 565 435 C 539 449 515 454 527 427 Q 527 424 530 420 Q 539 405 545 349 Q 544 345 545 340 L 545 306 Z"],"medians":[[[191,756],[218,729],[230,707],[234,620],[230,317],[202,136],[203,74]],[[260,735],[277,729],[347,750],[388,754],[410,739],[419,725],[392,537],[385,514],[370,514]],[[263,606],[269,618],[287,628],[310,633],[342,630]],[[260,499],[278,516],[357,531]],[[587,805],[614,779],[628,748],[630,595],[641,538]],[[651,785],[661,777],[681,776],[795,807],[815,800],[843,772],[848,189],[844,71],[824,29],[793,36],[714,72]],[[658,660],[671,671],[695,678],[743,684],[764,678]],[[662,559],[674,573],[772,587],[798,586],[807,574]],[[363,423],[400,418],[582,460],[649,460]],[[312,291],[353,287],[666,344],[749,333]],[[409,397],[442,375],[441,286],[430,226],[403,169],[376,141],[350,125]],[[534,426],[561,409],[571,392],[567,64]]],"radStrokes":[0,1,2,3,4,5,6,7]},"心":{"strokes":["M 171 459 Q 147 381 112 311 Q 91 269 117 230 Q 129 209 152 227 Q 177 249 190 289 Q 211 344 208 392 Q 211 432 199 462 Q 192 472 185 472 Q 175 469 171 459 Z","M 863 228 Q 859 243 834 262 Q 797 290 698 391 Q 691 398 685 398 Q 682 397 684 389 Q 708 338 732 281 Q 742 257 728 241 Q 689 208 550 226 Q 441 244 397 323 Q 370 377 355 435 Q 348 463 324 476 Q 306 486 299 478 Q 295 474 302 454 Q 312 429 335 363 Q 372 224 476 178 Q 495 171 521 163 Q 710 115 851 212 Q 866 221 863 228 Z","M 441 617 Q 475 578 511 531 Q 524 515 541 513 Q 553 512 561 525 Q 568 541 564 574 Q 560 619 444 670 Q 428 677 420 675 Q 414 672 414 658 Q 415 645 441 617 Z","M 760 585 Q 814 536 877 465 Q 896 441 914 437 Q 924 436 933 447 Q 948 463 932 514 Q 922 563 840 592 Q 789 613 761 621 Q 751 627 748 612 Q 747 596 760 585 Z"],"medians":[[[185,462],[176,372],[133,236]],[[306,473],[333,435],[369,327],[400,274],[429,244],[471,215],[538,193],[634,183],[693,187],[748,205],[784,234],[773,267],[691,393]],[[425,667],[520,581],[542,534]],[[761,607],[838,558],[886,518],[915,457]]]},"傳":{"strokes":["M 249 571 Q 286 628 329 702 Q 354 753 378 778 Q 387 790 381 803 Q 377 816 346 839 Q 316 857 297 856 Q 278 853 287 830 Q 303 799 292 770 Q 258 676 203 586 Q 151 499 78 404 Q 68 394 66 387 Q 62 375 77 378 Q 111 387 221 532 L 249 571 Z","M 221 532 Q 246 465 248 404 Q 248 238 215 103 Q 202 57 237 5 Q 238 1 243 -3 Q 262 -21 275 9 Q 291 52 290 102 Q 289 412 299 481 Q 308 511 296 522 Q 259 565 249 571 C 227 591 211 560 221 532 Z","M 639 713 Q 681 723 729 732 Q 769 742 775 748 Q 782 755 779 762 Q 772 772 747 778 Q 722 782 644 755 L 589 741 Q 537 731 479 724 Q 448 718 471 704 Q 504 686 566 698 Q 578 701 591 703 L 639 713 Z","M 463 621 Q 453 627 418 631 Q 408 632 404 628 Q 400 622 408 609 Q 408 608 410 605 Q 438 553 459 465 Q 463 438 481 421 Q 497 403 502 417 Q 503 424 504 433 L 502 458 Q 501 467 498 477 Q 479 556 472 588 C 466 617 465 620 463 621 Z","M 742 475 Q 743 474 744 471 Q 748 456 759 457 Q 772 458 779 471 Q 789 481 812 541 Q 828 587 861 613 Q 879 628 864 642 Q 848 658 804 682 Q 791 691 708 672 Q 695 672 636 658 L 592 649 Q 591 649 463 621 C 434 615 444 578 472 588 Q 514 604 592 620 L 635 629 Q 759 654 776 644 Q 783 640 778 614 Q 756 520 747 502 Q 746 502 746 501 C 738 482 738 482 742 475 Z","M 634 548 Q 668 558 702 563 Q 721 567 713 578 Q 703 590 682 592 Q 663 593 635 584 L 592 569 Q 555 557 521 547 Q 508 543 525 531 Q 528 530 592 538 L 634 548 Z","M 630 456 Q 690 468 742 475 C 772 479 773 488 746 501 Q 725 516 631 488 L 590 478 Q 544 468 502 458 C 473 451 474 433 504 433 Q 511 432 525 435 Q 558 442 590 447 L 630 456 Z","M 628 397 Q 629 428 630 456 L 631 488 Q 632 519 634 548 L 635 584 Q 635 606 635 629 L 636 658 Q 637 686 639 713 L 644 755 Q 645 774 649 789 Q 655 811 658 828 Q 662 838 642 853 Q 608 871 584 875 Q 568 878 560 870 Q 553 863 561 848 Q 588 806 589 741 L 591 703 Q 591 678 592 649 L 592 620 Q 592 595 592 569 L 592 538 Q 591 510 590 478 L 590 447 Q 589 419 588 387 C 587 357 627 367 628 397 Z","M 659 379 Q 675 386 694 391 Q 710 397 725 403 C 753 414 741 425 712 418 Q 672 409 628 397 L 588 387 Q 534 377 479 363 Q 460 359 431 361 Q 421 361 420 354 Q 417 344 424 337 Q 440 324 463 308 Q 470 305 480 311 Q 529 341 634 371 L 659 379 Z","M 725 403 Q 756 361 773 359 Q 783 358 789 371 Q 792 381 786 397 Q 779 413 757 425 Q 724 446 710 450 Q 703 451 701 443 Q 700 437 712 418 L 725 403 Z","M 717 254 Q 793 261 892 263 Q 955 260 964 272 Q 968 284 952 298 Q 895 335 838 321 Q 787 311 722 297 L 664 287 Q 645 286 628 281 Q 495 262 340 238 Q 319 237 335 219 Q 366 191 405 200 Q 534 239 666 249 L 717 254 Z","M 666 249 Q 675 36 656 20 Q 647 14 562 31 Q 550 34 551 26 Q 552 19 563 12 Q 641 -49 667 -86 Q 682 -102 697 -88 Q 730 -54 729 17 Q 717 96 717 254 L 722 297 Q 723 307 728 316 Q 735 334 719 347 Q 694 369 663 378 Q 662 379 659 379 C 630 388 625 390 634 371 Q 634 365 642 354 Q 661 323 664 287 L 666 249 Z","M 489 145 Q 507 126 526 100 Q 538 87 552 85 Q 562 85 569 97 Q 575 110 570 140 Q 564 164 489 192 Q 474 196 468 195 Q 464 192 463 179 Q 464 169 489 145 Z"],"medians":[[[299,840],[316,827],[336,791],[299,708],[198,534],[124,437],[75,387]],[[248,564],[252,532],[268,497],[271,403],[265,231],[250,73],[255,5]],[[473,715],[536,712],[726,755],[768,757]],[[412,623],[443,598],[492,422]],[[476,595],[484,610],[504,617],[602,638],[713,656],[722,662],[793,661],[818,625],[759,472]],[[524,539],[579,548],[663,574],[705,572]],[[508,440],[526,450],[739,495]],[[571,861],[617,818],[610,420],[593,395]],[[431,349],[470,335],[680,400],[719,404]],[[710,440],[764,391],[774,374]],[[337,229],[394,222],[537,251],[851,293],[895,293],[955,278]],[[641,369],[672,350],[693,323],[693,8],[677,-24],[558,25]],[[472,189],[537,135],[551,104]]],"radStrokes":[0,1]},"真":{"strokes":["M 537 684 Q 762 715 776 726 Q 786 733 782 743 Q 775 756 745 767 Q 714 776 680 765 Q 614 749 546 733 L 489 723 Q 395 710 286 706 Q 246 703 272 683 Q 315 656 398 666 Q 441 672 487 677 L 537 684 Z","M 518 589 Q 528 638 537 684 L 546 733 Q 547 748 566 800 Q 570 810 554 825 Q 523 844 502 851 Q 487 855 480 848 Q 473 842 478 828 Q 491 806 491 790 Q 491 759 489 723 L 487 677 Q 483 631 479 580 C 477 550 512 560 518 589 Z","M 383 572 Q 370 582 357 588 Q 345 591 336 587 Q 327 583 331 572 Q 346 539 353 458 Q 353 386 358 211 C 359 181 403 185 403 215 Q 403 245 403 273 L 403 296 Q 403 330 404 360 L 404 380 Q 404 417 405 451 L 405 467 Q 406 503 409 539 C 410 553 407 555 383 572 Z","M 670 240 Q 679 510 701 539 Q 716 554 703 572 Q 694 584 646 613 Q 631 623 609 614 Q 572 602 518 589 L 479 580 Q 434 574 383 572 C 353 571 380 533 409 539 Q 541 566 593 571 Q 614 574 620 566 Q 629 548 620 235 C 619 205 669 210 670 240 Z","M 405 451 L 406 451 Q 413 444 431 447 Q 513 460 575 467 Q 596 470 589 481 Q 579 494 557 499 Q 536 502 499 493 Q 448 478 405 467 C 385 462 385 462 405 451 Z","M 404 360 Q 413 357 427 358 Q 509 368 571 375 Q 592 378 585 389 Q 575 402 553 407 Q 531 411 404 380 C 375 373 375 367 404 360 Z","M 403 273 Q 410 272 421 273 Q 512 285 579 291 Q 600 294 592 305 Q 583 318 561 324 Q 542 328 504 320 Q 449 307 403 296 C 374 289 373 275 403 273 Z","M 506 183 Q 561 186 614 190 Q 758 202 901 185 Q 925 181 931 190 Q 938 203 927 216 Q 899 244 855 264 Q 840 271 815 263 Q 743 248 670 240 L 620 235 Q 532 228 484 223 Q 439 220 403 215 L 358 211 Q 319 210 292 205 Q 222 195 115 196 Q 100 197 99 185 Q 98 173 117 158 Q 133 145 164 133 Q 174 129 193 136 Q 211 142 286 153 Q 383 174 506 183 Z","M 378 127 Q 356 67 195 -32 Q 170 -44 200 -45 Q 275 -49 399 43 Q 433 68 448 78 Q 461 88 460 99 Q 459 112 433 126 Q 405 142 391 141 Q 384 140 378 127 Z","M 606 113 Q 660 59 724 -17 Q 742 -41 758 -46 Q 768 -47 777 -37 Q 792 -24 779 27 Q 772 72 690 112 Q 638 137 608 148 Q 598 155 595 140 Q 594 125 606 113 Z"],"medians":[[[276,696],[321,686],[386,687],[548,707],[705,740],[770,738]],[[490,838],[527,799],[501,606],[484,587]],[[344,576],[367,550],[378,505],[381,237],[365,222]],[[390,569],[420,558],[438,559],[609,593],[630,591],[649,575],[663,554],[653,458],[646,263],[625,249]],[[406,455],[511,478],[559,482],[580,477]],[[410,365],[419,373],[514,387],[555,390],[576,385]],[[407,279],[440,291],[532,306],[562,307],[584,300]],[[111,184],[169,164],[450,200],[831,229],[872,220],[919,199]],[[443,97],[406,97],[327,25],[260,-15],[206,-35]],[[607,135],[722,46],[741,23],[760,-29]]]},"擔":{"strokes":["M 300 555 Q 375 580 383 587 Q 390 597 385 604 Q 376 616 345 619 Q 321 620 302 612 L 254 591 Q 149 555 117 547 Q 80 537 109 523 Q 157 504 210 525 Q 231 532 254 539 L 300 555 Z","M 251 343 Q 250 261 250 158 Q 249 133 236 125 Q 230 121 164 138 Q 133 151 135 141 Q 136 134 154 119 Q 215 67 230 39 Q 246 6 263 4 Q 276 3 291 36 Q 309 79 308 151 Q 301 271 299 389 L 299 425 Q 298 491 300 555 L 302 612 Q 302 726 321 787 Q 337 815 284 837 Q 251 855 233 848 Q 217 842 232 820 Q 251 795 254 761 Q 255 743 254 591 L 254 539 Q 253 475 252 391 L 251 343 Z","M 252 391 Q 177 339 113 289 Q 82 267 61 258 Q 49 251 48 243 Q 48 234 63 222 Q 82 209 106 204 Q 122 201 130 214 Q 206 304 251 343 L 299 389 Q 324 414 350 434 Q 369 449 377 464 Q 383 477 372 476 Q 357 470 299 425 L 252 391 Z","M 637 774 Q 667 813 677 817 Q 684 821 683 830 Q 679 854 645 868 Q 627 875 618 874 Q 611 873 611 862 Q 617 802 494 690 Q 487 686 495 683 Q 546 683 623 759 L 637 774 Z","M 668 627 Q 791 732 817 746 Q 835 755 824 768 Q 812 781 779 803 Q 764 810 749 802 Q 742 798 675 781 Q 657 777 637 774 C 607 769 602 768 623 759 Q 639 746 719 758 Q 726 759 729 758 Q 732 754 726 745 Q 680 673 652 640 Q 642 628 639 621 C 624 595 645 608 668 627 Z","M 519 575 Q 544 569 599 578 L 627 583 Q 679 595 734 604 L 772 611 Q 793 617 816 620 Q 871 633 879 640 Q 886 647 882 654 Q 876 664 851 671 Q 826 675 800 666 Q 737 645 670 628 Q 667 628 668 627 L 639 621 Q 579 612 516 604 C 486 600 489 580 519 575 Z","M 516 604 Q 503 617 477 627 Q 461 636 449 631 Q 439 624 445 612 Q 463 585 463 531 Q 462 518 462 502 Q 459 340 423 226 Q 389 124 321 12 Q 317 6 315 0 Q 314 -10 323 -7 Q 353 -1 423 120 Q 433 142 445 167 Q 499 302 510 479 Q 513 557 519 575 C 523 598 523 598 516 604 Z","M 599 578 L 600 577 Q 607 543 537 453 Q 533 450 533 446 Q 533 442 537 442 Q 582 458 633 527 Q 640 539 645 544 Q 649 551 645 560 Q 636 575 627 583 C 606 604 591 607 599 578 Z","M 734 604 Q 738 592 740 533 Q 740 488 796 482 Q 827 478 872 487 Q 900 491 907 500 Q 916 509 909 516 Q 900 525 874 534 Q 861 538 848 528 Q 821 501 784 513 Q 777 519 776 535 Q 776 562 787 579 Q 794 595 772 611 C 749 630 728 633 734 604 Z","M 657 494 Q 694 445 713 442 Q 723 441 729 455 Q 730 465 724 481 Q 717 493 699 500 Q 674 513 662 515 Q 655 516 653 507 Q 652 501 657 494 Z","M 530 399 Q 512 396 526 383 Q 538 371 552 368 Q 570 364 583 368 Q 703 404 911 404 Q 927 404 931 412 Q 935 422 922 432 Q 876 465 825 450 Q 698 423 530 399 Z","M 587 309 Q 571 305 591 291 Q 601 284 622 287 Q 724 306 799 319 Q 821 323 813 336 Q 803 351 777 355 Q 753 358 712 346 Q 645 325 587 309 Z","M 595 220 Q 579 216 598 203 Q 608 196 628 199 Q 725 218 795 229 Q 817 233 809 245 Q 799 258 775 262 Q 753 265 714 254 Q 650 235 595 220 Z","M 580 138 Q 570 145 536 147 Q 524 150 521 144 Q 515 138 524 122 Q 549 82 569 12 Q 573 -9 587 -22 Q 606 -43 611 -26 Q 612 -19 613 -6 L 608 25 Q 596 88 594 110 C 592 132 592 132 580 138 Z","M 830 46 Q 854 100 882 116 Q 898 132 886 149 Q 871 162 825 187 Q 807 196 736 170 Q 640 148 580 138 C 550 133 564 105 594 110 Q 612 113 771 145 Q 790 149 799 141 Q 805 134 802 120 Q 792 83 779 50 C 768 22 817 19 830 46 Z","M 613 -6 Q 619 -7 628 -6 Q 695 7 843 12 Q 853 13 855 21 Q 855 28 830 46 C 816 56 809 55 779 50 Q 683 34 608 25 C 578 21 583 -4 613 -6 Z"],"medians":[[[110,536],[170,538],[338,595],[374,596]],[[240,834],[265,818],[285,792],[276,604],[279,142],[272,112],[256,83],[141,139]],[[60,242],[106,241],[193,321],[372,469]],[[623,863],[641,831],[624,799],[574,741],[519,697],[505,696],[500,687]],[[628,761],[731,777],[759,771],[769,761],[755,737],[673,642],[651,632]],[[525,598],[535,589],[572,592],[661,607],[833,649],[871,649]],[[456,620],[485,592],[489,569],[482,421],[463,294],[444,222],[402,118],[353,36],[323,1]],[[608,573],[622,553],[612,531],[575,481],[539,448]],[[741,602],[761,582],[761,517],[773,501],[816,495],[867,511],[902,509]],[[664,504],[697,479],[714,456]],[[528,391],[551,385],[584,387],[675,406],[849,429],[921,417]],[[589,300],[628,303],[739,331],[780,336],[803,330]],[[596,211],[757,243],[799,239]],[[530,137],[560,116],[566,103],[599,-21]],[[587,133],[605,127],[790,167],[814,163],[842,133],[813,71],[786,55]],[[616,18],[627,11],[784,30],[822,29],[846,20]]],"radStrokes":[0,1,2]},"白":{"strokes":["M 330 536 Q 397 597 434 638 Q 518 732 544 746 Q 569 764 552 783 Q 531 802 496 815 Q 463 828 448 821 Q 432 817 440 801 Q 452 762 384 658 Q 306 538 305 535 C 289 509 308 516 330 536 Z","M 227 531 Q 209 541 190 547 Q 183 550 176 543 Q 167 537 178 524 Q 236 419 241 179 Q 242 113 281 79 Q 282 78 287 75 Q 306 69 309 104 Q 309 111 309 117 L 304 156 Q 303 169 298 184 Q 292 239 283 310 Q 282 311 282 312 L 279 342 Q 272 421 270 485 C 269 510 254 517 227 531 Z","M 640 134 Q 650 106 675 51 Q 684 32 695 32 Q 713 35 724 63 Q 772 150 780 268 Q 792 341 801 428 Q 808 483 834 518 Q 855 540 840 556 Q 815 581 761 606 Q 740 618 702 605 Q 555 557 330 536 L 305 535 Q 268 535 227 531 C 197 529 241 478 270 485 Q 303 497 669 549 Q 712 556 729 536 Q 739 515 739 494 Q 732 337 696 185 Q 692 158 681 156 Q 677 155 664 160 C 635 153 633 152 640 134 Z","M 282 312 Q 297 305 324 308 Q 490 330 613 342 Q 643 345 633 362 Q 620 381 588 389 Q 558 396 505 384 Q 382 360 279 342 C 249 337 253 321 282 312 Z","M 309 117 Q 315 116 324 117 Q 426 133 640 134 C 670 134 685 139 664 160 Q 655 170 643 179 Q 625 192 590 186 Q 431 162 304 156 C 274 154 279 118 309 117 Z"],"medians":[[[449,809],[469,796],[487,761],[423,665],[330,549],[312,536]],[[184,534],[210,513],[236,471],[271,169],[292,88]],[[235,528],[277,511],[336,517],[550,547],[719,578],[742,574],[766,557],[784,536],[757,334],[727,160],[697,109],[695,47]],[[287,335],[300,327],[315,327],[570,365],[620,355]],[[311,150],[324,139],[337,138],[585,160],[655,161]]]},"天":{"strokes":["M 499 681 Q 581 697 671 713 Q 726 725 734 732 Q 744 741 739 750 Q 732 763 699 773 Q 666 780 562 747 Q 439 719 336 709 Q 294 703 324 684 Q 369 659 430 668 L 499 681 Z","M 509 439 Q 615 454 771 455 Q 843 455 848 465 Q 854 478 836 493 Q 781 532 739 524 Q 652 505 506 478 L 447 470 Q 323 452 181 432 Q 159 429 175 411 Q 208 381 250 391 Q 340 416 442 430 L 509 439 Z","M 506 478 Q 512 583 534 637 Q 540 650 530 658 Q 518 670 499 681 C 474 698 413 693 430 668 Q 455 637 455 606 Q 454 531 447 470 L 442 430 Q 412 253 320 176 Q 232 113 145 75 Q 130 71 127 66 Q 121 60 138 57 Q 214 51 362 143 Q 390 167 413 194 Q 470 267 494 405 L 506 478 Z","M 494 405 Q 629 144 722 51 Q 740 33 762 31 Q 847 30 920 27 Q 951 26 952 33 Q 953 42 920 59 Q 752 134 710 180 Q 601 294 515 430 Q 511 434 509 439 C 493 464 473 446 494 405 Z"],"medians":[[[326,698],[350,691],[403,691],[654,741],[700,747],[727,744]],[[179,421],[204,414],[238,414],[519,462],[749,490],[800,484],[839,472]],[[438,664],[485,643],[491,633],[466,401],[450,336],[424,268],[394,216],[340,158],[212,87],[134,63]],[[505,431],[510,408],[533,366],[596,270],[714,122],[771,78],[947,35]]],"radStrokes":[1,2,3]},"傷":{"strokes":["M 254 509 Q 293 567 337 638 Q 364 690 389 716 Q 399 726 393 742 Q 389 755 357 779 Q 329 798 308 798 Q 287 795 297 772 Q 313 738 300 709 Q 237 547 71 337 Q 61 327 58 319 Q 54 307 69 310 Q 111 319 211 453 Q 218 463 228 474 L 254 509 Z","M 228 474 Q 229 468 234 462 Q 264 401 240 216 Q 233 162 218 107 Q 208 62 242 11 Q 243 11 245 8 Q 263 -8 275 19 Q 290 59 289 106 Q 292 365 301 424 Q 308 451 299 462 Q 257 507 254 509 C 233 530 215 501 228 474 Z","M 536 765 Q 551 789 565 808 Q 574 818 561 832 Q 524 859 500 857 Q 490 856 492 842 Q 505 775 432 683 Q 413 664 405 651 Q 398 638 411 642 Q 424 643 441 657 Q 495 697 525 748 L 536 765 Z","M 525 748 Q 534 739 565 734 Q 584 733 690 758 Q 783 782 788 786 Q 795 793 791 801 Q 784 811 757 817 Q 729 821 703 809 Q 669 796 630 784 Q 588 774 539 766 Q 536 766 536 765 C 509 759 509 759 525 748 Z","M 529 655 Q 519 661 500 666 Q 490 670 487 666 Q 481 662 486 647 Q 507 586 510 489 Q 510 461 524 439 Q 536 420 542 432 Q 546 441 547 452 L 549 477 Q 549 501 546 539 L 544 567 Q 543 610 542 627 C 541 649 541 649 529 655 Z","M 655 470 Q 668 452 681 446 Q 691 439 703 458 Q 716 479 739 593 Q 746 620 765 641 Q 775 651 766 664 Q 753 677 715 699 Q 702 705 650 690 Q 643 690 529 655 C 500 646 514 616 542 627 Q 542 628 544 628 Q 659 673 683 660 Q 696 651 693 634 Q 672 505 657 498 C 646 482 646 482 655 470 Z","M 546 539 Q 597 552 635 561 Q 654 567 646 578 Q 634 588 612 590 Q 567 590 544 567 C 522 546 517 532 546 539 Z","M 547 452 Q 550 455 655 470 C 685 474 686 489 657 498 Q 654 499 647 501 Q 617 504 549 477 C 521 466 519 442 547 452 Z","M 521 354 Q 687 399 914 400 Q 935 400 941 410 Q 945 422 929 434 Q 880 467 841 459 Q 732 429 359 362 Q 340 359 355 343 Q 368 330 386 326 Q 407 322 422 327 Q 446 336 473 342 L 521 354 Z","M 505 292 Q 518 308 533 321 Q 542 330 533 343 Q 527 349 521 354 C 498 374 480 371 473 342 Q 460 278 386 220 Q 365 204 354 193 Q 347 183 358 184 Q 406 184 481 264 L 505 292 Z","M 675 285 Q 724 295 770 298 Q 794 299 798 293 Q 808 272 793 224 Q 760 89 719 34 Q 697 3 669 11 Q 650 17 631 24 Q 607 34 623 8 Q 657 -35 671 -66 Q 692 -93 715 -74 Q 752 -52 780 -9 Q 814 40 848 201 Q 860 258 883 284 Q 896 296 891 307 Q 882 319 833 345 Q 814 355 794 343 Q 767 330 666 313 Q 579 297 505 292 C 475 290 454 276 481 264 Q 502 249 524 254 L 552 260 Q 598 270 644 279 L 675 285 Z","M 524 254 Q 528 221 457 147 Q 426 116 388 86 Q 384 83 382 78 Q 381 75 385 74 Q 443 74 545 188 Q 558 204 568 212 Q 574 219 570 230 Q 563 251 552 260 C 531 281 524 284 524 254 Z","M 644 279 Q 644 150 404 -34 Q 398 -38 397 -44 Q 396 -48 402 -49 Q 448 -49 570 61 Q 571 64 575 66 Q 632 121 668 170 Q 690 201 706 216 Q 713 225 708 239 Q 690 281 675 285 C 650 302 645 306 644 279 Z"],"medians":[[[308,783],[334,757],[347,733],[315,661],[187,455],[124,374],[67,319]],[[251,502],[257,471],[273,445],[274,417],[268,234],[252,85],[258,20]],[[502,847],[527,812],[517,785],[471,706],[414,650]],[[532,749],[611,759],[749,797],[782,795]],[[494,659],[513,634],[520,609],[534,438]],[[540,634],[571,655],[663,679],[695,679],[723,658],[727,650],[703,543],[684,486],[687,461]],[[553,547],[560,560],[579,567],[637,572]],[[552,459],[580,475],[634,483],[650,491]],[[358,352],[412,348],[584,388],[845,429],[894,426],[929,415]],[[517,344],[515,331],[495,320],[461,268],[435,241],[400,212],[362,191]],[[490,264],[515,273],[790,319],[817,318],[840,295],[796,117],[769,47],[736,-5],[699,-29],[624,18]],[[532,249],[545,226],[509,176],[446,114],[388,80]],[[653,273],[669,257],[673,233],[620,146],[550,65],[516,35],[448,-18],[404,-42]]],"radStrokes":[0,1]},"半":{"strokes":["M 309 662 Q 334 637 361 606 Q 374 591 391 591 Q 403 591 409 605 Q 415 620 407 652 Q 403 671 372 689 Q 299 720 284 715 Q 278 711 279 698 Q 282 686 309 662 Z","M 690 750 Q 672 722 612 656 Q 599 637 619 640 Q 667 661 734 696 Q 756 712 784 722 Q 809 732 798 752 Q 785 773 756 791 Q 731 809 716 806 Q 701 806 705 790 Q 708 769 690 750 Z","M 543 495 Q 592 504 647 512 Q 701 522 709 529 Q 719 538 715 547 Q 708 560 677 569 Q 644 576 612 566 Q 578 556 544 547 L 482 532 Q 409 520 324 515 Q 284 511 312 491 Q 354 464 446 480 Q 462 483 482 485 L 543 495 Z","M 541 337 Q 601 343 916 342 Q 941 341 947 351 Q 954 366 934 383 Q 859 438 810 419 Q 705 403 541 380 L 481 372 Q 307 354 104 334 Q 79 333 97 311 Q 113 295 135 287 Q 160 280 180 285 Q 307 316 449 329 Q 464 332 481 332 L 541 337 Z","M 481 332 Q 478 -31 491 -59 Q 492 -63 495 -67 Q 511 -85 521 -61 Q 540 -18 541 337 L 541 380 Q 541 443 543 495 L 544 547 Q 545 655 551 716 Q 552 752 571 781 Q 578 799 557 816 Q 529 838 481 850 Q 459 857 445 841 Q 433 831 448 818 Q 479 791 481 754 Q 482 673 482 532 L 482 485 Q 482 430 481 372 L 481 332 Z"],"medians":[[[288,708],[361,657],[390,610]],[[714,795],[734,772],[741,750],[670,687],[614,648]],[[315,505],[344,497],[398,497],[646,542],[701,542]],[[101,322],[160,311],[402,345],[838,383],[894,373],[935,358]],[[453,830],[482,823],[521,785],[513,634],[507,-61]]]},"夜":{"strokes":["M 482 803 Q 509 779 537 751 Q 553 736 570 737 Q 583 737 588 753 Q 594 769 584 803 Q 572 839 477 858 Q 459 862 452 859 Q 446 855 448 840 Q 452 827 482 803 Z","M 204 636 Q 182 633 199 615 Q 236 585 275 597 Q 498 669 784 670 Q 791 671 799 671 Q 821 672 825 681 Q 831 694 812 708 Q 755 748 714 737 Q 561 698 204 636 Z","M 302 409 Q 387 512 402 522 Q 412 531 409 544 Q 406 557 383 581 Q 361 600 342 603 Q 326 603 330 582 Q 336 558 319 520 Q 249 402 94 252 Q 84 243 80 238 Q 76 228 89 229 Q 132 229 274 378 L 302 409 Z","M 274 378 Q 307 345 282 160 Q 266 70 269 52 Q 269 22 294 -4 Q 310 -20 322 6 Q 337 46 336 91 Q 337 287 344 331 Q 351 358 342 368 Q 308 405 302 409 C 280 429 257 403 274 378 Z","M 595 508 Q 613 541 631 567 Q 640 579 626 592 Q 586 622 562 616 Q 552 613 555 600 Q 568 519 487 414 Q 478 405 456 377 C 437 353 450 351 475 368 Q 496 381 522 408 L 534 420 Q 558 448 577 476 L 595 508 Z","M 645 217 Q 709 295 762 443 Q 774 471 794 490 Q 813 506 800 519 Q 787 532 756 543 Q 732 550 705 537 Q 681 528 648 519 Q 626 515 595 508 C 566 502 547 477 577 476 Q 604 472 639 481 Q 678 496 685 496 Q 710 493 703 466 Q 673 328 605 249 L 575 219 Q 491 155 392 124 Q 379 120 390 111 Q 397 105 444 109 Q 526 118 610 185 L 645 217 Z","M 522 408 L 605 350 Q 617 343 628 345 Q 635 346 638 356 Q 639 368 629 388 Q 619 412 539 420 Q 536 421 534 420 C 507 418 507 418 522 408 Z","M 610 185 Q 683 112 749 51 Q 770 32 799 35 Q 908 47 949 57 Q 968 61 974 69 Q 977 78 965 80 Q 805 111 751 142 Q 706 169 645 217 L 605 249 Q 550 298 485 360 Q 481 366 475 368 L 456 377 Q 453 378 450 378 Q 422 377 416 366 Q 413 360 423 355 Q 465 339 495 303 Q 535 260 575 219 L 610 185 Z"],"medians":[[[458,851],[539,800],[569,756]],[[202,625],[252,618],[414,655],[718,703],[750,703],[813,687]],[[342,589],[360,565],[366,542],[321,471],[200,330],[117,254],[88,237]],[[300,402],[302,381],[318,344],[301,46],[306,6]],[[565,605],[592,572],[571,514],[556,482],[514,422],[475,381],[464,381]],[[584,479],[607,493],[691,514],[723,511],[744,500],[725,426],[694,346],[652,268],[623,230],[589,198],[524,156],[433,121],[396,117]],[[530,406],[550,408],[571,398],[607,378],[623,360]],[[424,364],[443,364],[469,351],[667,165],[772,86],[826,74],[965,71]]],"radStrokes":[4,5,6]},"美":{"strokes":["M 375 746 Q 394 728 415 707 Q 428 694 445 695 Q 455 695 461 709 Q 465 724 456 753 Q 450 769 425 780 Q 361 801 348 795 Q 344 791 344 778 Q 348 768 375 746 Z","M 587 794 Q 572 766 518 687 Q 508 669 526 674 Q 571 702 595 722 Q 652 771 674 781 Q 696 793 683 810 Q 668 826 641 839 Q 616 852 603 848 Q 590 845 596 832 Q 600 813 587 794 Z","M 505 601 Q 572 614 647 625 Q 711 638 722 646 Q 729 653 726 661 Q 720 673 694 680 Q 667 687 568 657 Q 390 620 290 613 Q 256 609 279 593 Q 318 568 368 579 Q 414 586 461 594 L 505 601 Z","M 524 482 Q 651 510 654 512 Q 661 519 658 526 Q 652 536 628 543 Q 601 549 527 523 L 472 510 Q 418 500 356 496 Q 325 492 347 476 Q 380 458 461 471 Q 467 472 473 473 L 524 482 Z","M 519 403 Q 520 446 524 482 L 527 523 Q 528 530 529 536 Q 535 572 529 579 Q 517 592 505 601 C 481 620 450 622 461 594 Q 468 584 472 510 L 473 473 Q 473 442 474 397 C 475 367 518 373 519 403 Z","M 469 359 Q 604 380 782 394 Q 792 391 803 405 Q 804 417 782 429 Q 743 453 674 434 Q 530 407 519 403 L 474 397 Q 437 394 214 374 Q 184 371 206 352 Q 239 322 269 329 Q 342 342 429 354 L 469 359 Z","M 508 230 Q 572 239 739 239 Q 758 240 764 248 Q 768 260 752 274 Q 692 317 646 299 Q 591 289 511 274 L 445 264 Q 360 252 264 238 Q 243 237 259 219 Q 286 194 343 204 Q 388 216 440 222 L 508 230 Z","M 511 274 Q 512 277 513 280 Q 517 302 523 313 Q 530 320 524 331 Q 517 340 469 359 C 441 370 421 379 429 354 Q 429 351 441 320 Q 444 313 445 264 L 440 222 Q 413 102 312 34 Q 270 9 190 -25 Q 162 -37 194 -40 Q 272 -43 376 18 Q 397 33 416 54 Q 470 112 495 205 L 511 274 Z","M 495 205 Q 589 90 708 -32 Q 730 -51 763 -48 Q 878 -35 913 -24 Q 923 -20 924 -15 Q 924 -9 909 -2 Q 759 43 701 80 Q 613 141 508 230 C 485 249 473 232 495 205 Z"],"medians":[[[353,789],[418,749],[443,713]],[[604,838],[623,819],[632,800],[529,685]],[[282,604],[343,596],[682,658],[713,656]],[[349,487],[375,482],[449,486],[593,520],[650,521]],[[468,594],[497,569],[501,550],[497,429],[480,406]],[[208,364],[260,353],[460,376],[706,415],[746,416],[791,407]],[[261,229],[281,223],[331,224],[524,255],[678,272],[754,253]],[[436,353],[466,332],[481,310],[466,204],[432,121],[401,77],[356,34],[266,-12],[201,-30]],[[505,222],[510,208],[610,112],[736,7],[769,-3],[916,-16]]],"radStrokes":[0,1,2,3,4,5]},"麗":{"strokes":["M 296 798 Q 263 792 287 777 Q 321 755 376 767 Q 427 776 479 786 Q 503 790 507 794 Q 514 801 511 809 Q 504 819 478 827 Q 457 831 378 810 Q 336 801 296 798 Z","M 286 701 Q 276 707 247 712 Q 235 716 232 711 Q 228 705 234 691 Q 255 649 267 581 Q 270 560 282 547 Q 297 526 302 541 Q 309 554 305 585 Q 298 648 295 672 C 292 698 292 698 286 701 Z","M 295 672 Q 295 673 297 673 Q 339 689 435 705 Q 451 708 459 705 Q 465 701 462 682 Q 446 576 446 574 Q 450 564 458 565 Q 468 566 473 577 Q 480 586 493 629 Q 503 666 527 690 Q 540 703 528 713 Q 515 725 477 741 Q 465 747 322 711 Q 301 708 286 701 C 258 690 267 661 295 672 Z","M 350 611 Q 383 569 394 569 Q 401 568 406 577 Q 410 587 406 607 Q 405 619 387 629 Q 344 648 336 646 Q 332 645 332 635 Q 333 628 350 611 Z","M 596 818 Q 562 812 587 797 Q 618 781 694 792 Q 730 799 767 806 Q 788 810 791 814 Q 798 821 795 829 Q 788 839 762 846 Q 734 852 707 840 Q 653 825 596 818 Z","M 594 730 Q 587 733 574 736 Q 565 739 562 735 Q 558 731 563 719 Q 579 682 589 620 Q 590 601 600 589 Q 613 573 617 584 Q 620 591 613 703 C 612 723 612 723 594 730 Z","M 613 703 Q 622 712 746 729 Q 762 730 768 728 Q 774 724 772 705 Q 765 630 759 615 Q 755 600 760 588 Q 764 575 775 577 Q 785 578 791 591 Q 798 598 810 640 Q 820 683 849 708 Q 864 721 850 734 Q 835 747 793 766 Q 778 773 659 745 Q 650 744 643 741 Q 615 735 594 730 C 565 723 585 691 613 703 Z","M 664 638 Q 676 623 687 605 Q 694 595 705 594 Q 712 593 718 601 Q 722 610 720 631 Q 719 643 702 654 Q 660 676 652 674 Q 648 673 648 663 Q 649 656 664 638 Z","M 567 525 Q 568 526 570 529 Q 573 538 570 553 Q 561 577 517 597 Q 511 600 508 592 Q 505 583 534 537 Q 544 524 552 521 C 561 517 561 517 567 525 Z","M 596 496 Q 719 526 722 527 Q 729 533 726 539 Q 722 548 699 554 Q 677 560 654 551 Q 611 538 567 525 L 552 521 Q 542 520 532 517 Q 462 502 379 496 Q 378 496 377 495 C 347 490 357 475 387 470 Q 391 470 399 468 Q 412 465 561 490 L 596 496 Z","M 377 495 Q 367 507 349 517 Q 334 529 322 526 Q 310 522 315 509 Q 327 479 316 421 Q 282 253 235 161 Q 196 88 109 -17 Q 105 -23 101 -28 Q 98 -37 107 -36 Q 138 -36 226 70 Q 236 85 248 102 Q 317 216 367 412 Q 370 433 382 460 Q 386 466 387 470 C 392 481 392 481 377 495 Z","M 651 310 Q 664 283 676 275 Q 683 268 699 283 Q 706 290 733 343 Q 742 368 763 387 Q 773 397 766 409 Q 754 424 720 447 Q 705 456 643 439 Q 621 436 609 432 L 565 422 Q 508 415 487 405 L 447 396 Q 420 392 398 388 Q 383 387 389 377 Q 393 367 409 362 Q 412 362 450 367 L 485 377 Q 518 387 562 397 L 602 405 Q 671 423 692 412 Q 698 406 695 398 Q 676 335 662 328 C 649 313 649 313 651 310 Z","M 487 405 Q 487 409 488 410 Q 491 425 482 434 Q 467 446 450 453 Q 440 457 434 453 Q 430 449 433 439 Q 446 414 447 396 L 450 367 Q 451 345 454 304 C 456 274 483 280 483 310 Q 483 343 485 377 L 487 405 Z","M 609 432 Q 618 457 623 464 Q 626 471 615 483 Q 605 490 596 496 C 571 513 553 519 561 490 Q 567 474 565 422 L 562 397 Q 558 364 551 326 C 546 296 576 305 583 334 Q 592 371 602 405 L 609 432 Z","M 454 304 Q 412 297 379 291 Q 363 290 373 275 Q 379 268 387 266 Q 396 265 406 267 Q 484 289 651 310 C 679 314 679 314 662 328 Q 656 334 644 341 Q 625 351 583 334 L 551 326 Q 514 319 483 310 L 454 304 Z","M 407 156 Q 464 165 505 169 Q 524 172 517 182 Q 508 194 489 197 Q 462 200 411 180 C 383 169 377 151 407 156 Z","M 411 180 Q 414 213 411 216 Q 404 226 372 239 Q 360 242 355 239 Q 349 235 356 220 Q 386 169 355 82 Q 346 55 315 27 Q 305 20 309 3 Q 313 -19 322 -30 Q 329 -37 342 -28 Q 385 12 509 89 Q 522 96 524 103 Q 525 107 521 107 Q 512 107 409 61 Q 400 58 398 61 Q 395 62 396 69 Q 403 124 407 156 L 411 180 Z","M 614 131 Q 663 146 748 183 Q 767 193 791 197 Q 812 201 806 219 Q 797 237 778 255 Q 759 273 748 272 Q 736 273 737 261 Q 734 234 673 190 Q 645 171 615 148 C 591 130 585 122 614 131 Z","M 615 148 Q 616 185 626 227 Q 630 243 619 251 Q 609 263 588 270 Q 578 274 570 269 Q 564 266 569 250 Q 579 217 578 185 Q 572 41 602 13 Q 620 -5 665 -18 Q 818 -54 925 24 Q 943 39 929 62 Q 916 84 897 152 Q 896 165 889 170 Q 883 173 880 157 Q 861 81 846 58 Q 816 22 721 25 Q 684 26 656 37 Q 631 49 623 64 Q 614 83 614 131 L 615 148 Z"],"medians":[[[289,789],[322,782],[458,805],[500,804]],[[240,705],[265,682],[272,665],[292,545]],[[294,696],[321,695],[338,704],[350,702],[442,722],[477,718],[494,699],[456,574]],[[339,639],[381,608],[395,581]],[[589,809],[645,806],[732,824],[784,824]],[[568,730],[584,715],[597,689],[610,587]],[[600,728],[618,721],[674,736],[767,748],[791,740],[808,718],[773,589]],[[655,667],[695,633],[705,610]],[[515,589],[556,536]],[[381,489],[411,483],[478,490],[546,501],[678,537],[719,535]],[[324,515],[343,494],[353,471],[321,336],[282,216],[241,128],[204,71],[149,7],[109,-28]],[[399,378],[438,378],[657,432],[705,429],[715,423],[728,399],[688,315],[665,307]],[[440,446],[466,417],[468,322],[459,314]],[[567,488],[592,463],[573,360],[565,339],[555,333]],[[377,283],[407,281],[615,325],[654,326]],[[414,161],[422,172],[443,177],[494,183],[509,177]],[[360,233],[389,204],[391,191],[384,113],[371,52],[374,38],[410,43],[520,103]],[[750,259],[758,223],[681,173],[626,146],[619,135]],[[577,261],[600,232],[594,126],[603,59],[622,28],[667,7],[744,-3],[802,2],[841,15],[875,35],[889,49],[886,162]]],"radStrokes":[8,9,10,11,12,13,14,15,16,17,18]}};</script>
+<script>
+const DATA = [
+  {zh:'出生', py:'chūshēng', pos:'v.', en:'to be born', ex:'我在高雄出生。', expy:'Wǒ zài Gāoxióng chūshēng.', exen:'I was born in Kaohsiung.', section:'day1', tones:[1,1]},
+  {zh:'叔叔', py:'shūshu', pos:'n.', en:'uncle (father\'s younger brother)', ex:'我叔叔住在台北。', expy:'Wǒ shūshu zhù zài Táiběi.', exen:'My uncle lives in Taipei.', section:'day1', tones:[1,5]},
+  {zh:'不同', py:'bùtóng', pos:'adj.', en:'different', ex:'我們的看法不同。', expy:'Wǒmen de kànfǎ bùtóng.', exen:'Our views are different.', section:'day1', tones:[4,2]},
+  {zh:'姑姑', py:'gūgu', pos:'n.', en:'aunt (father\'s sister)', ex:'姑姑送我一個禮物。', expy:'Gūgu sòng wǒ yí ge lǐwù.', exen:'My aunt gave me a gift.', section:'day1', tones:[1,5]},
+  {zh:'住址', py:'zhùzhǐ', pos:'n.', en:'address (where one lives)', ex:'請寫下你的住址。', expy:'Qǐng xiěxià nǐ de zhùzhǐ.', exen:'Please write down your address.', section:'day1', tones:[4,3]},
+  {zh:'孫女', py:'sūnnǚ', pos:'n.', en:'granddaughter (son\'s daughter)', ex:'奶奶很愛她的孫女。', expy:'Nǎinai hěn ài tā de sūnnǚ.', exen:'Grandma loves her granddaughter very much.', section:'day1', tones:[1,3]},
+  {zh:'母語', py:'mǔyǔ', pos:'n.', en:'mother tongue; native language', ex:'我的母語是英文。', expy:'Wǒ de mǔyǔ shì Yīngwén.', exen:'My native language is English.', section:'day1', tones:[3,3]},
+  {zh:'孫子', py:'sūnzi', pos:'n.', en:'grandson (son\'s son)', ex:'爺爺帶孫子去公園。', expy:'Yéye dài sūnzi qù gōngyuán.', exen:'Grandpa takes his grandson to the park.', section:'day1', tones:[1,5]},
+  {zh:'表', py:'biǎo', pos:'n.', en:'watch; form; chart', ex:'我的表壞了。', expy:'Wǒ de biǎo huài le.', exen:'My watch is broken.', section:'day1', tones:[3]},
+  {zh:'關係', py:'guānxì', pos:'n.', en:'relationship; connection', ex:'我們是朋友關係。', expy:'Wǒmen shì péngyǒu guānxì.', exen:'We are friends.', section:'day1', tones:[1,4]},
+  {zh:'鐘', py:'zhōng', pos:'n.', en:'clock; bell; o\'clock', ex:'牆上有一個鐘。', expy:'Qiáng shàng yǒu yí ge zhōng.', exen:'There is a clock on the wall.', section:'day2', tones:[1]},
+  {zh:'害怕', py:'hàipà', pos:'v.', en:'to be afraid; to fear', ex:'我害怕大狗。', expy:'Wǒ hàipà dà gǒu.', exen:'I\'m afraid of big dogs.', section:'day2', tones:[4,4]},
+  {zh:'時鐘', py:'shízhōng', pos:'n.', en:'clock', ex:'這個時鐘很漂亮。', expy:'Zhège shízhōng hěn piàoliang.', exen:'This clock is very pretty.', section:'day2', tones:[2,1]},
+  {zh:'開心', py:'kāixīn', pos:'adj.', en:'happy; joyful', ex:'今天我很開心。', expy:'Jīntiān wǒ hěn kāixīn.', exen:'I\'m very happy today.', section:'day2', tones:[1,1]},
+  {zh:'傳真', py:'chuánzhēn', pos:'n./v.', en:'fax; to fax', ex:'請把文件傳真給我。', expy:'Qǐng bǎ wénjiàn chuánzhēn gěi wǒ.', exen:'Please fax the document to me.', section:'day2', tones:[2,1]},
+  {zh:'擔心', py:'dānxīn', pos:'v.', en:'to worry', ex:'媽媽很擔心我。', expy:'Māma hěn dānxīn wǒ.', exen:'Mom worries about me a lot.', section:'day2', tones:[1,1]},
+  {zh:'白天', py:'báitiān', pos:'n.', en:'daytime', ex:'白天我在學校。', expy:'Báitiān wǒ zài xuéxiào.', exen:'During the day I\'m at school.', section:'day2', tones:[2,1]},
+  {zh:'傷心', py:'shāngxīn', pos:'adj.', en:'sad; heartbroken', ex:'他看起來很傷心。', expy:'Tā kànqǐlái hěn shāngxīn.', exen:'He looks very sad.', section:'day2', tones:[1,1]},
+  {zh:'半夜', py:'bànyè', pos:'n.', en:'midnight; the middle of the night', ex:'半夜他還在工作。', expy:'Bànyè tā hái zài gōngzuò.', exen:'He is still working in the middle of the night.', section:'day2', tones:[4,4]},
+  {zh:'美麗', py:'měilì', pos:'adj.', en:'beautiful', ex:'台灣有很多美麗的地方。', expy:'Táiwān yǒu hěn duō měilì de dìfāng.', exen:'Taiwan has many beautiful places.', section:'day2', tones:[3,4]}
+];
+
+const DAY_LABEL = "A2 · Day 1–2";
+const DAY_TAG = "A2";
+
+const SECTIONS = [
+  {key:"day1", label:"📅 Day 1"},
+  {key:"day2", label:"📅 Day 2"}
+];
+const SECTION_LABEL = {};
+SECTIONS.forEach(s => { SECTION_LABEL[s.key] = s.label; });
+
+const GRADUATE_STREAK = 2;
+const AGAIN_OFFSET = 2;
+const HARD_OFFSET = 6;
+const GOOD_OFFSET = 12;
+
+let activeSection = 'all';
+let pool = [];
+let queue = [];
+let graduated = new Set();
+let streaks = {};
+let current = null;
+let answered = false;
+
+const learnedNum = document.getElementById('learnedNum');
+const queueNum = document.getElementById('queueNum');
+const totalNum = document.getElementById('totalNum');
+const progressFill = document.getElementById('progressFill');
+const sectionFilterRow = document.getElementById('sectionFilterRow');
+const gameArea = document.getElementById('gameArea');
+const completeArea = document.getElementById('completeArea');
+const tagCorner = document.getElementById('tagCorner');
+const sectionLabel = document.getElementById('sectionLabel');
+const zhBig = document.getElementById('zhBig');
+const peekBtn = document.getElementById('peekBtn');
+const peekReveal = document.getElementById('peekReveal');
+const answerBlock = document.getElementById('answerBlock');
+const pyLine = document.getElementById('pyLine');
+const posBadge = document.getElementById('posBadge');
+const enLine = document.getElementById('enLine');
+const exampleZhText = document.getElementById('exampleZhText');
+const examplePy = document.getElementById('examplePy');
+const exampleEn = document.getElementById('exampleEn');
+const speakWordBtn = document.getElementById('speakWordBtn');
+const speakExampleBtn = document.getElementById('speakExampleBtn');
+const flipBtn = document.getElementById('flipBtn');
+const rateRow = document.getElementById('rateRow');
+const toast = document.getElementById('toast');
+const restartBtn = document.getElementById('restartBtn');
+
+// ---- Voice (Text-to-Speech) ----
+let zhVoice = null;
+function pickVoice(){
+  if(!('speechSynthesis' in window)) return;
+  const voices = speechSynthesis.getVoices();
+  if(!voices.length) return;
+  // Prefer Taiwan Mandarin, then any Traditional-Chinese-region voice, then any Chinese voice
+  zhVoice =
+    voices.find(v => v.lang === 'zh-TW') ||
+    voices.find(v => /zh[-_]TW/i.test(v.lang)) ||
+    voices.find(v => /zh[-_]HK/i.test(v.lang)) ||
+    voices.find(v => v.lang.toLowerCase().startsWith('zh')) ||
+    null;
+}
+if('speechSynthesis' in window){
+  pickVoice();
+  speechSynthesis.onvoiceschanged = pickVoice;
+} else {
+  speakWordBtn && speakWordBtn.classList.add('disabled');
+  speakExampleBtn && speakExampleBtn.classList.add('disabled');
+}
+
+function speak(text){
+  if(!('speechSynthesis' in window) || !text) return;
+  speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = zhVoice ? zhVoice.lang : 'zh-TW';
+  if(zhVoice) utter.voice = zhVoice;
+  utter.rate = 0.85;
+  speechSynthesis.speak(utter);
+}
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function buildFilters(){
+  sectionFilterRow.innerHTML = '';
+  const sections = ['all', ...SECTIONS.map(s => s.key)];
+  sections.forEach(s => {
+    const chip = document.createElement('div');
+    chip.className = 'filter-chip' + (s===activeSection ? ' active' : '');
+    chip.textContent = s === 'all' ? 'All' : SECTION_LABEL[s];
+    chip.addEventListener('click', () => {
+      activeSection = s;
+      buildFilters();
+      initSession();
+      renderVocabList();
+    });
+    sectionFilterRow.appendChild(chip);
+  });
+}
+
+function matchesFilter(item){
+  return activeSection === 'all' || item.section === activeSection;
+}
+
+function initSession(){
+  pool = DATA.map((_,i)=>i).filter(i => matchesFilter(DATA[i]));
+  queue = shuffle(pool);
+  graduated = new Set();
+  streaks = {};
+  pool.forEach(i => streaks[i] = 0);
+  updateStats();
+  gameArea.style.display = 'block';
+  completeArea.style.display = 'none';
+  nextCard();
+}
+
+function updateStats(){
+  totalNum.textContent = pool.length;
+  learnedNum.textContent = graduated.size;
+  queueNum.textContent = queue.length;
+  const pct = pool.length ? Math.round((graduated.size / pool.length) * 100) : 0;
+  progressFill.style.width = pct + '%';
+  document.getElementById('vocabCount').textContent = pool.length;
+}
+
+function nextCard(){
+  answered = false;
+  peekReveal.textContent = '';
+  answerBlock.classList.remove('show');
+  flipBtn.style.display = 'block';
+  rateRow.classList.remove('show');
+  toast.textContent = '';
+
+  if(queue.length === 0){
+    gameArea.style.display = 'none';
+    completeArea.style.display = 'block';
+    return;
+  }
+
+  current = queue.shift();
+  const item = DATA[current];
+  tagCorner.textContent = DAY_TAG;
+  tagCorner.style.background = 'var(--tag-pink)';
+  sectionLabel.innerHTML = SECTION_LABEL[item.section] + LZC.badge(DECK_ID,item);
+  zhBig.textContent = item.zh;
+  pyLine.textContent = item.py;
+  posBadge.textContent = item.pos;
+  enLine.textContent = item.en;
+  exampleZhText.textContent = item.ex;
+  examplePy.textContent = item.expy;
+  exampleEn.textContent = item.exen;
+  updateStats();
+}
+
+peekBtn.addEventListener('click', () => {
+  const item = DATA[current];
+  peekReveal.textContent = item.py;
+});
+
+speakWordBtn.addEventListener('click', () => {
+  if(current === null) return;
+  speak(DATA[current].zh);
+});
+
+speakExampleBtn.addEventListener('click', () => {
+  if(current === null) return;
+  speak(DATA[current].ex);
+});
+
+flipBtn.addEventListener('click', () => {
+  answerBlock.classList.add('show');
+  flipBtn.style.display = 'none';
+  rateRow.classList.add('show');
+});
+
+function rate(kind){
+  if(answered) return;
+  answered = true;
+  const idx = current;
+  LZC.rate(DECK_ID, DATA[idx], kind);
+
+  if(kind === 'again'){
+    streaks[idx] = 0;
+    const pos = Math.min(AGAIN_OFFSET, queue.length);
+    queue.splice(pos, 0, idx);
+    toast.textContent = "↩️ No worries — it'll come right back around.";
+  } else if(kind === 'hard'){
+    const pos = Math.min(HARD_OFFSET, queue.length);
+    queue.splice(pos, 0, idx);
+    toast.textContent = "🔁 Still shaky — you'll see it again soon.";
+  } else if(kind === 'good'){
+    streaks[idx] = (streaks[idx]||0) + 1;
+    if(streaks[idx] >= GRADUATE_STREAK){
+      graduated.add(idx);
+      toast.textContent = "🎓 Graduated — nice work!";
+    } else {
+      const pos = Math.min(GOOD_OFFSET, queue.length);
+      queue.splice(pos, 0, idx);
+      toast.textContent = "✅ Good! One more correct pass to graduate.";
+    }
+  } else if(kind === 'easy'){
+    graduated.add(idx);
+    toast.textContent = "🎓 Easy — graduated immediately!";
+  }
+
+  updateStats();
+  setTimeout(nextCard, 550);
+}
+
+document.getElementById('rateAgain').addEventListener('click', () => rate('again'));
+document.getElementById('rateHard').addEventListener('click', () => rate('hard'));
+document.getElementById('rateGood').addEventListener('click', () => rate('good'));
+document.getElementById('rateEasy').addEventListener('click', () => rate('easy'));
+restartBtn.addEventListener('click', initSession);
+
+// ---- Tabs ----
+const tabBtnQuiz = document.getElementById('tabBtnQuiz');
+const tabBtnVocab = document.getElementById('tabBtnVocab');
+const tabBtnGame = document.getElementById('tabBtnGame');
+const quizTab = document.getElementById('quizTab');
+const vocabTab = document.getElementById('vocabTab');
+const gameTab = document.getElementById('gameTab');
+
+function setTab(tab){
+  tabBtnQuiz.classList.toggle('active', tab==='quiz');
+  tabBtnVocab.classList.toggle('active', tab==='vocab');
+  tabBtnGame.classList.toggle('active', tab==='game');
+  quizTab.classList.toggle('active', tab==='quiz');
+  vocabTab.classList.toggle('active', tab==='vocab');
+  gameTab.classList.toggle('active', tab==='game');
+  if(tab==='vocab') renderVocabList();
+  sectionFilterRow.style.display = (tab==='game') ? 'none' : '';
+  if(tab==='game'){ if(activeSection !== 'all') startRound(activeSection); else showRoundSelect(); }
+}
+tabBtnQuiz.addEventListener('click', () => setTab('quiz'));
+tabBtnVocab.addEventListener('click', () => setTab('vocab'));
+tabBtnGame.addEventListener('click', () => setTab('game'));
+
+// ---- Game mode (multiple-choice, by round) ----
+const roundGrid = document.getElementById('roundGrid');
+const roundSelect = document.getElementById('roundSelect');
+const gamePlay = document.getElementById('gamePlay');
+const gameResults = document.getElementById('gameResults');
+const gameBackBtn = document.getElementById('gameBackBtn');
+const gameScoreText = document.getElementById('gameScoreText');
+const gameStreakText = document.getElementById('gameStreakText');
+const gameProgressFill = document.getElementById('gameProgressFill');
+const gameRoundLabel = document.getElementById('gameRoundLabel');
+const gameZh = document.getElementById('gameZh');
+const gameSpeakBtn = document.getElementById('gameSpeakBtn');
+const gameChoices = document.getElementById('gameChoices');
+const gameFeedback = document.getElementById('gameFeedback');
+const gameResultEmoji = document.getElementById('gameResultEmoji');
+const gameResultScore = document.getElementById('gameResultScore');
+const gameResultSub = document.getElementById('gameResultSub');
+const gameRetryBtn = document.getElementById('gameRetryBtn');
+const gameRoundsBtn = document.getElementById('gameRoundsBtn');
+
+const TONE_LABELS = [['ā','1st'],['á','2nd'],['ǎ','3rd'],['à','4th'],['a','light']];
+let gameMode = 'both';
+document.querySelectorAll('#modeRow .mode-btn').forEach(b => b.addEventListener('click', () => {
+  gameMode = b.dataset.mode;
+  document.querySelectorAll('#modeRow .mode-btn').forEach(x => x.classList.toggle('active', x===b));
+}));
+function hanziOf(zh){ return [...zh.split('/')[0]].filter(c => /[\u4e00-\u9fff]/.test(c)); }
+
+let gState = { sectionKey:null, items:[], qIndex:0, score:0, streak:0, bestStreak:0, current:null, locked:false };
+
+function showRoundSelect(){
+  roundSelect.style.display = 'block';
+  gamePlay.style.display = 'none';
+  gameResults.style.display = 'none';
+  roundGrid.innerHTML = '';
+
+  const allCard = document.createElement('div');
+  allCard.className = 'round-card all';
+  allCard.innerHTML = `<div class="r-icon">🗂️</div><div class="r-label">All Words</div><div class="r-count">${DATA.length} words</div>`;
+  allCard.addEventListener('click', () => startRound('all'));
+  roundGrid.appendChild(allCard);
+
+  SECTIONS.forEach(s => {
+    const count = DATA.filter(d => d.section === s.key).length;
+    const card = document.createElement('div');
+    card.className = 'round-card';
+    const iconMatch = s.label.match(/^(\S+)\s(.+)$/);
+    const icon = iconMatch ? iconMatch[1] : '🗂️';
+    const label = iconMatch ? iconMatch[2] : s.label;
+    card.innerHTML = `<div class="r-icon">${icon}</div><div class="r-label">${label}</div><div class="r-count">${count} words</div>`;
+    card.addEventListener('click', () => startRound(s.key));
+    roundGrid.appendChild(card);
+  });
+}
+
+function startRound(sectionKey){
+  const items = (sectionKey === 'all' ? DATA : DATA.filter(d => d.section === sectionKey));
+  gState = {
+    sectionKey,
+    items: shuffle(items),
+    qIndex: 0,
+    score: 0,
+    streak: 0,
+    bestStreak: 0,
+    current: null,
+    locked: false,
+    toneWords: 0, toneRight: 0, missed: []
+  };
+  roundSelect.style.display = 'none';
+  gamePlay.style.display = 'block';
+  gameResults.style.display = 'none';
+  nextQuestion();
+}
+
+function roundLabelText(){
+  if(gState.sectionKey === 'all') return 'All Words';
+  const s = SECTIONS.find(s => s.key === gState.sectionKey);
+  return s ? s.label.replace(/^\S+\s/, '') : '';
+}
+
+function nextQuestion(){
+  if(gState.qIndex >= gState.items.length){
+    return showGameResults();
+  }
+  gState.locked = false;
+  const item = gState.items[gState.qIndex];
+  gState.current = item;
+
+  gameRoundLabel.textContent = `${roundLabelText()} · ${gState.qIndex+1}/${gState.items.length}`;
+  gameZh.textContent = item.zh;
+  gameProgressFill.style.width = Math.round((gState.qIndex / gState.items.length) * 100) + '%';
+  updateGameScorePill();
+  gameFeedback.textContent = '';
+  gameChoices.style.display = '';
+  gameZh.style.display = '';
+  gameZh.style.display = '';
+
+  if(gameMode === 'tones' && item.tones){
+    gameChoices.innerHTML = '';
+    return showToneStep(item);
+  }
+
+  // Build 4 choices: correct answer + 3 distractors from same pool (fallback to full DATA if pool too small)
+  const sourcePool = gState.items.length >= 4 ? gState.items : DATA;
+  const others = shuffle(sourcePool.filter(d => d.en !== item.en)).slice(0,3);
+  const choices = shuffle([item, ...others]);
+
+  gameChoices.innerHTML = '';
+  choices.forEach(choice => {
+    const btn = document.createElement('div');
+    btn.className = 'game-choice';
+    btn.textContent = choice.en;
+    btn.addEventListener('click', () => handleGameAnswer(btn, choice, item));
+    gameChoices.appendChild(btn);
+  });
+}
+
+function updateGameScorePill(){
+  gameScoreText.textContent = `Score ${gState.score}`;
+  gameStreakText.textContent = `🔥 ${gState.streak}`;
+}
+
+function handleGameAnswer(btn, choice, correctItem){
+  if(gState.locked) return;
+  gState.locked = true;
+  const isCorrect = choice === correctItem;
+  gState._m = isCorrect;
+  if(!(gameMode === 'both' && correctItem.tones)) LZC.game(DECK_ID, correctItem, isCorrect);
+  const hideTone = (gameMode === 'both' && !!correctItem.tones);   // don't reveal pinyin/audio before the tone question
+
+  [...gameChoices.children].forEach(c => c.classList.add('disabled'));
+  if(isCorrect){
+    btn.classList.add('correct');
+    gState.score += 1;
+    gState.streak += 1;
+    gState.bestStreak = Math.max(gState.bestStreak, gState.streak);
+    gameFeedback.textContent = hideTone ? '✅ Correct! ' + correctItem.zh : '✅ Correct! ' + correctItem.zh + ' (' + correctItem.py + ')';
+    if(!hideTone) speak(correctItem.zh);
+  } else {
+    btn.classList.add('wrong');
+    [...gameChoices.children].forEach(c => {
+      if(c.textContent === correctItem.en) c.classList.add('correct');
+    });
+    gState.streak = 0;
+    gameFeedback.textContent = hideTone ? '❌ It was ' + correctItem.zh : '❌ It was ' + correctItem.zh + ' (' + correctItem.py + ')';
+  }
+  updateGameScorePill();
+
+  if(gameMode === 'both' && correctItem.tones){
+    setTimeout(() => showToneStep(correctItem), 1000);
+    return;
+  }
+  setTimeout(() => {
+    gState.qIndex += 1;
+    nextQuestion();
+  }, 1100);
+}
+
+const TONE_MARK = {1:'ā · 1st',2:'á · 2nd',3:'ǎ · 3rd',4:'à · 4th',5:'• · light'};
+function classifyTone(pts){
+  if(!pts || pts.length < 2) return 5;
+  let len = 0, minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9;
+  for(let i=0;i<pts.length;i++){
+    const p = pts[i];
+    minX=Math.min(minX,p.x); maxX=Math.max(maxX,p.x); minY=Math.min(minY,p.y); maxY=Math.max(maxY,p.y);
+    if(i) len += Math.hypot(p.x-pts[i-1].x, p.y-pts[i-1].y);
+  }
+  const w = maxX-minX, h = maxY-minY;
+  if(len < 22 || Math.max(w,h) < 14) return 5;            // dot / tap = light tone
+  const s = pts[0], e = pts[pts.length-1];
+  // lowest point in the stroke (canvas y grows downward)
+  let lo = 0; pts.forEach((p,i) => { if(p.y > pts[lo].y) lo = i; });
+  const f = lo / (pts.length-1);
+  if(f > 0.15 && f < 0.85 && (pts[lo].y - s.y) > 0.3*h && (pts[lo].y - e.y) > 0.3*h && h > 14) return 3;
+  let dx = e.x - s.x, dy = e.y - s.y;
+  const oy = dy;
+  if(dx < 0){ dx = -dx; dy = -dy; }
+  const ang = Math.atan2(-dy, dx) * 180 / Math.PI;       // up = positive
+  if(Math.abs(ang) < 22) return 1;
+  if(Math.abs(ang) > 75) return oy > 0 ? 4 : 2;
+  return ang > 0 ? 2 : 4;
+}
+
+const TN_MARK = ['','ā','á','ǎ','à','a'];
+const TN_NAME = ['','1st','2nd','3rd','4th','light'];
+function classifyTone(stroke, size){
+  if(!stroke || stroke.length < 1) return null;
+  let len = 0;
+  for(let i=1;i<stroke.length;i++) len += Math.hypot(stroke[i].x-stroke[i-1].x, stroke[i].y-stroke[i-1].y);
+  if(len < size*0.2) return 5;
+  let s = stroke.slice();
+  if(s[s.length-1].x < s[0].x) s.reverse();   // normalise to left -> right
+  const xs = s.map(p=>p.x), ys = s.map(p=>p.y);
+  const w = Math.max(...xs)-Math.min(...xs), h = Math.max(...ys)-Math.min(...ys);
+  const st = s[0], en = s[s.length-1], yMax = Math.max(...ys);
+  const drop = yMax - st.y, rise = yMax - en.y;
+  if(h > 0.3*size*0.5 && drop > 0.4*h && rise > 0.4*h && w > 0.25*h) return 3;   // V / check shape
+  const dx = en.x - st.x, dy = en.y - st.y;
+  if(Math.abs(dy) < 0.4*Math.abs(dx)) return 1;                                  // flat
+  return dy < 0 ? 2 : 4;                                                          // rising / falling
+}
+
+function showToneStep(item){
+  const chars = hanziOf(item.zh);
+  const name = item.zh.split('/')[0];
+  const picks = item.tones.map(() => null);
+  gameZh.style.display = 'none';
+  gameChoices.style.display = 'block';
+  gameChoices.innerHTML = '';
+  gameFeedback.textContent = '';
+  const wrap = document.createElement('div'); wrap.className = 'tone-wrap';
+  const top = document.createElement('div'); top.className = 'tone-top';
+  const au = document.createElement('button'); au.className = 'tone-audio'; au.textContent = '🔊';
+  au.addEventListener('click', () => speak(name));
+  const q = document.createElement('div'); q.className = 'tone-q';
+  q.textContent = '✍️ Draw the tone of each character';
+  const sp = document.createElement('div'); sp.style.width = '44px';
+  top.style.justifyContent='center'; top.appendChild(q);
+  const cols = document.createElement('div'); cols.className = 'tone-cols';
+  const go = document.createElement('button'); go.className = 'tone-go'; go.textContent = 'Check'; go.disabled = true;
+  const refresh = () => { go.disabled = picks.some(p => p === null); };
+  const colEls = [];
+  const lockedCol = item.tones.map(() => false);
+  let firstCheck = true;
+  const SIZE = 76, dpr = window.devicePixelRatio || 1;
+  item.tones.forEach((t, i) => {
+    const col = document.createElement('div'); col.className = 'tone-col';
+    const ch = document.createElement('div'); ch.className = 'tone-ch'; ch.textContent = chars[i] || '';
+    const cv = document.createElement('canvas'); cv.className = 'tone-pad';
+    cv.width = SIZE*dpr; cv.height = SIZE*dpr;
+    const cx = cv.getContext('2d'); cx.scale(dpr, dpr);
+    cx.lineWidth = 5; cx.lineCap = 'round'; cx.lineJoin = 'round'; cx.strokeStyle = '#ffc857';
+    const read = document.createElement('button'); read.className = 'tone-read'; read.innerHTML = '&nbsp;';
+    const clr = document.createElement('button'); clr.className = 'tone-clear'; clr.textContent = 'clear';
+    const show = () => {
+      if(picks[i] === null){ read.innerHTML = '&nbsp;'; return; }
+      read.innerHTML = TN_MARK[picks[i]] + '<small>' + TN_NAME[picks[i]] + '</small>';
+    };
+    const wipe = () => { cx.clearRect(0,0,SIZE,SIZE); picks[i] = null; show(); refresh(); };
+    let stroke = null, drawing = false;
+    const pos = e => { const r = cv.getBoundingClientRect(); return {x:(e.clientX-r.left)*SIZE/r.width, y:(e.clientY-r.top)*SIZE/r.height}; };
+    cv.addEventListener('pointerdown', e => {
+      if(go.dataset.done === '1' || lockedCol[i]) return;
+      e.preventDefault(); cv.setPointerCapture(e.pointerId);
+      cx.clearRect(0,0,SIZE,SIZE);
+      drawing = true; const p = pos(e); stroke = [p];
+      cx.beginPath(); cx.moveTo(p.x,p.y); cx.lineTo(p.x+0.1,p.y+0.1); cx.stroke();
+    });
+    cv.addEventListener('pointermove', e => {
+      if(!drawing) return; e.preventDefault();
+      const p = pos(e); stroke.push(p); cx.lineTo(p.x,p.y); cx.stroke(); cx.beginPath(); cx.moveTo(p.x,p.y);
+    });
+    const end = e => {
+      if(!drawing) return; drawing = false;
+      picks[i] = classifyTone(stroke, SIZE); show(); refresh();
+    };
+    cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+    clr.addEventListener('click', () => { if(go.dataset.done !== '1' && !lockedCol[i]) wipe(); });
+    // tap the reading to cycle the tone if it was misread
+    read.addEventListener('click', () => {
+      if(go.dataset.done === '1' || lockedCol[i] || picks[i] === null) return;
+      picks[i] = picks[i] % 5 + 1; show();
+    });
+    col.appendChild(ch); col.appendChild(cv); col.appendChild(read); col.appendChild(clr);
+    colEls.push({col, read, show, cv, cx, wipe});
+    cols.appendChild(col);
+  });
+  const hint = document.createElement('div'); hint.className = 'tone-fixed'; hint.style.maxWidth = 'none';
+  hint.textContent = '— flat = 1st · ／ rising = 2nd · ∨ dip = 3rd · ＼ falling = 4th · dot = light. Tap the reading to change it. You can only continue once every tone is right.';
+  wrap.appendChild(top); wrap.appendChild(cols); wrap.appendChild(go); wrap.appendChild(hint);
+  gameChoices.appendChild(wrap);
+  gState.locked = true;
+
+  go.addEventListener('click', () => {
+    if(go.dataset.done === '1'){ gState.qIndex += 1; nextQuestion(); return; }
+    let allRight = true;
+    item.tones.forEach((t, i) => {
+      if(lockedCol[i]) return;
+      const e = colEls[i];
+      if(picks[i] === t){
+        lockedCol[i] = true;
+        e.col.classList.remove('bad'); e.col.classList.add('ok');
+        e.read.innerHTML = TN_MARK[t] + '<small>✓ ' + TN_NAME[t] + '</small>';
+      } else {
+        allRight = false;
+        e.col.classList.add('bad');
+        e.read.innerHTML = '<s>' + TN_MARK[picks[i]] + '</s><small>✗ try again</small>';
+        e.cx.clearRect(0,0,SIZE,SIZE);
+        picks[i] = null;
+      }
+    });
+    if(firstCheck){
+      firstCheck = false;
+      LZC.game(DECK_ID, item, allRight && !(gameMode === 'both' && gState._m === false));
+      gState.toneWords += 1;
+      if(allRight){
+        gState.toneRight += 1;
+        if(gameMode === 'tones'){ gState.score += 1; gState.streak += 1; gState.bestStreak = Math.max(gState.bestStreak, gState.streak); }
+      } else {
+        gState.missed.push(item);
+        if(gameMode === 'tones') gState.streak = 0;
+      }
+      updateGameScorePill();
+    }
+    if(allRight){
+      gameFeedback.textContent = '✅ ' + name + ' = ' + item.py;
+      speak(name);
+      go.textContent = 'Next →'; go.disabled = false; go.dataset.done = '1';
+    } else {
+      gameFeedback.textContent = '❌ Not quite — redraw the red ones to continue';
+      go.disabled = true;
+    }
+  });
+}
+
+function showGameResults(){
+  gamePlay.style.display = 'none';
+  gameResults.style.display = 'block';
+  const total = gState.items.length;
+  const pct = total ? Math.round((gState.score/total)*100) : 0;
+  gameResultScore.textContent = `${gState.score} / ${total}`;
+  gameResultEmoji.textContent = pct === 100 ? '🏆' : pct >= 70 ? '🎉' : pct >= 40 ? '👍' : '💪';
+  gameResultSub.textContent = pct === 100
+    ? 'Perfect score! Amazing work!'
+    : `Best streak: ${gState.bestStreak} · ${pct}% correct`;
+  const oldBox = document.getElementById('toneSummary'); if(oldBox) oldBox.remove();
+  if(gState.toneWords > 0){
+    const box = document.createElement('div'); box.id = 'toneSummary'; box.className = 'tone-missed';
+    let h = `<div>🎵 Tones: <b>${gState.toneRight} / ${gState.toneWords}</b> words fully correct</div>`;
+    if(gState.missed.length){
+      h += '<div style="margin-top:6px">Review these tones:</div>' + gState.missed.map(m => `<div>${m.zh.split('/')[0]} — <b>${m.py}</b> <span style="opacity:.7">(${m.en})</span></div>`).join('');
+    }
+    box.innerHTML = h;
+    gameResultSub.parentNode.insertBefore(box, gameResultSub.nextSibling);
+  }
+}
+
+gameSpeakBtn.addEventListener('click', () => { if(gState.current) speak(gState.current.zh); });
+gameBackBtn.addEventListener('click', showRoundSelect);
+gameRetryBtn.addEventListener('click', () => startRound(gState.sectionKey));
+gameRoundsBtn.addEventListener('click', showRoundSelect);
+
+// ---- Vocabulary tab (grouped by lesson & section, respects active filters) ----
+const vocabList = document.getElementById('vocabList');
+
+function renderVocabList(){
+  if(pool.length === 0){
+    vocabList.innerHTML = '<div class="vocab-empty">No words in this set.</div>';
+    return;
+  }
+
+  const sectionsToShow = activeSection === 'all' ? SECTIONS.map(s => s.key) : [activeSection];
+  let html = '<div class="vocab-lesson-block">';
+  html += `<div class="vocab-lesson-heading"><span class="dot" style="background:var(--tag-pink)"></span>${DAY_LABEL}</div>`;
+
+  sectionsToShow.forEach(sectionKey => {
+    const idxs = pool.filter(i => DATA[i].section === sectionKey);
+    if(idxs.length === 0) return;
+
+    html += `<div class="vocab-section-heading">${SECTION_LABEL[sectionKey]}</div>`;
+    html += `<div class="vocab-list">`;
+    idxs.forEach(i => {
+      const item = DATA[i];
+      html += `
+        <div class="vocab-row">
+          <div class="vocab-zh">${item.zh}</div>
+          <div class="vocab-info">
+            <div class="vocab-meta">
+              <span class="vocab-py">${item.py}</span>${LZC.badge(DECK_ID,item)}
+              <span class="vocab-pos">${item.pos}</span>
+            </div>
+            <div class="vocab-en">${item.en}</div>
+          </div>
+          <div class="vocab-actions">
+            <button class="icon-btn audio" data-idx="${i}" title="Listen">🔊</button>
+            <button class="icon-btn trace" data-idx="${i}" title="Practice Writing">✏️</button>
+          </div>
+        </div>`;
+    });
+    html += `</div>`;
+  });
+
+  html += '</div>';
+  vocabList.innerHTML = html;
+
+  vocabList.querySelectorAll('.icon-btn.audio').forEach(btn => {
+    btn.addEventListener('click', () => speak(DATA[+btn.dataset.idx].zh));
+  });
+  vocabList.querySelectorAll('.icon-btn.trace').forEach(btn => {
+    btn.addEventListener('click', () => openTraceModal(+btn.dataset.idx));
+  });
+}
+
+// ---- Practice Writing modal (HanziWriter) ----
+const traceModal = document.getElementById('traceModal');
+const traceChars = document.getElementById('traceChars');
+const modalClose = document.getElementById('modalClose');
+const modalRetry = document.getElementById('modalRetry');
+const modalWatch = document.getElementById('modalWatch');
+const modalWordZh = document.getElementById('modalWordZh');
+const modalWordPy = document.getElementById('modalWordPy');
+
+let currentWriters = [];
+let scrollLockY = 0;
+let TRACE_SIZE = 150;
+
+// Fit the tracing squares to the screen (iPhones are narrower than laptops)
+function traceBoxSize(count){
+  const avail = Math.min(window.innerWidth, 440) - 44 - 22;
+  if(count <= 1) return Math.min(190, avail);
+  const perBox = Math.floor((avail - (count - 1) * 10) / count);
+  return Math.max(96, Math.min(150, perBox));
+}
+
+function traceCharDataLoader(char, onComplete, onError){
+  if(CHAR_DATA[char]){ onComplete(CHAR_DATA[char]); return; }
+  // Fallback for any character not bundled (needs a connection)
+  fetch('https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/' + encodeURIComponent(char) + '.json')
+    .then(r => r.json())
+    .then(onComplete)
+    .catch(err => { if(onError) onError(err); });
+}
+
+
+function openTraceModal(idx){
+  const item = DATA[idx];
+  const chars = Array.from(item.zh).filter(ch => /[\u4e00-\u9fff]/.test(ch));
+
+  modalWordZh.textContent = item.zh;
+  modalWordPy.textContent = item.py;
+  traceChars.innerHTML = '';
+  currentWriters = [];
+
+  if(typeof HanziWriter === 'undefined'){
+    traceChars.innerHTML = '<div class="trace-error">Writing practice could not start on this device. Try reloading the page.</div>';
+    lockScroll();
+    traceModal.classList.add('show');
+    return;
+  }
+
+  TRACE_SIZE = traceBoxSize(chars.length);
+  chars.forEach((ch, i) => {
+    const box = document.createElement('div');
+    box.className = 'trace-char-box';
+    box.id = 'traceCharBox' + i;
+    box.style.width = TRACE_SIZE + 'px';
+    box.style.height = TRACE_SIZE + 'px';
+    traceChars.appendChild(box);
+  });
+
+  lockScroll();
+  traceModal.classList.add('show');
+
+  requestAnimationFrame(() => {
+    chars.forEach((ch, i) => {
+      try{
+        const writer = HanziWriter.create('traceCharBox' + i, ch, {
+          width: TRACE_SIZE,
+          height: TRACE_SIZE,
+          padding: 6,
+          showOutline: true,
+          strokeAnimationSpeed: 1,
+          delayBetweenStrokes: 200,
+          strokeColor: '#2c2116',
+          outlineColor: '#e7dcc4',
+          drawingWidth: 24,
+          charDataLoader: traceCharDataLoader
+        });
+        currentWriters.push(writer);
+      } catch(e){
+        console.warn('HanziWriter failed to load character', ch, e);
+      }
+    });
+    quizAllWriters();
+  });
+}
+
+function quizAllWriters(){
+  currentWriters.forEach(w => {
+    w.quiz({
+      onComplete: () => {}
+    });
+  });
+}
+
+function watchAllWriters(){
+  currentWriters.forEach((w, i) => {
+    setTimeout(() => w.animateCharacter(), i * 1400);
+  });
+}
+
+function lockScroll(){
+  scrollLockY = window.scrollY || window.pageYOffset || 0;
+  document.body.style.top = (-scrollLockY) + 'px';
+  document.body.classList.add('modal-open');
+}
+
+function unlockScroll(){
+  document.body.classList.remove('modal-open');
+  document.body.style.top = '';
+  window.scrollTo(0, scrollLockY);
+}
+
+// Stop iOS from turning a stroke into a page scroll / pull-to-refresh
+traceChars.addEventListener('touchmove', e => { e.preventDefault(); }, {passive:false});
+traceChars.addEventListener('touchstart', e => { e.preventDefault(); }, {passive:false});
+
+function closeTraceModal(){
+  traceModal.classList.remove('show');
+  currentWriters = [];
+  traceChars.innerHTML = '';
+  unlockScroll();
+}
+
+modalRetry.addEventListener('click', quizAllWriters);
+modalWatch.addEventListener('click', watchAllWriters);
+modalClose.addEventListener('click', closeTraceModal);
+traceModal.addEventListener('click', (e) => {
+  if(e.target === traceModal) closeTraceModal();
+});
+
+// init
+buildFilters();
+initSession();
+renderVocabList();
+</script>
+<script>
+(function(){
+  const selRow=document.getElementById('selRow');if(!selRow)return;
+  const cfgs=[{id:'sectionFilterRow',label:'DAY',first:'All days'}];
+  cfgs.forEach(cfg=>{
+    const row=document.getElementById(cfg.id);if(!row)return;
+    const wrap=document.createElement('div');wrap.className='dd';
+    wrap.innerHTML='<small>'+cfg.label+'</small>';
+    const sel=document.createElement('select');wrap.appendChild(sel);selRow.appendChild(wrap);
+    function sync(){
+      sel.innerHTML='';const chips=[...row.children];
+      chips.forEach((c,i)=>{const o=new Option(i===0&&cfg.first?cfg.first:c.textContent.replace(/^📅\s*/,''),i);sel.add(o);if(c.classList.contains('active'))sel.value=i;});
+      wrap.style.display=chips.length?'':'none';
+    }
+    new MutationObserver(sync).observe(row,{childList:true,subtree:false});sync();
+    sel.addEventListener('change',()=>{const c=row.children[+sel.value];if(c)c.click();});
+  });
+  document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>{selRow.style.display=(b.dataset.tab==='game')?'none':'';}));
+})();
+</script>
+</body>
+</html>
