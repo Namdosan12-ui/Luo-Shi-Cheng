@@ -88,6 +88,115 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="生字卡">
+<style>
+.lzp-chip{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:#fff;font-size:18px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;margin-left:8px;padding:0;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.lzp-chip.fixed{position:fixed;top:12px;right:12px;z-index:900;border-color:#e6dccd}
+.lzp-menu{position:fixed;z-index:9998;background:#fff;border:1px solid #eadfce;border-radius:14px;box-shadow:0 10px 30px rgba(60,40,10,.2);padding:8px;min-width:200px;font:600 14px/1.3 system-ui,-apple-system,'Segoe UI',sans-serif;color:#3a3128}
+.lzp-menu .who{padding:8px 10px 10px;border-bottom:1px solid #f0e6d6;margin-bottom:4px}.lzp-menu .who small{display:block;font-weight:500;color:#8a7b68;margin-top:2px}
+.lzp-menu button{display:block;width:100%;text-align:left;background:none;border:0;padding:10px;border-radius:9px;font:inherit;cursor:pointer;color:inherit}
+.lzp-menu button:hover{background:#faf3e8}.lzp-menu button.danger{color:#b42318}
+.lzp-gate{position:fixed;inset:0;z-index:9999;background:#fbf6ee;display:flex;align-items:center;justify-content:center;padding:16px;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#3a3128;overflow:auto}
+.lzp-box{width:100%;max-width:380px;background:#fff;border:1px solid #eadfce;border-radius:22px;box-shadow:0 14px 40px rgba(60,40,10,.12);padding:26px 22px}
+.lzp-box h1{font-size:22px;margin:0 0 4px;text-align:center}.lzp-box p.sub{margin:0 0 18px;text-align:center;color:#8a7b68;font-size:14px}
+.lzp-list{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.lzp-p{display:flex;align-items:center;gap:12px;padding:12px 14px;border:2px solid #eadfce;border-radius:14px;background:#fffdf9;cursor:pointer;font-weight:700;font-size:16px;font-family:inherit;text-align:left;width:100%;color:inherit}
+.lzp-p:hover{border-color:var(--accent,#2f9e72)}.lzp-p .av{font-size:26px}.lzp-p small{display:block;font-weight:500;color:#8a7b68;font-size:12px}
+.lzp-btn{width:100%;padding:13px;border-radius:12px;border:0;background:var(--accent,#2f9e72);color:#fff;font-weight:800;font-size:15px;font-family:inherit;cursor:pointer}
+.lzp-btn.ghost{background:#f3ebdd;color:#5a4a36;margin-top:8px}.lzp-btn.danger{background:#fff;color:#b42318;border:1px solid #f1c4bf;margin-top:8px}
+.lzp-in{width:100%;box-sizing:border-box;padding:13px 14px;border:2px solid #eadfce;border-radius:12px;font-weight:600;font-size:16px;font-family:inherit;margin:6px 0 12px;background:#fffdf9;color:inherit}
+.lzp-in:focus{outline:none;border-color:var(--accent,#2f9e72)}
+.lzp-lbl{font-size:12px;font-weight:800;letter-spacing:.05em;color:#8a7b68;text-transform:uppercase}
+.lzp-avs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}.lzp-avs button{width:44px;height:44px;border-radius:12px;border:2px solid #eadfce;background:#fffdf9;font-size:22px;cursor:pointer}.lzp-avs button.on{border-color:var(--accent,#2f9e72);background:#f1fbf6}
+.lzp-err{color:#b42318;font-size:13px;font-weight:700;min-height:18px;margin:-4px 0 8px}.lzp-note{font-size:12.5px;color:#8a7b68;margin:2px 0 12px;line-height:1.45}
+.lzp-chk{display:flex;gap:8px;align-items:center;font-size:13px;color:#5a4a36;margin:0 0 14px}
+</style>
+<script>
+const LZP=(function(){
+  const PK='lzc_profiles_v1',SK='lzc_active_v1',STAY='lzc_stay_v1',MIG='lzc_migrated_v1',mem={};
+  const mk=st=>({get:k=>{try{return st().getItem(k)}catch(e){return mem[k]||null}},set:(k,v)=>{try{st().setItem(k,v)}catch(e){mem[k]=v}},del:k=>{try{st().removeItem(k)}catch(e){delete mem[k]}}});
+  const ls=mk(()=>localStorage),ss=mk(()=>sessionStorage);
+  let profiles=[];try{profiles=JSON.parse(ls.get(PK)||'[]')||[]}catch(e){profiles=[]}
+  const saveP=()=>ls.set(PK,JSON.stringify(profiles));
+  let me=profiles.find(p=>p.id===(ss.get(SK)||ls.get(STAY)))||null;
+  if(me)ss.set(SK,me.id);
+  const AVS=['🐼','🦊','🐯','🐸','🐙','🦄','🌸','🍜'];
+  const KEYS=['lzc_progress_v1','lzc_today_v1','lzc_fav_v1'];
+  async function hash(salt,pin,t){
+    const s=salt+':'+pin;
+    if(t!=='c'){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return 's'+[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){}}
+    let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}
+    h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+    return 'c'+(4294967296*(2097151&h2)+(h1>>>0)).toString(16);
+  }
+  const check=async(p,pin)=>!p.h||(await hash(p.salt,pin,p.h[0]))===p.h;
+  function signIn(p,stay){ss.set(SK,p.id);if(stay)ls.set(STAY,p.id);else ls.del(STAY);location.reload()}
+  function signOut(){ss.del(SK);ls.del(STAY);location.reload()}
+  function wipe(p){KEYS.forEach(k=>ls.del(k+'__'+p.id));profiles=profiles.filter(x=>x.id!==p.id);saveP();if(ls.get(STAY)===p.id)ls.del(STAY)}
+  const legacy=()=>!!(ls.get(KEYS[0])||ls.get(KEYS[1]))&&!ls.get(MIG);
+  async function create(name,av,pin,stay){
+    const p={id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,av,salt:Math.random().toString(36).slice(2)};
+    if(pin)p.h=await hash(p.salt,pin);
+    if(!profiles.length&&legacy()){KEYS.forEach(k=>{const v=ls.get(k);if(v)ls.set(k+'__'+p.id,v)});ls.set(MIG,'1')}
+    profiles.push(p);saveP();signIn(p,stay);
+  }
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function gate(){
+    document.documentElement.style.overflow='hidden';
+    const g=document.createElement('div');g.className='lzp-gate';document.body.appendChild(g);
+    const box=h=>{g.innerHTML='<div class="lzp-box">'+h+'</div>';return g.firstChild};
+    function pick(){
+      const b=box('<h1>生字卡 · Who\'s studying?</h1><p class="sub">Your progress and favorites are kept separate for each profile.</p><div class="lzp-list">'+
+        profiles.map((p,i)=>'<button class="lzp-p" data-i="'+i+'"><span class="av">'+p.av+'</span><span>'+esc(p.name)+'<small>'+(p.h?'🔒 PIN protected':'No PIN')+'</small></span></button>').join('')+
+        '</div><button class="lzp-btn" id="lzpNew">＋ New profile</button>');
+      b.querySelectorAll('.lzp-p').forEach(el=>el.addEventListener('click',()=>{const p=profiles[+el.dataset.i];p.h?askPin(p):signIn(p,false)}));
+      b.querySelector('#lzpNew').onclick=()=>make();
+      if(!profiles.length)make(true);
+    }
+    function askPin(p){
+      const b=box('<h1>'+p.av+' '+esc(p.name)+'</h1><p class="sub">Enter your PIN</p><input class="lzp-in" id="lzpPin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="PIN"><div class="lzp-err" id="lzpErr"></div><label class="lzp-chk"><input type="checkbox" id="lzpStay"> Keep me signed in on this device</label><button class="lzp-btn" id="lzpGo">Unlock</button><button class="lzp-btn ghost" id="lzpBack">← Back</button><button class="lzp-btn danger" id="lzpForgot">Forgot PIN? Erase this profile</button>');
+      const go=async()=>{const v=b.querySelector('#lzpPin').value;if(await check(p,v))signIn(p,b.querySelector('#lzpStay').checked);else{b.querySelector('#lzpErr').textContent='Wrong PIN, try again.';b.querySelector('#lzpPin').select()}};
+      b.querySelector('#lzpGo').onclick=go;b.querySelector('#lzpPin').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+      b.querySelector('#lzpBack').onclick=pick;
+      b.querySelector('#lzpForgot').onclick=()=>{if(confirm('This permanently erases "'+p.name+'" and all its progress and favorites. Continue?')){wipe(p);pick()}};
+      b.querySelector('#lzpPin').focus();
+    }
+    function make(first){
+      let av=AVS[profiles.length%AVS.length];
+      const b=box('<h1>New profile</h1><p class="sub">'+(first?'Create your profile to get started.':'Add another learner on this device.')+'</p><div class="lzp-lbl">Name</div><input class="lzp-in" id="lzpName" maxlength="16" placeholder="e.g. Russel" autocomplete="off"><div class="lzp-lbl">Avatar</div><div class="lzp-avs">'+AVS.map(a=>'<button type="button" data-a="'+a+'" class="'+(a===av?'on':'')+'">'+a+'</button>').join('')+'</div><div class="lzp-lbl">PIN (optional, 4–8 digits)</div><input class="lzp-in" id="lzpPin" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8" placeholder="Leave empty for no PIN"><div class="lzp-err" id="lzpErr"></div>'+(!profiles.length&&legacy()?'<div class="lzp-note">Your existing progress on this device will be moved into this first profile.</div>':'')+'<label class="lzp-chk"><input type="checkbox" id="lzpStay"> Keep me signed in on this device</label><button class="lzp-btn" id="lzpGo">Create &amp; start</button>'+(profiles.length?'<button class="lzp-btn ghost" id="lzpBack">← Back</button>':''));
+      b.querySelectorAll('.lzp-avs button').forEach(el=>el.onclick=()=>{av=el.dataset.a;b.querySelectorAll('.lzp-avs button').forEach(x=>x.classList.toggle('on',x===el))});
+      const go=()=>{const n=b.querySelector('#lzpName').value.trim(),pin=b.querySelector('#lzpPin').value.trim(),er=b.querySelector('#lzpErr');
+        if(!n){er.textContent='Please enter a name.';return}
+        if(profiles.some(p=>p.name.toLowerCase()===n.toLowerCase())){er.textContent='That name is already used.';return}
+        if(pin&&!/^\d{4,8}$/.test(pin)){er.textContent='PIN must be 4–8 digits.';return}
+        create(n,av,pin,b.querySelector('#lzpStay').checked)};
+      b.querySelector('#lzpGo').onclick=go;
+      b.querySelectorAll('.lzp-in').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')go()}));
+      const bk=b.querySelector('#lzpBack');if(bk)bk.onclick=pick;
+      b.querySelector('#lzpName').focus();
+    }
+    pick();
+  }
+  function chip(){
+    const c=document.createElement('button');c.className='lzp-chip';c.textContent=me.av;c.title=me.name+' — profile';
+    const tb=document.querySelector('.topbar'),pill=tb&&tb.querySelector('.pill');
+    if(tb){pill?tb.insertBefore(c,pill):tb.appendChild(c)}else{c.classList.add('fixed');document.body.appendChild(c)}
+    c.onclick=e=>{
+      e.stopPropagation();const old=document.querySelector('.lzp-menu');if(old){old.remove();return}
+      const m=document.createElement('div');m.className='lzp-menu';
+      m.innerHTML='<div class="who">'+me.av+' '+esc(me.name)+'<small>'+(me.h?'🔒 PIN protected':'No PIN set')+'</small></div><button id="lzpSw">🔄 Switch profile / sign out</button><button id="lzpDel" class="danger">🗑 Delete this profile</button>';
+      document.body.appendChild(m);
+      const r=c.getBoundingClientRect();m.style.top=(r.bottom+8)+'px';m.style.right=Math.max(8,innerWidth-r.right)+'px';
+      m.querySelector('#lzpSw').onclick=signOut;
+      m.querySelector('#lzpDel').onclick=async()=>{
+        if(me.h){const v=prompt('Enter your PIN to delete this profile');if(v===null)return;if(!(await check(me,v))){alert('Wrong PIN.');return}}
+        if(confirm('Permanently delete "'+me.name+'" with all progress and favorites?')){wipe(me);signOut()}};
+    };
+    document.addEventListener('click',()=>{const m=document.querySelector('.lzp-menu');if(m)m.remove()});
+  }
+  document.addEventListener('DOMContentLoaded',()=>{me?chip():gate()});
+  return {id:me?me.id:null,name:me?me.name:null,signOut};
+})();
+</script>
 </head>
 <body>
 <div class="waves"></div>
@@ -195,7 +304,7 @@
     </a>
     <a class="lvl l4" href="review.html">
       <div class="ico">習</div>
-      <div class="txt"><div class="name">Review 複習</div><div class="meta">Today's 20 · Still Learning · Memory · all 1,399 words</div>
+      <div class="txt"><div class="name">Review 複習</div><div class="meta">Today's 20 · Still Learning · Memory · ❤️ Favorites · all 1,399 words</div>
         <div class="mini"><i>📅 Today</i><i>📘 Still Learning</i><i>🧠 Memory</i></div></div>
       <div class="go">▶</div>
     </a>
