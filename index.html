@@ -197,6 +197,22 @@ const LZP=(function(){
   return {id:me?me.id:null,name:me?me.name:null,signOut};
 })();
 </script>
+<style>
+/* compact home: no scrolling on a phone */
+.wrap{padding:12px 14px 14px;gap:4px}
+h1{font-size:clamp(40px,11vw,60px);margin-top:4px;text-shadow:0 3px 0 #b9811b,0 6px 0 rgba(0,0,0,.35),0 0 24px rgba(255,200,87,.35)}
+.badge{padding:3px 12px;font-size:11px}.sub{font-size:14px;margin-top:0}
+.stage{height:clamp(120px,22vh,190px)}
+.bubble{font-size:14px;padding:5px 10px;top:8%}
+.menu{grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.pick{grid-column:1/-1;font-size:13px}
+.lvl{flex-direction:column;align-items:flex-start;gap:6px;padding:10px 12px;border-radius:16px;position:relative;box-shadow:0 5px 0 var(--d),0 10px 18px rgba(0,0,0,.3)}
+.lvl .ico{width:36px;height:36px;border-radius:11px;font-size:21px}
+.lvl .name{font-size:16px}.lvl .meta{font-size:11.5px;line-height:1.25}
+.lvl .mini,.lvl .go{display:none}
+footer{margin-top:2px;font-size:11px}
+@media (min-width:860px){.wrap{padding-top:24px}.stage{height:420px}.lvl .name{font-size:18px}}
+</style>
 </head>
 <body>
 <div class="waves"></div>
@@ -298,19 +314,19 @@ const LZP=(function(){
 
     <a class="lvl l3" href="mcv1.html">
       <div class="ico">書</div>
-      <div class="txt"><div class="name">Modern Chinese Vocabulary Book 1</div><div class="meta">Lessons 1–16 · 735 words</div>
+      <div class="txt"><div class="name">MCV Book 1</div><div class="meta">Lessons 1–16 · 735 words</div>
         <div class="mini"><i>🎯 Quiz</i><i>📖 Vocab</i><i>🎮 Game</i><i>✍️ Tones</i></div></div>
       <div class="go">▶</div>
     </a>
     <a class="lvl l6" href="mcv2.html">
       <div class="ico">二</div>
-      <div class="txt"><div class="name">Modern Chinese Vocabulary Book 2</div><div class="meta">Lesson 1 · 44 words</div>
+      <div class="txt"><div class="name">MCV Book 2</div><div class="meta">Lesson 1 · 44 words</div>
         <div class="mini"><i>🎯 Quiz</i><i>📖 Vocab</i><i>🎮 Game</i><i>✍️ Tones</i></div></div>
       <div class="go">▶</div>
     </a>
     <a class="lvl l4" href="review.html">
       <div class="ico">習</div>
-      <div class="txt"><div class="name">Review 複習</div><div class="meta">Today's 20 · Still Learning · Memory · ❤️ Favorites · all 1,463 words</div>
+      <div class="txt"><div class="name">Review 複習</div><div class="meta">Today · Memory · ❤️ Favorites · 1,463 words</div>
         <div class="mini"><i>📅 Today</i><i>📘 Still Learning</i><i>🧠 Memory</i></div></div>
       <div class="go">▶</div>
     </a>
